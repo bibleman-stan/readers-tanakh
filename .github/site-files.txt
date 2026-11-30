@@ -1,0 +1,13 @@
+# The guest list: the ONLY paths published to tanakh-reader.com.
+#
+# .github/workflows/pages.yml copies exactly these into the site and nothing
+# else, so notes, canon, scripts and working data stay on GitHub only. A path
+# the reader needs but this list omits will 404 on the site — add it here.
+# One path per line; a folder means everything under it.
+
+index.html
+books/
+data/search_index.json
+
+# Not CNAME: under Actions publishing the custom domain lives in the repo's
+# Pages settings, and Pages never served the CNAME file anyway.
