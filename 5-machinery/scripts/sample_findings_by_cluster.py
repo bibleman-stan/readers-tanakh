@@ -16,6 +16,7 @@ import argparse
 import random
 import re
 import sys
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 CLUSTER6_WHOLE_BOOKS = {22, 25}  # SoS=22, Lam=25
 

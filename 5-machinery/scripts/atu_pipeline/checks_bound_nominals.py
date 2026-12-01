@@ -1,19 +1,3 @@
-
-
-def _find_repo_root():
-    """Repo root by MARKER, not by counting parents.
-
-    Counting encodes this file's depth in the tree, so moving the file silently
-    breaks it and no text-based check notices. Anchoring on .git survives any
-    move. Added 2026-08-10 after a reorg broke three different counted idioms.
-    """
-    from pathlib import Path as _P
-    _here = _P(__file__).resolve()
-    for _p in _here.parents:
-        if (_p / ".git").exists():
-            return _p
-    return _here.parent
-
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """checks_bound_nominals.py — Constraint checks for the bound-nominals cluster.
@@ -90,6 +74,24 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 from typing import Optional, Callable
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+
+
+def _find_repo_root():
+    """Repo root by MARKER, not by counting parents.
+
+    Counting encodes this file's depth in the tree, so moving the file silently
+    breaks it and no text-based check notices. Anchoring on .git survives any
+    move. Added 2026-08-10 after a reorg broke three different counted idioms.
+    """
+    from pathlib import Path as _P
+    _here = _P(__file__).resolve()
+    for _p in _here.parents:
+        if (_p / ".git").exists():
+            return _p
+    return _here.parent
+
 
 # ---------------------------------------------------------------------------
 # Repo-root sys.path insert so validators._shared is importable from any cwd.

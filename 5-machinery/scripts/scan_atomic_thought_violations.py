@@ -20,6 +20,7 @@ import csv
 import os
 import sys
 from pathlib import Path
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # ── project root on sys.path so validators._shared resolves ─────────────────
 SCRIPT_DIR = Path(__file__).resolve().parent

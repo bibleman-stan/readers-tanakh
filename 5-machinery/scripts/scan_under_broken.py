@@ -25,6 +25,7 @@ import os
 import re
 import sys
 from pathlib import Path
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # ── repo root ──────────────────────────────────────────────────────────────
 def _find_repo_root():

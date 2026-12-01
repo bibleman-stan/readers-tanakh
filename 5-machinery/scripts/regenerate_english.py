@@ -58,6 +58,8 @@ Wave 6-OT promoted it to default and retired the Macula-structural legacy.
 from __future__ import annotations
 
 import argparse
+import sys
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 def _find_repo_root():
     """Repo root by MARKER, not by counting parents.

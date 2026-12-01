@@ -38,6 +38,7 @@ import sys
 import unicodedata
 from pathlib import Path
 from typing import Optional, Callable
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # ---------------------------------------------------------------------------
 # Path bootstrap — allow running directly or imported from audit_constraints

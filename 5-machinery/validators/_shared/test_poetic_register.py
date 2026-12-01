@@ -5,6 +5,8 @@ from poetic_register import (
     is_acrostic_chapter,
     is_poetic_register,
 )
+import sys
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 def check(name, actual, expected):
     status = "PASS" if actual == expected else "FAIL"

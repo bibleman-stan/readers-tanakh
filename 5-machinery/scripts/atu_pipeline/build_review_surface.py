@@ -38,6 +38,7 @@ import json
 import sys
 from collections import defaultdict
 from pathlib import Path
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 def _find_repo_root():
     """Repo root by MARKER, not by counting parents.

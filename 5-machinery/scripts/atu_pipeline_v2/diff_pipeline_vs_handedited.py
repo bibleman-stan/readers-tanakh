@@ -21,6 +21,7 @@ import json
 import re
 import sys
 from pathlib import Path
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 REPO = Path(r"C:\Users\bibleman\repos\readers-tanakh")
 HANDEDITED_DIR = REPO / "data/text-files/v2/heb"

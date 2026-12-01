@@ -34,6 +34,7 @@ import re
 import subprocess
 import sys
 import unicodedata as ud
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 TOKEN_SPLIT = re.compile(r"(\s+)")
 

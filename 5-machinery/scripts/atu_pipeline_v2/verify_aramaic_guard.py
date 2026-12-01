@@ -6,6 +6,7 @@ independently. Don't rely on Pipeline B workflow output.
 from __future__ import annotations
 import sys
 from pathlib import Path
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 REPO = Path(r"C:/Users/bibleman/repos/readers-tanakh")
 sys.path.insert(0, str(REPO / "5-machinery/scripts" / "atu_pipeline_v2"))

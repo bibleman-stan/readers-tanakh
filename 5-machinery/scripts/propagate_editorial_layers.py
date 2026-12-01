@@ -37,6 +37,7 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # Local: deduplicate_gloss for defense-in-depth eng-gloss artifact collapse
 # + ANNOTATION_BRACKET_DROP for stripping `[obj.]` placeholders when
