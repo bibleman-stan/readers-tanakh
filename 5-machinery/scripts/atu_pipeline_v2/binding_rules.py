@@ -1,5 +1,5 @@
 """
-binding_rules.py — the 14 validated Hebrew binding rules (B1-B14, B4 retired).
+binding_rules.py — the 14 validated Hebrew binding rules (HEB-B1–HEB-B14, HEB-B4 retired).
 
 Importable module: `from binding_rules import apply_bindings`.
 
@@ -20,10 +20,10 @@ _POINTING_RE = re.compile(r"[֑-ׇ]")
 
 WAYYIQTOL_TYPES = {"Way0", "WayX"}
 
-# Temporal-anchor consonant prefixes for B5 (matched after pointing strip).
+# Temporal-anchor consonant prefixes for HEB-B5 (matched after pointing strip).
 WAYHI_ANCHOR_CONSONANT_PREFIXES = ("אחר", "ביום", "בהיות", "כאשר", "כי", "ב")
 
-# Verbs of cognition (head_verb_lemma) that license B11 ki-complement binding.
+# Verbs of cognition (head_verb_lemma) that license HEB-B11 ki-complement binding.
 COGNITION_VERB_LEMMAS = {"ידע", "ראה", "שׁמע", "חשׁב", "זכר", "בין", "הכיר"}
 
 
@@ -39,23 +39,23 @@ def should_bind(prev: dict, curr: dict) -> tuple[bool, str | None]:
     if prev["verse"] != curr["verse"]:
         return False, None
 
-    # B1 — Vocative binds backward
+    # HEB-B1 — Vocative binds backward
     if curr["typ"] == "Voct":
-        return True, "B1-vocative"
+        return True, "HEB-B1-vocative"
 
-    # B2 — Appositive / Defective (object-marker check)
+    # HEB-B2 — Appositive / Defective (object-marker check)
     if curr["typ"] == "Defc":
         curr_decant = strip_pointing(curr["text"]).lstrip()
         if curr_decant.startswith("את") or curr_decant.startswith("ואת"):
-            return True, "B2-appositive"
+            return True, "HEB-B2-appositive"
         # else: fronted-subject Defc; let it start its own group
 
-    # B3 — Restrictive ʾăšer
+    # HEB-B3 — Restrictive ʾăšer
     curr_consonants = strip_pointing(curr["text"]).lstrip()
     if curr_consonants.startswith("אשר"):
-        return True, "B3-restrictive-asher"
+        return True, "HEB-B3-restrictive-asher"
 
-    # B5 — Wayhi temporal frame
+    # HEB-B5 — Wayhi temporal frame
     prev_consonants = strip_pointing(prev["text"]).lstrip()
     if (
         prev["head_verb_lemma"] == "היה"
@@ -66,58 +66,58 @@ def should_bind(prev: dict, curr: dict) -> tuple[bool, str | None]:
             for anchor in WAYHI_ANCHOR_CONSONANT_PREFIXES
         )
     ):
-        return True, "B5-wayhi-frame"
+        return True, "HEB-B5-wayhi-frame"
 
-    # B6 — Casus pendens resumption
+    # HEB-B6 — Casus pendens resumption
     if prev["typ"] == "CPen":
-        return True, "B6-cpen-resumption"
+        return True, "HEB-B6-cpen-resumption"
 
-    # B7 — Bare wayyiqtol pair (hendiadys-like)
+    # HEB-B7 — Bare wayyiqtol pair (hendiadys-like)
     prev_token_count = len(prev["text"].split())
     if (
         prev["typ"] == "Way0"
         and prev_token_count <= 1
         and curr["typ"] in WAYYIQTOL_TYPES
     ):
-        return True, "B7-bare-wayyiqtol-pair"
+        return True, "HEB-B7-bare-wayyiqtol-pair"
 
-    # B8 — Hineh-presentative + asyndetic-qatal attribute
+    # HEB-B8 — Hineh-presentative + asyndetic-qatal attribute
     if (
         prev["typ"] == "NmCl"
         and prev_consonants.startswith(("הנה", "והנה"))
         and curr["typ"] == "ZQt0"
     ):
-        return True, "B8-hineh-presentative"
+        return True, "HEB-B8-hineh-presentative"
 
-    # B9 — Ne'um authenticating formula
+    # HEB-B9 — Ne'um authenticating formula
     if (
         curr["typ"] == "NmCl"
         and curr_consonants.startswith("נאם")
     ):
-        return True, "B9-neum-formula"
+        return True, "HEB-B9-neum-formula"
 
-    # B10 — Purposive infinitive construct
+    # HEB-B10 — Purposive infinitive construct
     if curr["typ"] == "InfC":
-        return True, "B10-purposive-infc"
+        return True, "HEB-B10-purposive-infc"
 
-    # B11 — Verb-of-cognition + ki-complement
+    # HEB-B11 — Verb-of-cognition + ki-complement
     if (
         prev["head_verb_lemma"] in COGNITION_VERB_LEMMAS
         and curr_consonants.startswith("כי")
     ):
-        return True, "B11-cognition-ki-complement"
+        return True, "HEB-B11-cognition-ki-complement"
 
-    # B12 — Reop (re-opening / discourse-resumption) binds forward
+    # HEB-B12 — Reop (re-opening / discourse-resumption) binds forward
     if prev["typ"] == "Reop":
-        return True, "B12-reop-binding"
+        return True, "HEB-B12-reop-binding"
 
-    # B13 — Participial ATTRIBUTE binds to prev (refined — only when prev is היה)
+    # HEB-B13 — Participial ATTRIBUTE binds to prev (refined — only when prev is היה)
     if curr["typ"] == "Ptcp" and prev["head_verb_lemma"] == "היה":
-        return True, "B13-participial-attribute"
+        return True, "HEB-B13-participial-attribute"
 
-    # B14 — Asyndetic yiqtol/qatal predicate
+    # HEB-B14 — Asyndetic yiqtol/qatal predicate
     if curr["typ"] in ("ZYq0", "ZQt0"):
-        return True, "B14-asyndetic-predicate"
+        return True, "HEB-B14-asyndetic-predicate"
 
     return False, None
 

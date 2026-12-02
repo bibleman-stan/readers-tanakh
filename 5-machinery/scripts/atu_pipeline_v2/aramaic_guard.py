@@ -9,7 +9,7 @@ This module is the single source of truth for the v2 binding pipeline.
 
 Empirical (Pipeline B Round 2, 2026-06-03): corpus-wide sweep of 1,378
 Aramaic clause-atoms across 268 verses found 181 silent false-fires
-WITHOUT this guard (B1=34, B6=25, B10=78, B14=43) and 0 fires WITH the
+WITHOUT this guard (HEB-B1=34, HEB-B6=25, HEB-B10=78, HEB-B14=43) and 0 fires WITH the
 guard. The mechanism is precision=1.0 recall=1.0 against ground-truth
 Aramaic adjacencies.
 

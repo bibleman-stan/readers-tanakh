@@ -10,7 +10,7 @@ Methodology reference: `../../../atu-method/1-method/framework.md` + `../../../a
 
 | Script | Purpose |
 |---|---|
-| `binding_rules.py` | The 14 validated binding rules (B1-B14, B4 retired) as an importable module |
+| `binding_rules.py` | The 14 validated binding rules (HEB-B1–HEB-B14, HEB-B4 retired) as an importable module |
 | `run_full_tanakh.py` | Batch driver — loads BHSA once, processes all 39 books / 929 chapters, writes one v2/heb-format file per chapter |
 | `diff_pipeline_vs_handedited.py` | Per-chapter comparison of pipeline draft vs hand-edited; emits markdown report + per-chapter JSONL |
 
