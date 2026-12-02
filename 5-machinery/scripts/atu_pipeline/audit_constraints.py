@@ -111,11 +111,14 @@ def parse_catalog_master(path: Path) -> list[ConstraintEntry]:
     # next `### ` or `---` section break.
     # Use a regex that captures the id line and the body up to the next ### or
     # a horizontal rule `---` on its own line.
+    # The heading carries the corpus prefix (atu-method m76/m77, 2026-12-01:
+    # `### TNK-JM154-...`); the id is captured WITHOUT it, so every check keyed
+    # by the bare JM id still joins.
     pattern = re.compile(
-        r"^### (JM[A-Za-z0-9-]+(?:-[a-z0-9-]+)?)\s*$"  # id header
+        r"^### (?:TNK-)?(JM[A-Za-z0-9-]+(?:-[a-z0-9-]+)?)\s*$"  # id header
         r"\n+(?:\*\*([^*]+?)\*\*\s*\n+)?"  # optional bold title
         r"(.+?)"  # body
-        r"(?=^### JM[A-Za-z0-9-]|^## |\Z)",  # next entry, next H2, or EOF
+        r"(?=^### (?:TNK-)?JM[A-Za-z0-9-]|^## |\Z)",  # next entry, next H2, or EOF
         re.MULTILINE | re.DOTALL,
     )
 

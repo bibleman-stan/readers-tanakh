@@ -96,40 +96,40 @@ open_gaps:
 
 | ID | Short Title | Verdict Family | Tier | Prec | Source |
 |---|---|---|---|---|---|
-| [JM13-maqqef-group](#jm13-maqqef-group) | Maqqef-group indivisibility | BIND | HARD | 1 | JM §13 |
-| [JM103-proclitic-stranding](#jm103-proclitic-stranding) | Proclitic line-final stranding | BIND | HARD | 1 | JM §103 |
-| [JM103e-compound-prep-object](#jm103e-compound-prep-object) | Compound-preposition object stranding | BIND | HARD | 1 | JM §103e |
-| [JM129-construct-chain](#jm129-construct-chain) | Construct-chain integrity | BIND | HARD | 2 | JM §129 |
-| [JM125-verb-object-bond](#jm125-verb-object-bond) | Verb–direct-object nucleus bond | BIND | HARD | 2 | JM §125 |
-| [JM125-coordinated-objects](#jm125-coordinated-objects) | Coordinated direct-object integrity | BIND | HARD | 2 | JM §125 |
-| [JM157-complement-integrity](#jm157-complement-integrity) | Obligatory-complement integrity | BIND | HARD | 2 | JM §157 |
-| [JM177-bonded-pair](#jm177-bonded-pair) | Bonded pair (hendiadys/merism) | BIND | HARD | 2 | JM §177 |
-| [JM154-verbless-clause-nucleus](#jm154-verbless-clause-nucleus) | Verbless-clause nucleus integrity | BIND | HARD | 3 | JM §154 |
-| [JM121-participial-predicate](#jm121-participial-predicate) | Participial-predicate nucleus integrity | BIND | HARD | 3 | JM §121 |
-| [JM133-verb-pp-complement](#jm133-verb-pp-complement) | Verb–PP complement bond | BIND | HARD | 3 | JM §133 |
-| [JM155-discourse-particle](#jm155-discourse-particle) | Bare discourse-particle indivisibility | BIND | HARD | 3 | JM §155 |
-| [JM161-interrogative-particle](#jm161-interrogative-particle) | Bare interrogative-particle indivisibility | BIND | HARD | 3 | JM §161 |
-| [JM156-casus-pendens](#jm156-casus-pendens) | Casus pendens own-line | SPLIT | HARD | 3 | JM §156 |
-| [JM-oath-formula](#jm-oath-formula) | Oath-formula integrity | BIND | HARD | 3 | JM §147 / formula integrity |
-| [JM-cross-verse-continuity](#jm-cross-verse-continuity) | Cross-verse grammatical-unit continuity | BIND | HARD | 4 | JM §1 / canon H10 |
-| [JM-wayehi-fef-protasis](#jm-wayehi-fef-protasis) | Wayehi-FEF protasis integrity | BIND | HARD | 4 | JM §155 / WO §33.1.1c |
-| [JM158-restrictive-relative](#jm158-restrictive-relative) | Restrictive relative-clause binding | BIND | ADVISORY | 5 | JM §158 |
-| [JM158-nonrestrictive-relative](#jm158-nonrestrictive-relative) | Non-restrictive relative-clause licensing | INFORM | ADVISORY | 7 | JM §158 |
-| [JM168-purpose-clause](#jm168-purpose-clause) | Purpose-clause infinitive binding | JUDGMENT-REQUIRED | ADVISORY | 5 | JM §168 |
-| [JM159e-conditional-protasis](#jm159e-conditional-protasis) | Conditional protasis–apodosis integrity | JUDGMENT-REQUIRED | ADVISORY | 5 | JM §159e |
-| [JM174-gapped-verb](#jm174-gapped-verb) | Gapped finite verb in parallel bicolon | INFORM | ADVISORY | 6 | JM §174 |
-| [JM157-ki-recitativum](#jm157-ki-recitativum) | כִּי recitativum vs causal disambiguation | JUDGMENT-REQUIRED | ADVISORY | 5 | JM §157.3 |
-| [JM123-inf-abs-predicate](#jm123-inf-abs-predicate) | Infinitive absolute as predicate binding | BIND | HARD | 3 | JM §123 |
-| [JM147-vocative-extraclausal](#jm147-vocative-extraclausal) | Vocative and extra-clausal element placement | INFORM | ADVISORY | 6 | JM §147 |
-| [JM160-negation-scope](#jm160-negation-scope) | Negation-particle scope binding | BIND | HARD | 2 | JM §160 |
+| [TNK-JM13-maqqef-group](#jm13-maqqef-group) | Maqqef-group indivisibility | BIND | HARD | 1 | JM §13 |
+| [TNK-JM103-proclitic-stranding](#jm103-proclitic-stranding) | Proclitic line-final stranding | BIND | HARD | 1 | JM §103 |
+| [TNK-JM103e-compound-prep-object](#jm103e-compound-prep-object) | Compound-preposition object stranding | BIND | HARD | 1 | JM §103e |
+| [TNK-JM129-construct-chain](#jm129-construct-chain) | Construct-chain integrity | BIND | HARD | 2 | JM §129 |
+| [TNK-JM125-verb-object-bond](#jm125-verb-object-bond) | Verb–direct-object nucleus bond | BIND | HARD | 2 | JM §125 |
+| [TNK-JM125-coordinated-objects](#jm125-coordinated-objects) | Coordinated direct-object integrity | BIND | HARD | 2 | JM §125 |
+| [TNK-JM157-complement-integrity](#jm157-complement-integrity) | Obligatory-complement integrity | BIND | HARD | 2 | JM §157 |
+| [TNK-JM177-bonded-pair](#jm177-bonded-pair) | Bonded pair (hendiadys/merism) | BIND | HARD | 2 | JM §177 |
+| [TNK-JM154-verbless-clause-nucleus](#jm154-verbless-clause-nucleus) | Verbless-clause nucleus integrity | BIND | HARD | 3 | JM §154 |
+| [TNK-JM121-participial-predicate](#jm121-participial-predicate) | Participial-predicate nucleus integrity | BIND | HARD | 3 | JM §121 |
+| [TNK-JM133-verb-pp-complement](#jm133-verb-pp-complement) | Verb–PP complement bond | BIND | HARD | 3 | JM §133 |
+| [TNK-JM155-discourse-particle](#jm155-discourse-particle) | Bare discourse-particle indivisibility | BIND | HARD | 3 | JM §155 |
+| [TNK-JM161-interrogative-particle](#jm161-interrogative-particle) | Bare interrogative-particle indivisibility | BIND | HARD | 3 | JM §161 |
+| [TNK-JM156-casus-pendens](#jm156-casus-pendens) | Casus pendens own-line | SPLIT | HARD | 3 | JM §156 |
+| [TNK-JM-oath-formula](#jm-oath-formula) | Oath-formula integrity | BIND | HARD | 3 | JM §147 / formula integrity |
+| [TNK-JM-cross-verse-continuity](#jm-cross-verse-continuity) | Cross-verse grammatical-unit continuity | BIND | HARD | 4 | JM §1 / canon H10 |
+| [TNK-JM-wayehi-fef-protasis](#jm-wayehi-fef-protasis) | Wayehi-FEF protasis integrity | BIND | HARD | 4 | JM §155 / WO §33.1.1c |
+| [TNK-JM158-restrictive-relative](#jm158-restrictive-relative) | Restrictive relative-clause binding | BIND | ADVISORY | 5 | JM §158 |
+| [TNK-JM158-nonrestrictive-relative](#jm158-nonrestrictive-relative) | Non-restrictive relative-clause licensing | INFORM | ADVISORY | 7 | JM §158 |
+| [TNK-JM168-purpose-clause](#jm168-purpose-clause) | Purpose-clause infinitive binding | JUDGMENT-REQUIRED | ADVISORY | 5 | JM §168 |
+| [TNK-JM159e-conditional-protasis](#jm159e-conditional-protasis) | Conditional protasis–apodosis integrity | JUDGMENT-REQUIRED | ADVISORY | 5 | JM §159e |
+| [TNK-JM174-gapped-verb](#jm174-gapped-verb) | Gapped finite verb in parallel bicolon | INFORM | ADVISORY | 6 | JM §174 |
+| [TNK-JM157-ki-recitativum](#jm157-ki-recitativum) | כִּי recitativum vs causal disambiguation | JUDGMENT-REQUIRED | ADVISORY | 5 | JM §157.3 |
+| [TNK-JM123-inf-abs-predicate](#jm123-inf-abs-predicate) | Infinitive absolute as predicate binding | BIND | HARD | 3 | JM §123 |
+| [TNK-JM147-vocative-extraclausal](#jm147-vocative-extraclausal) | Vocative and extra-clausal element placement | INFORM | ADVISORY | 6 | JM §147 |
+| [TNK-JM160-negation-scope](#jm160-negation-scope) | Negation-particle scope binding | BIND | HARD | 2 | JM §160 |
 
 Sub-files (per-construction detail):
-- [constraints/bound_nominals.md](constraints/bound_nominals.md) — JM13, JM103, JM103e, JM129
-- [constraints/clause_nucleus.md](constraints/clause_nucleus.md) — JM125-verb-object-bond, JM125-coordinated, JM157-complement, JM154-verbless, JM121-participial, JM133-verb-pp
-- [constraints/particles_and_particles.md](constraints/particles_and_particles.md) — JM155, JM161, JM160, JM147
-- [constraints/bonded_and_formula.md](constraints/bonded_and_formula.md) — JM177, JM-oath-formula, JM-cross-verse, JM-wayehi-fef
-- [constraints/relative_clauses.md](constraints/relative_clauses.md) — JM158-restrictive, JM158-nonrestrictive
-- [constraints/subordinate_clauses.md](constraints/subordinate_clauses.md) — JM168-purpose, JM159e-conditional, JM157-ki-recitativum, JM174-gapped, JM156-casus-pendens, JM123-inf-abs
+- [constraints/bound_nominals.md](constraints/bound_nominals.md) — TNK-JM13, TNK-JM103, TNK-JM103e, TNK-JM129
+- [constraints/clause_nucleus.md](constraints/clause_nucleus.md) — TNK-JM125-verb-object-bond, TNK-JM125-coordinated, TNK-JM157-complement, TNK-JM154-verbless, TNK-JM121-participial, TNK-JM133-verb-pp
+- [constraints/particles_and_particles.md](constraints/particles_and_particles.md) — TNK-JM155, TNK-JM161, TNK-JM160, TNK-JM147
+- [constraints/bonded_and_formula.md](constraints/bonded_and_formula.md) — TNK-JM177, TNK-JM-oath-formula, TNK-JM-cross-verse, TNK-JM-wayehi-fef
+- [constraints/relative_clauses.md](constraints/relative_clauses.md) — TNK-JM158-restrictive, TNK-JM158-nonrestrictive
+- [constraints/subordinate_clauses.md](constraints/subordinate_clauses.md) — TNK-JM168-purpose, TNK-JM159e-conditional, TNK-JM157-ki-recitativum, TNK-JM174-gapped, TNK-JM156-casus-pendens, TNK-JM123-inf-abs
 
 ---
 
@@ -137,7 +137,7 @@ Sub-files (per-construction detail):
 
 ---
 
-### JM13-maqqef-group
+### TNK-JM13-maqqef-group
 
 **Maqqef-group indivisibility**
 
@@ -152,13 +152,13 @@ Sub-files (per-construction detail):
 - **Diagnostic examples**:
   - Positive (fires): Gen 1:1 וְאֵת־הָאָרֶץ — maqqef joins אֵת and הָאָרֶץ; line break between them = BIND violation
   - Positive (fires): Jonah 1:4 רוּחַ־גְּדוֹלָה — maqqef joins noun + adjective; break inside = violation
-  - Negative (does not fire): Jonah 1:3 דְּבַר־יְהוָה where maqqef is within a construct chain — the maqqef fires; construct-chain constraint JM129 is also present but subordinate; this entry covers the glyph-level prohibition
+  - Negative (does not fire): Jonah 1:3 דְּבַר־יְהוָה where maqqef is within a construct chain — the maqqef fires; construct-chain constraint TNK-JM129 is also present but subordinate; this entry covers the glyph-level prohibition
   - Negative (does not fire): any token where `after` is a space or sof-pasuq — no maqqef, constraint inactive
 - **Edge-case handling**: When a maqqef-group spans three or four tokens (e.g., מִן־הַשָּׁמַיִם), the constraint fires for every internal boundary in the chain; the entire group must stay on one line. Maqqef chains at verse-end followed by sof-pasuq do not create a continuation obligation into the next verse — the sof-pasuq closes the group.
 
 ---
 
-### JM103-proclitic-stranding
+### TNK-JM103-proclitic-stranding
 
 **Proclitic line-final stranding**
 
@@ -175,11 +175,11 @@ Sub-files (per-construction detail):
   - Positive (fires): line ending with bare לְ (preposition prefix without complement noun) — BIND
   - Negative (does not fire): line ending with וְהָאָרֶץ (conjunction + article + noun — full prosodic word, constraint inactive)
   - Negative (does not fire): line ending with הָאָרֶץ (bare noun, no proclitic issue)
-- **Edge-case handling**: The negation particles לֹא and אַל are not morphological prefixes in the same sense as וְ/לְ, but they require a following verb or adjective for propositional closure. A line ending with bare לֹא stranded from its verb is a proclitic-stranding violation at the prosodic-word level. אֵין as existential negation (Joüon §160c) requires its predicate on the same line unless the predicate is a full clause licensed by JM156-casus-pendens. Distinguish: לֹא as negation of a finite verb = BIND; לֹא in fixed formulaic use (e.g., לֹא in an oath clause) = evaluate under JM-oath-formula.
+- **Edge-case handling**: The negation particles לֹא and אַל are not morphological prefixes in the same sense as וְ/לְ, but they require a following verb or adjective for propositional closure. A line ending with bare לֹא stranded from its verb is a proclitic-stranding violation at the prosodic-word level. אֵין as existential negation (Joüon §160c) requires its predicate on the same line unless the predicate is a full clause licensed by TNK-JM156-casus-pendens. Distinguish: לֹא as negation of a finite verb = BIND; לֹא in fixed formulaic use (e.g., לֹא in an oath clause) = evaluate under TNK-JM-oath-formula.
 
 ---
 
-### JM103e-compound-prep-object
+### TNK-JM103e-compound-prep-object
 
 **Compound-preposition object stranding**
 
@@ -196,12 +196,12 @@ Sub-files (per-construction detail):
   - Positive (fires): line ends with מִלִּפְנֵי, next line begins with הַמֶּלֶךְ — compound prep stranded from object = BIND
   - Positive (fires): line ends with בְּתוֹךְ, next line has NP object — BIND
   - Negative (does not fire): line ends with מִלִּפְנֵי הַמֶּלֶךְ (prep + object on same line) — no stranding
-  - Negative (does not fire): simple single-morpheme preposition prefix (בְּ, לְ, מִן) stranded from its noun — covered by JM103-proclitic-stranding, not this entry
+  - Negative (does not fire): simple single-morpheme preposition prefix (בְּ, לְ, מִן) stranded from its noun — covered by TNK-JM103-proclitic-stranding, not this entry
 - **Edge-case handling**: Some compound prepositions are themselves construct chains (e.g., לִפְנֵי = לְ + פָּנִים construct). The compound-preposition constraint fires on the full preposition unit regardless of internal morpheme structure. When a compound preposition is followed by a pronominal suffix rather than a NP, no line-boundary is possible (suffix is phonologically joined); constraint is vacuously satisfied.
 
 ---
 
-### JM129-construct-chain
+### TNK-JM129-construct-chain
 
 **Construct-chain integrity**
 
@@ -218,11 +218,11 @@ Sub-files (per-construction detail):
   - Positive (fires): בֵּית on line N, הַמֶּלֶךְ on line N+1 — construct chain split = BIND
   - Negative (does not fire): דְּבַר־יְהוָה on one line — maqqef-joined, no boundary possible
   - Negative (does not fire): absolute-state noun at line end — no construct dependency open
-- **Edge-case handling**: Long construct chains (3+ levels deep, e.g., בֵּית אֱלֹהֵי הַשָּׁמַיִם) must keep all levels together; the constraint fires for any internal break in the chain. An intervening relative clause attached to the regens only (e.g., הַדָּבָר אֲשֶׁר־שָׁמַעְתָּ דְּבַר הָאֱלֹהִים) is an exception: the relative clause may occupy its own line when it is itself a substantial SJ5 adjunct. Construct chains interrupted by maqqef (internal to the chain) are already covered by JM13-maqqef-group; this entry covers non-maqqef construct chains.
+- **Edge-case handling**: Long construct chains (3+ levels deep, e.g., בֵּית אֱלֹהֵי הַשָּׁמַיִם) must keep all levels together; the constraint fires for any internal break in the chain. An intervening relative clause attached to the regens only (e.g., הַדָּבָר אֲשֶׁר־שָׁמַעְתָּ דְּבַר הָאֱלֹהִים) is an exception: the relative clause may occupy its own line when it is itself a substantial SJ5 adjunct. Construct chains interrupted by maqqef (internal to the chain) are already covered by TNK-JM13-maqqef-group; this entry covers non-maqqef construct chains.
 
 ---
 
-### JM125-verb-object-bond
+### TNK-JM125-verb-object-bond
 
 **Verb–direct-object nucleus bond**
 
@@ -243,7 +243,7 @@ Sub-files (per-construction detail):
 
 ---
 
-### JM125-coordinated-objects
+### TNK-JM125-coordinated-objects
 
 **Coordinated direct-object integrity**
 
@@ -259,12 +259,12 @@ Sub-files (per-construction detail):
   - Positive (fires): verb takes A1-1 on line N, A1-2 on line N+1 with combined weight ≤8 words — BIND
   - Positive (fires): אֶת־הָאֱלֹהִים on line N, וְאֶת הַמֶּלֶךְ on line N+1, shared verb on line N-1 — BIND
   - Negative (does not fire): coordinated A1 objects combined ≥9 prosodic words — SJ1 series break licensed; constraint yields to JUDGMENT-REQUIRED
-  - Negative (does not fire): verb with single A1 — covered by JM125-verb-object-bond, not this entry
+  - Negative (does not fire): verb with single A1 — covered by TNK-JM125-verb-object-bond, not this entry
 - **Edge-case handling**: When a coordinated-object list has 3+ members (SJ1 formally-marked parallel series), the Parallel-List Uniformity Principle may license each member on its own line. This constraint defers to SJ1 for series of 3+ members with formal markers (vav + article or repetition pattern). For N=2 pairs, BIND wins unless combined weight ≥9 words. The N=2 Adjudication Principle (canon §1) applies: if both objects are themselves bonded-pair equivalents (M1), BIND still wins.
 
 ---
 
-### JM157-complement-integrity
+### TNK-JM157-complement-integrity
 
 **Obligatory-complement integrity**
 
@@ -273,7 +273,7 @@ Sub-files (per-construction detail):
 - **Tier**: ADVISORY  <!-- v1.1 demotion per §7.3 retroactive audit; see commit + audit log -->
 - **Precedence**: 2
 - **Source**: Joüon §157; WO §38.3; canon H7
-- **Macula operationalization**: `Token.lemma` membership in OBLIGATORY_COMPLEMENT_VERBS closed list (יָדַע, רָאָה, שָׁמַע, אָמַר for complement use, צִוָּה, אָמַר ... כִּי class); next sense-line token `pos="conjunction"` + `lemma="כִּי"` or `lemma="אֲשֶׁר"`. Macula frame-arg A2 may carry the clausal complement ID for some verbs. Guard: if next line opens with כִּי that is causal (adverbial, not object), this constraint does NOT fire — see JM157-ki-recitativum for the disambiguation.
+- **Macula operationalization**: `Token.lemma` membership in OBLIGATORY_COMPLEMENT_VERBS closed list (יָדַע, רָאָה, שָׁמַע, אָמַר for complement use, צִוָּה, אָמַר ... כִּי class); next sense-line token `pos="conjunction"` + `lemma="כִּי"` or `lemma="אֲשֶׁר"`. Macula frame-arg A2 may carry the clausal complement ID for some verbs. Guard: if next line opens with כִּי that is causal (adverbial, not object), this constraint does NOT fire — see TNK-JM157-ki-recitativum for the disambiguation.
 - **Status**: DRAFT
 - **Backward-compat**: C7 (1100 catalog)
 - **Diagnostic examples**:
@@ -285,7 +285,7 @@ Sub-files (per-construction detail):
 
 ---
 
-### JM177-bonded-pair
+### TNK-JM177-bonded-pair
 
 **Bonded pair (hendiadys / merism / cognate pair)**
 
@@ -306,7 +306,7 @@ Sub-files (per-construction detail):
 
 ---
 
-### JM154-verbless-clause-nucleus
+### TNK-JM154-verbless-clause-nucleus
 
 **Verbless-clause nucleus integrity**
 
@@ -315,7 +315,7 @@ Sub-files (per-construction detail):
 - **Tier**: ADVISORY  <!-- v1.1 demotion per §7.3 retroactive audit; see commit + audit log -->
 - **Precedence**: 3
 - **Source**: Joüon §154; WO §8.4; canon H18.1
-- **Macula operationalization**: Detect verbless-clause pattern: line N ends with NP (no finite verb; `Token.is_finite_verb` = False for all tokens on line N); line N+1 begins with `wg_class="pp"` or nominal predicate (`pos="noun"` or `pos="adjective"` with `role="p"` in Macula). Clause boundary: both token sets are within the same Macula `wg_class="cl"` constituent. Guard: if line N is a casus pendens (resumptive pronoun follows — JM156-casus-pendens), this constraint defers; if line N is a discourse particle (JM155), that constraint takes priority.
+- **Macula operationalization**: Detect verbless-clause pattern: line N ends with NP (no finite verb; `Token.is_finite_verb` = False for all tokens on line N); line N+1 begins with `wg_class="pp"` or nominal predicate (`pos="noun"` or `pos="adjective"` with `role="p"` in Macula). Clause boundary: both token sets are within the same Macula `wg_class="cl"` constituent. Guard: if line N is a casus pendens (resumptive pronoun follows — TNK-JM156-casus-pendens), this constraint defers; if line N is a discourse particle (TNK-JM155), that constraint takes priority.
 - **Status**: DRAFT
 - **Backward-compat**: C15 (1100 catalog)
 - **Diagnostic examples**:
@@ -323,11 +323,11 @@ Sub-files (per-construction detail):
   - Positive (fires): הַשָּׁמַיִם on line N, כִּסֵּא יְהוָה on N+1 (verbless appositive predicate) — BIND
   - Negative (does not fire): וְהָאָרֶץ הָיְתָה תֹהוּ on one line — nucleus complete on line N, no split
   - Negative (does not fire): NP on line N followed by new finite verb on N+1 introducing a new clause — distinct clauses, not verbless-nucleus split; constraint inactive
-- **Edge-case handling**: Heavy predicate exception: when the predicative PP or nominal predicate is itself long (≥6 prosodic words or contains embedded modifier), the split is licensed as SJ5 substantive adjunct. The BIND fires only for short predicate cases. Participial predicate: when line N ends with a subject NP and line N+1 begins with a predicative participle, this is covered by JM121-participial-predicate (which takes priority as a narrower rule).
+- **Edge-case handling**: Heavy predicate exception: when the predicative PP or nominal predicate is itself long (≥6 prosodic words or contains embedded modifier), the split is licensed as SJ5 substantive adjunct. The BIND fires only for short predicate cases. Participial predicate: when line N ends with a subject NP and line N+1 begins with a predicative participle, this is covered by TNK-JM121-participial-predicate (which takes priority as a narrower rule).
 
 ---
 
-### JM121-participial-predicate
+### TNK-JM121-participial-predicate
 
 **Participial-predicate nucleus integrity**
 
@@ -343,12 +343,12 @@ Sub-files (per-construction detail):
   - Positive (fires): וְרוּחַ אֱלֹהִים on line N, מְרַחֶפֶת עַל־פְּנֵי הַמַּיִם on N+1 (Gen 1:2) — subject + predicative participle split = BIND
   - Positive (fires): הַמֶּלֶךְ on line N, יוֹשֵׁב עַל־כִּסְאוֹ on N+1 — subject NP + predicative active participle = BIND
   - Negative (does not fire): הַמֶּלֶךְ הַיּוֹשֵׁב (attributive participle as adjective within NP) — attributive role, not predicative; constraint inactive
-  - Negative (does not fire): subject + finite verb on N+1 — finite verb, not participial predicate; covered by JM125-verb-object-bond if applicable
+  - Negative (does not fire): subject + finite verb on N+1 — finite verb, not participial predicate; covered by TNK-JM125-verb-object-bond if applicable
 - **Edge-case handling**: A predicative participle heading a verbless clause that represents ongoing action (discourse-function role, Joüon §121c) is subject to this constraint regardless of whether it is active or passive. Participial predicate with heavy complement (participle + PP complement ≥6 tokens) may license a split between the subject on line N and the participle-clause on line N+1 as a SJ5 substantive adjunct — evaluate the participle + its complement as a unit; the split should not occur WITHIN the participle phrase.
 
 ---
 
-### JM133-verb-pp-complement
+### TNK-JM133-verb-pp-complement
 
 **Verb–PP complement bond**
 
@@ -369,7 +369,7 @@ Sub-files (per-construction detail):
 
 ---
 
-### JM155-discourse-particle
+### TNK-JM155-discourse-particle
 
 **Bare discourse-particle indivisibility**
 
@@ -390,7 +390,7 @@ Sub-files (per-construction detail):
 
 ---
 
-### JM161-interrogative-particle
+### TNK-JM161-interrogative-particle
 
 **Bare interrogative-particle indivisibility**
 
@@ -411,7 +411,7 @@ Sub-files (per-construction detail):
 
 ---
 
-### JM156-casus-pendens
+### TNK-JM156-casus-pendens
 
 **Casus pendens own-line**
 
@@ -427,12 +427,12 @@ Sub-files (per-construction detail):
   - Positive (fires — must split): וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ (if topic NP + clause on same line when topic is identifiable casus pendens) — SPLIT
   - Positive (fires — must split): אֶת הַכֶּסֶף נְשַׁלֵּם (topic DO + main clause on same line when resumptive reference is present) — SPLIT
   - Negative (does not fire): casus pendens topic on its own line and main clause on next — already split correctly; constraint satisfied
-  - Negative (does not fire): fronted constituent without resumptive pronoun — fronted topic without resumption is a different construction (topicalization, not casus pendens); evaluate under JM156-general-fronting (open gap)
+  - Negative (does not fire): fronted constituent without resumptive pronoun — fronted topic without resumption is a different construction (topicalization, not casus pendens); evaluate under TNK-JM156-general-fronting (open gap)
 - **Edge-case handling**: The casus pendens / fronting-paradox distinction (canon §1): a casus pendens has a resumptive pronoun by definition; a fronted-without-resumptive is tight fronting (the general fronting case, listed as an open gap). When the casus pendens topic is itself a prepositional phrase or an embedded clause, the same own-line rule applies. M4 does NOT fire on casus pendens topics — they earn their own line per SJ5.
 
 ---
 
-### JM-oath-formula
+### TNK-JM-oath-formula
 
 **Oath-formula integrity**
 
@@ -453,7 +453,7 @@ Sub-files (per-construction detail):
 
 ---
 
-### JM-cross-verse-continuity
+### TNK-JM-cross-verse-continuity
 
 **Cross-verse grammatical-unit continuity**
 
@@ -464,9 +464,9 @@ Sub-files (per-construction detail):
 - **Source**: Canon H10; §1 versification-is-not-a-break-signal
 - **Macula operationalization**: Four sub-cases. Note: this is the ONLY catalog constraint that requires loading more than one chapter. At chapter-boundary verses (the final verse of a chapter), the check must load the next chapter via `get_chapter(book_slug, chapter+1)` and call `get_verse_tokens(book_slug, chapter+1, 1)` to inspect the continuation. The pipeline must supply the chapter's total verse count so the check knows when a verse is chapter-final.
   1. Bare subordinator at verse-end: `Token.pos == "conjunction"` + subordinating lemma (NFC-normalized: כִּי, אֲשֶׁר, אִם, כַּאֲשֶׁר) at final position of verse N = BIND (subordinator requires clause on verse N+1)
-  2. Construct-state noun at verse-end: `Token.is_construct` = True at final token of verse N, nominal continuation on verse N+1 = BIND (same as JM129, applied cross-verse)
+  2. Construct-state noun at verse-end: `Token.is_construct` = True at final token of verse N, nominal continuation on verse N+1 = BIND (same as TNK-JM129, applied cross-verse)
   3. Speech-intro frame at verse-end without content: speech-frame token (לֵאמֹר or bare speech verb) at verse-end, speech content beginning verse N+1 = BIND
-  4. Conjunction-prefix at verse-end: `Token.pos == "conjunction"` (proclitic וְ) at verse-end token = BIND (same as JM103, applied cross-verse)
+  4. Conjunction-prefix at verse-end: `Token.pos == "conjunction"` (proclitic וְ) at verse-end token = BIND (same as TNK-JM103, applied cross-verse)
 - **Status**: DRAFT
 - **Backward-compat**: C13 (1100 catalog)
 - **Diagnostic examples**:
@@ -478,7 +478,7 @@ Sub-files (per-construction detail):
 
 ---
 
-### JM-wayehi-fef-protasis
+### TNK-JM-wayehi-fef-protasis
 
 **Wayehi-FEF protasis integrity**
 
@@ -495,11 +495,11 @@ Sub-files (per-construction detail):
   - Positive SPLIT: וַיְהִי כַּאֲשֶׁר שָׁמַע [main clause] all on one line — SPLIT: protasis + main clause must separate
   - Negative (does not fire): וַיְהִי + complete protasis on line N, main clause on line N+1 — correctly split; constraint satisfied
   - Negative (does not fire): וַיְהִי as narrative-sequence "and it came to pass" without a FEF protasis (direct use) — no temporal-expression complement; H3 wayyiqtol policy applies instead
-- **Edge-case handling**: The FEF wayehi is distinguished from narrative וַיְהִי by the presence of a temporal expression (כַּאֲשֶׁר, בִּהְיוֹת, PP of time). Without a temporal expression, וַיְהִי is a regular wayyiqtol head (H3). Long protases (≥6 prosodic words in the temporal clause) may be further split if the temporal clause itself is a clause with its own nucleus — evaluate under JM154-verbless-clause-nucleus or JM125-verb-object-bond for the internal structure.
+- **Edge-case handling**: The FEF wayehi is distinguished from narrative וַיְהִי by the presence of a temporal expression (כַּאֲשֶׁר, בִּהְיוֹת, PP of time). Without a temporal expression, וַיְהִי is a regular wayyiqtol head (H3). Long protases (≥6 prosodic words in the temporal clause) may be further split if the temporal clause itself is a clause with its own nucleus — evaluate under TNK-JM154-verbless-clause-nucleus or TNK-JM125-verb-object-bond for the internal structure.
 
 ---
 
-### JM158-restrictive-relative
+### TNK-JM158-restrictive-relative
 
 **Restrictive relative-clause binding**
 
@@ -514,13 +514,13 @@ Sub-files (per-construction detail):
 - **Diagnostic examples**:
   - Positive (fires): הָאִישׁ on line N, אֲשֶׁר־שָׁלַחְתָּ on N+1 — restrictive relative binding head noun = BIND (ADVISORY)
   - Positive (fires): הָאָרֶץ on line N, אֲשֶׁר יְהוָה נֹתֵן לָכֶם on N+1 — restrictive relative = BIND (ADVISORY)
-  - Negative (does not fire): יְהוָה אֱלֹהֶיךָ on line N, אֲשֶׁר הוֹצֵאתִיךָ מִמִּצְרַיִם on N+1 — YHWH is uniquely identified; אֲשֶׁר-clause is non-restrictive (appositive/descriptive); see JM158-nonrestrictive
+  - Negative (does not fire): יְהוָה אֱלֹהֶיךָ on line N, אֲשֶׁר הוֹצֵאתִיךָ מִמִּצְרַיִם on N+1 — YHWH is uniquely identified; אֲשֶׁר-clause is non-restrictive (appositive/descriptive); see TNK-JM158-nonrestrictive
   - Negative (does not fire): אֲשֶׁר opening its own line where head noun has no syntactic dependency arc in Macula (independent usage) — constraint inactive
-- **Edge-case handling**: ADVISORY tier reflects the genuine editorial difficulty of restrictive-vs-non-restrictive disambiguation in context. When the Macula constituent tree clearly shows the relp as a modifier-child of the NP (not as a sibling clause), treat as restrictive. When the head noun is already maximally specific (proper name + title), treat as non-restrictive and route to JM158-nonrestrictive. When uncertain, JUDGMENT-REQUIRED is the operative verdict (the ADVISORY tier means this surfaces for editorial review, not auto-apply).
+- **Edge-case handling**: ADVISORY tier reflects the genuine editorial difficulty of restrictive-vs-non-restrictive disambiguation in context. When the Macula constituent tree clearly shows the relp as a modifier-child of the NP (not as a sibling clause), treat as restrictive. When the head noun is already maximally specific (proper name + title), treat as non-restrictive and route to TNK-JM158-nonrestrictive. When uncertain, JUDGMENT-REQUIRED is the operative verdict (the ADVISORY tier means this surfaces for editorial review, not auto-apply).
 
 ---
 
-### JM158-nonrestrictive-relative
+### TNK-JM158-nonrestrictive-relative
 
 **Non-restrictive relative-clause licensing**
 
@@ -529,19 +529,19 @@ Sub-files (per-construction detail):
 - **Tier**: ADVISORY
 - **Precedence**: 7
 - **Source**: Joüon §158; WO §19.3
-- **Macula operationalization**: Same Macula path as JM158-restrictive-relative: `Constituent.is_relative_clause`. Additional test: head noun is a proper name (`Token.type_ == "proper"`) or is the Tetragrammaton, or carries a pronominal suffix making it uniquely referential. When these conditions hold, the אֲשֶׁר-clause is potentially non-restrictive. INFORM verdict: the clause may stand alone as an ATU if it passes the bidirectional test in the rendering prompt.
+- **Macula operationalization**: Same Macula path as TNK-JM158-restrictive-relative: `Constituent.is_relative_clause`. Additional test: head noun is a proper name (`Token.type_ == "proper"`) or is the Tetragrammaton, or carries a pronominal suffix making it uniquely referential. When these conditions hold, the אֲשֶׁר-clause is potentially non-restrictive. INFORM verdict: the clause may stand alone as an ATU if it passes the bidirectional test in the rendering prompt.
 - **Status**: DRAFT
 - **Backward-compat**: G2 (1100 catalog, previously NOT COVERED)
 - **Diagnostic examples**:
   - Positive (informs): יְהוָה אֱלֹהֶיךָ on line N, אֲשֶׁר הוֹצֵאתִיךָ on N+1 — YHWH uniquely identified; אֲשֶׁר-clause is descriptive; INFORM: may stand alone
   - Positive (informs): אַבְרָהָם on line N, אֲשֶׁר אָהַבְתִּיו on N+1 — proper name head; non-restrictive; INFORM
-  - Negative (does not inform): indefinite NP head — likely restrictive; route to JM158-restrictive-relative
+  - Negative (does not inform): indefinite NP head — likely restrictive; route to TNK-JM158-restrictive-relative
   - Negative (does not inform): אֲשֶׁר-clause is short (≤3 prosodic words) with no independent predicative weight — too short to stand alone even if non-restrictive; report as INFORM but note weight insufficiency
 - **Edge-case handling**: INFORM verdict means the constraint catalog records the syntactic licensing without mandating a split. The rendering prompt's bidirectional test makes the final determination. A non-restrictive relative clause that fails the backward-containment prong of the bidirectional test (its reference is opaque without the prior line) should merge with the head even though it is syntactically non-restrictive. The constraint catalog notes the structural license; the rendering prompt adjudicates.
 
 ---
 
-### JM168-purpose-clause
+### TNK-JM168-purpose-clause
 
 **Purpose-clause infinitive binding**
 
@@ -562,7 +562,7 @@ Sub-files (per-construction detail):
 
 ---
 
-### JM159e-conditional-protasis
+### TNK-JM159e-conditional-protasis
 
 **Conditional protasis–apodosis integrity**
 
@@ -578,12 +578,12 @@ Sub-files (per-construction detail):
   - Positive (fires — JUDGMENT-REQUIRED): אִם תֵּלְכִי אִתִּי on line N (4 words), apodosis on N+1 — short protasis, JUDGMENT-REQUIRED (lean toward BIND)
   - Positive (fires): אִם יֵשׁ on line N (2 words), apodosis follows — very short protasis = strong lean toward BIND
   - Negative (does not fire): אִם + long clause (≥5 words) on line N — protasis is substantive, may stand alone; SJ5 applies; constraint inactive
-  - Negative (does not fire): אִם in non-conditional use (e.g., אִם in oath-negation formula — "if [then not]...") — oath pattern; governed by JM-oath-formula
+  - Negative (does not fire): אִם in non-conditional use (e.g., אִם in oath-negation formula — "if [then not]...") — oath pattern; governed by TNK-JM-oath-formula
 - **Edge-case handling**: The JUDGMENT-REQUIRED verdict reflects the weight-dependent nature of protasis independence. Short protases (≤4 words) fail the bidirectional backward-containment test because the protasis condition references an expected apodosis. Long protases with their own temporal setting or complex clause structure qualify as SJ5 substantive adjuncts and earn their own line. When אִם introduces a purpose or object clause (not a conditional), this constraint is inactive — check that אִם is functioning as a conditional subordinator, not as an assertive particle (Joüon §164).
 
 ---
 
-### JM174-gapped-verb
+### TNK-JM174-gapped-verb
 
 **Gapped finite verb in parallel bicolon**
 
@@ -598,13 +598,13 @@ Sub-files (per-construction detail):
 - **Diagnostic examples**:
   - Positive (informs): Ps 1:1 bicola pattern — line N has verb, line N+1 has parallel structure without verb = INFORM (gapping, colon is complete)
   - Positive (informs): Ps 19:2-3 bicola — יְסַפֵּר / יַגִּיד with gapped second verb — INFORM
-  - Negative (does not inform): line N+1 has no verb AND no parallel role-label structure with line N — not gapping; genuine verbless clause (evaluate under JM154-verbless-clause-nucleus)
+  - Negative (does not inform): line N+1 has no verb AND no parallel role-label structure with line N — not gapping; genuine verbless clause (evaluate under TNK-JM154-verbless-clause-nucleus)
   - Negative (does not inform): line N+1 has its own independent finite verb — no gapping; both cola are independently predicated
 - **Edge-case handling**: INFORM verdict prevents false-positive M4 / No-Anchor Test failures on gapped bicola in Sifrei Emet. This constraint does not generate any required edit; it marks a pattern that the rendering prompt should recognize as propositionally complete without an overt verb. The parallel-structure confirmation (matching role labels across lines) is the key Macula evidence. When role labels do not match (asymmetric parallelism), the gapping identification is less confident — mark as INFORM with low confidence.
 
 ---
 
-### JM157-ki-recitativum
+### TNK-JM157-ki-recitativum
 
 **כִּי recitativum vs. causal disambiguation**
 
@@ -619,13 +619,13 @@ Sub-files (per-construction detail):
 - **Diagnostic examples**:
   - Positive (fires — JUDGMENT-REQUIRED): divine speech context, כִּי אָנֹכִי on N+1 — possible recitativum; JUDGMENT-REQUIRED
   - Positive (fires): prophetic oracle + כִּי + first-person singular divine verb — recitativum candidate; treat as continuation of speech content, not separate causal ATU
-  - Negative (does not fire): כִּי after cognition verb (וַיֵּדַע) — obligatory complement; governed by JM157-complement-integrity
+  - Negative (does not fire): כִּי after cognition verb (וַיֵּדַע) — obligatory complement; governed by TNK-JM157-complement-integrity
   - Negative (does not fire): כִּי in unambiguous causal use (after narrative event, not speech context) — causal clause, governed by SJ5 substantive adjunct logic
 - **Edge-case handling**: The recitativum-כִּי (Joüon §157.3: כִּי as direct-speech introducer without an explicit speech verb, especially in divine speech contexts) is one of the least frequent but most disruptive כִּי ambiguity cases. The JUDGMENT-REQUIRED verdict surfaces these for editorial review. When context clearly establishes divine first-person speech, the כִּי-clause content belongs with the oracle (SJ3 speech content, same ATU line or new speech-content line). The contrast with causal-כִּי is: causal כִּי justifies a preceding clause; recitativum כִּי introduces speech content.
 
 ---
 
-### JM123-inf-abs-predicate
+### TNK-JM123-inf-abs-predicate
 
 **Infinitive absolute as predicate binding**
 
@@ -649,7 +649,7 @@ Sub-files (per-construction detail):
 
 ---
 
-### JM147-vocative-extraclausal
+### TNK-JM147-vocative-extraclausal
 
 **Vocative and extra-clausal element placement**
 
@@ -670,7 +670,7 @@ Sub-files (per-construction detail):
 
 ---
 
-### JM160-negation-scope
+### TNK-JM160-negation-scope
 
 **Negation-particle scope binding**
 
@@ -681,12 +681,12 @@ Sub-files (per-construction detail):
 - **Source**: Joüon §160 (לֹא / אַל / אֵין); WO §39.3.3
 - **Macula operationalization**: `Token.pos == "particle"` + `Token.lemma` in NEGATION_LEMMAS (לֹא, אַל, אֵין, בַּל, לְבִלְתִּי). Line-final negation particle with no following verb or predicate on the same line = BIND. Detect: last token on line N is negation particle; line N+1 opens with the negated verb/adjective. אֵין as existential negation (Joüon §160c) requires its predicate; stranding אֵין from its predicate = BIND.
 - **Status**: DRAFT
-- **Backward-compat**: partially C2 (JM103-proclitic-stranding covers the prefix forms); this entry covers standalone negation particles
+- **Backward-compat**: partially C2 (TNK-JM103-proclitic-stranding covers the prefix forms); this entry covers standalone negation particles
 - **Diagnostic examples**:
   - Positive (fires): לֹא alone at line-end, negated verb on N+1 — negation particle stranded from its verb = BIND
   - Positive (fires): אֵין alone at line-end, predicate on N+1 — existential negation stranded from predicate = BIND
   - Negative (does not fire): לֹא + verb on same line (לֹא יֵדַע) — no stranding
-  - Negative (does not fire): אַל in an oath-negation formula — governed by JM-oath-formula; this entry is inactive
+  - Negative (does not fire): אַל in an oath-negation formula — governed by TNK-JM-oath-formula; this entry is inactive
 - **Edge-case handling**: לֹא in a fixed formula (e.g., לֹא תַעֲשֶׂה — command negation in Decalogue) must stay with its verb; the BIND fires if the negation is separated. אֵין followed by a pronominal suffix (אֵינֶנּוּ "he is not") is a complete predication — no stranding is possible; constraint inactive. לְבִלְתִּי (negative purpose complement) requires its following infinitive; stranding לְבִלְתִּי from its infinitive = BIND.
 
 ---
