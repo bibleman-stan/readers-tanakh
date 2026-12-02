@@ -704,7 +704,7 @@ def clear_cache() -> None:
 # ---------------------------------------------------------------------------
 #
 # Several Hebrew Constraint Catalog entries reference "prosodic words" as a
-# weight metric (JM154, JM157, JM168, JM159e, JM125-coordinated, JM123). A
+# weight metric (TNK-JM154, TNK-JM157, TNK-JM168, TNK-JM159e, TNK-JM125-coordinated, TNK-JM123). A
 # prosodic word is a single phonological unit; tokens joined by maqfek (־)
 # form ONE prosodic word, not multiple. This function gives the catalog its
 # operational definition.

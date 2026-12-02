@@ -60,7 +60,7 @@ implementation_conventions:
     never `verb.frame_args["A1"]`. Implement surface fallback for missing frame
     coverage (e.g., אֵת-marker detection for direct objects).
   - >
-    **Bonded-noun-pair lookup.** JM177 uses the 13-pair structural list at
+    **Bonded-noun-pair lookup.** TNK-JM177 uses the 13-pair structural list at
     `validators/_shared/bonded_noun_pairs.py` (`BONDED_NOUN_PAIRS` frozenset
     of frozensets; `is_bonded_pair(lemma_a, lemma_b)` helper). NOT the 88-pair
     `BONDED_LEMMA_PAIRS` in `hendiadys_lemma_pairs.py` (DORMANT verb list,
@@ -73,21 +73,21 @@ bidirectional_test: >
   syntactic dependency arcs that prohibit or require specific line boundaries
   regardless of propositional bidirectional weight.
 open_gaps:
-  - JM123-inf-abs-predicate: infinitive-absolute predicate binding (G9) — Macula
+  - TNK-JM123-inf-abs-predicate: infinitive-absolute predicate binding (G9) — Macula
     operationalization unclear; `type_="infinitive absolute"` exists but
     predicate-role detection requires clause-function disambiguation
-  - JM156-general-fronting: generalized fronted-constituent binding beyond
+  - TNK-JM156-general-fronting: generalized fronted-constituent binding beyond
     short-verse case — Macula topicalization role label needed; lowfat `role`
     values for fronted-topic not confirmed
-  - JM172-coordinate-vs-subordinate: systematic coordinate/subordinate-waw
+  - TNK-JM172-coordinate-vs-subordinate: systematic coordinate/subordinate-waw
     discrimination — Macula `wg_class="cjp"` identifies conjunction phrases
     but subordinate-vs-coordinate clause-type still needs clause-head
     verb-type query
-  - JM160-negation-scope: negation-scope binding across line boundaries —
+  - TNK-JM160-negation-scope: negation-scope binding across line boundaries —
     `pos="particle"` + negation lemma present but scope determination is
     clause-head distance, not yet formalized
-  - JM125-DO-marker-scope: אֵת + heavy NP spread across two lines — overlaps
-    JM125-verb-object-bond but needs dedicated multi-token DO-marker case
+  - TNK-JM125-DO-marker-scope: אֵת + heavy NP spread across two lines — overlaps
+    TNK-JM125-verb-object-bond but needs dedicated multi-token DO-marker case
 ```
 
 ---

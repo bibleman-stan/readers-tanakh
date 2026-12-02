@@ -73,7 +73,7 @@ def strip_points(token: str) -> str:
 @dataclass
 class ConstraintEntry:
     """One catalog constraint."""
-    constraint_id: str  # e.g., "JM158-restrictive-relative"
+    constraint_id: str  # e.g., "TNK-JM158-restrictive-relative"
     title: str
     encoded_question: str  # yes/no
     verdict_family: str  # BIND / SPLIT / MERGE / VIOLATION-FLAG / NO-EFFECT / JUDGMENT-REQUIRED / INFORM
@@ -111,14 +111,14 @@ def parse_catalog_master(path: Path) -> list[ConstraintEntry]:
     # next `### ` or `---` section break.
     # Use a regex that captures the id line and the body up to the next ### or
     # a horizontal rule `---` on its own line.
-    # The heading carries the corpus prefix (atu-method m76/m77, 2026-12-01:
-    # `### TNK-JM154-...`); the id is captured WITHOUT it, so every check keyed
-    # by the bare JM id still joins.
+    # IDs carry the corpus prefix (atu-method m76/m77, 2026-12-01:
+    # `### TNK-JM154-...`) in the canon AND in every check registry, so the id
+    # is captured whole.
     pattern = re.compile(
-        r"^### (?:TNK-)?(JM[A-Za-z0-9-]+(?:-[a-z0-9-]+)?)\s*$"  # id header
+        r"^### (TNK-JM[A-Za-z0-9-]+(?:-[a-z0-9-]+)?)\s*$"  # id header
         r"\n+(?:\*\*([^*]+?)\*\*\s*\n+)?"  # optional bold title
         r"(.+?)"  # body
-        r"(?=^### (?:TNK-)?JM[A-Za-z0-9-]|^## |\Z)",  # next entry, next H2, or EOF
+        r"(?=^### TNK-JM[A-Za-z0-9-]|^## |\Z)",  # next entry, next H2, or EOF
         re.MULTILINE | re.DOTALL,
     )
 
@@ -180,7 +180,7 @@ def register_check(constraint_id: str):
 # ---------------------------------------------------------------------------
 
 
-@register_check("JM13-maqqef-group")
+@register_check("TNK-JM13-maqqef-group")
 def check_maqqef_indivisible(verse_text: str, source_text: str) -> Optional[dict]:
     """Maqqef-group indivisibility: a maqqef-bound prosodic word must not span
     a line break. If two adjacent lines have a maqqef glyph at the boundary
@@ -200,7 +200,7 @@ def check_maqqef_indivisible(verse_text: str, source_text: str) -> Optional[dict
     return {"fires": False, "verdict": "NO-EFFECT", "reason": "no boundary maqqef detected"}
 
 
-@register_check("JM103-proclitic-stranding")
+@register_check("TNK-JM103-proclitic-stranding")
 def check_proclitic_stranded(verse_text: str, source_text: str) -> Optional[dict]:
     """Proclitic line-final stranding: a line must not end with a bare
     proclitic prefix (ל / ב / כ / מ as a standalone token without its host)."""
@@ -220,7 +220,7 @@ def check_proclitic_stranded(verse_text: str, source_text: str) -> Optional[dict
     return {"fires": False, "verdict": "NO-EFFECT", "reason": "no stranded proclitic"}
 
 
-@register_check("JM103e-compound-prep-object")
+@register_check("TNK-JM103e-compound-prep-object")
 def check_compound_prep_object(verse_text: str, source_text: str) -> Optional[dict]:
     """Compound prepositions (לפני / אחרי / מאת / מתחת) cannot strand from
     their object across a line break."""
@@ -241,15 +241,15 @@ def check_compound_prep_object(verse_text: str, source_text: str) -> Optional[di
     return {"fires": False, "verdict": "NO-EFFECT", "reason": "no compound-prep stranding"}
 
 
-# JM158-restrictive-relative removed from this file 2026-05-17 per §7.3 audit β
+# TNK-JM158-restrictive-relative removed from this file 2026-05-17 per §7.3 audit β
 # MUST-FIX #3: registered twice (here + in checks_relative_subordinate module),
 # producing silent-overwrite collision. The Macula-aware version in
 # checks_relative_subordinate.py supersedes this surface heuristic.
 
 
 # Phantom ID stubs removed 2026-05-17 per §7.3 audit α MUST-FIX #9 + audit β MUST-FIX #2:
-#   - "JM150-verbless-clause" — not a catalog ID; real ID is JM154-verbless-clause-nucleus
-#   - "JM155-construct-chain" — not a catalog ID; real ID is JM129-construct-chain
+#   - "TNK-JM150-verbless-clause" — not a catalog ID; real ID is TNK-JM154-verbless-clause-nucleus
+#   - "TNK-JM155-construct-chain" — not a catalog ID; real ID is TNK-JM129-construct-chain
 # Real implementations land via the cluster-module register_with() calls below.
 
 

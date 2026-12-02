@@ -4,12 +4,12 @@
 
 Implements 6 check functions for audit_constraints.py:
 
-  JM125-verb-object-bond        Verb-DO nucleus bond (BIND, HARD, prec 2)
-  JM125-coordinated-objects     Coordinated DO integrity (BIND, HARD, prec 2)
-  JM157-complement-integrity    Obligatory complement integrity (BIND, HARD, prec 2)
-  JM154-verbless-clause-nucleus Verbless-clause nucleus integrity (BIND, HARD, prec 3)
-  JM121-participial-predicate   Participial-predicate nucleus integrity (BIND, HARD, prec 3)
-  JM133-verb-pp-complement      Verb-PP complement bond (BIND, HARD, prec 3)
+  TNK-JM125-verb-object-bond        Verb-DO nucleus bond (BIND, HARD, prec 2)
+  TNK-JM125-coordinated-objects     Coordinated DO integrity (BIND, HARD, prec 2)
+  TNK-JM157-complement-integrity    Obligatory complement integrity (BIND, HARD, prec 2)
+  TNK-JM154-verbless-clause-nucleus Verbless-clause nucleus integrity (BIND, HARD, prec 3)
+  TNK-JM121-participial-predicate   Participial-predicate nucleus integrity (BIND, HARD, prec 3)
+  TNK-JM133-verb-pp-complement      Verb-PP complement bond (BIND, HARD, prec 3)
 
 Each check follows the signature required by audit_constraints.py:
 
@@ -123,15 +123,15 @@ def _align_lines(verse_tokens: list, lines: list[str]) -> dict[int, list]:
 # Closed lists
 # ---------------------------------------------------------------------------
 
-# JM157 — cognition/volition/causative verbs that take obligatory clausal complements
+# TNK-JM157 — cognition/volition/causative verbs that take obligatory clausal complements
 # (כִּי-clause or אֲשֶׁר-clause). Per JM §157.
 #
 # 2026-05-18 §7.3 retroactive audit on Catalog v1: removed אָמַר and נָגַד.
 # Both are SPEECH verbs whose כִּי introduces direct speech (recitativum),
-# not a cognition complement. They were causing spurious JM157 firings on
+# not a cognition complement. They were causing spurious TNK-JM157 firings on
 # narrative speech-frames (e.g., Gen 3:14 וַיֹּאמֶר ... כִּי). Routing to
-# JM157-ki-recitativum is correct; OBLIGATORY_COMPLEMENT_VERBS is for the
-# cognition / volition / causative classes only. JM125-verb-object-bond's
+# TNK-JM157-ki-recitativum is correct; OBLIGATORY_COMPLEMENT_VERBS is for the
+# cognition / volition / causative classes only. TNK-JM125-verb-object-bond's
 # _SPEECH_VERB_LEMMAS provides the parallel suppression on that side.
 OBLIGATORY_COMPLEMENT_VERBS = frozenset({
     "יָדַע",   # know
@@ -160,7 +160,7 @@ _OBL_COMP_SKEL = frozenset({
 _COMPLEMENT_INTRODUCERS = frozenset({"כִּי", "אֲשֶׁר"})
 _COMPLEMENT_SKEL = frozenset({"כי", "אשר"})
 
-# JM133 — verb lemmas that require an obligatory PP complement, and the
+# TNK-JM133 — verb lemmas that require an obligatory PP complement, and the
 # expected preposition lemma (or its consonant skeleton for fallback).
 # Per JM §133 and validate_clause_nucleus_split.py H18.3.
 OBLIGATORY_PP_VERBS: dict[str, str] = {
@@ -259,7 +259,7 @@ def _tokens_on_n_plus_1(stranded: list, n_plus_1_ids: set) -> list:
 
 
 # ---------------------------------------------------------------------------
-# JM125-verb-object-bond
+# TNK-JM125-verb-object-bond
 # ---------------------------------------------------------------------------
 
 def check_JM125_verb_object_bond(
@@ -269,7 +269,7 @@ def check_JM125_verb_object_bond(
     chapter: int,
     verse_num: int,
 ) -> Optional[dict]:
-    """JM125-verb-object-bond — Verb-DO nucleus bond.
+    """TNK-JM125-verb-object-bond — Verb-DO nucleus bond.
 
     Encoded question: Does a finite verb's nominal direct object (frame-arg A1)
     begin the next sense-line rather than appearing on the same line as the verb?
@@ -281,7 +281,7 @@ def check_JM125_verb_object_bond(
     - Speech-verb A1 (לאמר / אמר class): suppressed — clausal A1 is H5b-licensed.
     - Clausal A1 (כי/אשר-introduced content clause): suppressed.
     - Coordinated-object enumeration (וְאֵת opening N+1): suppressed — covered by
-      JM125-coordinated-objects.
+      TNK-JM125-coordinated-objects.
     - Heavy-A1 guard (>8 prosodic words on N+1): downgraded to ADVISORY.
 
     Macula API used: Token.frame_args["A1"], Token.is_finite_verb, Token.lemma,
@@ -333,7 +333,7 @@ def check_JM125_verb_object_bond(
                     # Next non-conjunction token
                     for nt in n1_tokens[1:]:
                         if nt.lemma == "אֵת" and nt.is_particle:
-                            # Coordinated DO — suppress, handled by JM125-coordinated-objects
+                            # Coordinated DO — suppress, handled by TNK-JM125-coordinated-objects
                             stranded = []
                         break
                 if not stranded:
@@ -414,7 +414,7 @@ def check_JM125_verb_object_bond(
 
 
 # ---------------------------------------------------------------------------
-# JM125-coordinated-objects
+# TNK-JM125-coordinated-objects
 # ---------------------------------------------------------------------------
 
 def check_JM125_coordinated_objects(
@@ -424,7 +424,7 @@ def check_JM125_coordinated_objects(
     chapter: int,
     verse_num: int,
 ) -> Optional[dict]:
-    """JM125-coordinated-objects — Coordinated DO integrity.
+    """TNK-JM125-coordinated-objects — Coordinated DO integrity.
 
     Encoded question: When a single verb governs multiple coordinated A1 direct
     objects, are those A1 tokens distributed across distinct sense-lines?
@@ -464,7 +464,7 @@ def check_JM125_coordinated_objects(
                     continue
                 a1_tokens = verb.frame_args.get("A1") or []
                 if len(a1_tokens) < 2:
-                    # Single A1 — covered by JM125-verb-object-bond
+                    # Single A1 — covered by TNK-JM125-verb-object-bond
                     continue
 
                 on_n = [t for t in a1_tokens if t.xml_id in n_ids]
@@ -551,7 +551,7 @@ def check_JM125_coordinated_objects(
 
 
 # ---------------------------------------------------------------------------
-# JM157-complement-integrity
+# TNK-JM157-complement-integrity
 # ---------------------------------------------------------------------------
 
 def check_JM157_complement_integrity(
@@ -561,7 +561,7 @@ def check_JM157_complement_integrity(
     chapter: int,
     verse_num: int,
 ) -> Optional[dict]:
-    """JM157-complement-integrity — Obligatory complement integrity.
+    """TNK-JM157-complement-integrity — Obligatory complement integrity.
 
     Encoded question: Does a cognition/volition/causative verb appear at
     line-end with its obligatory כִּי-clause or אֲשֶׁר-clause beginning the
@@ -692,7 +692,7 @@ def check_JM157_complement_integrity(
 
 
 # ---------------------------------------------------------------------------
-# JM154-verbless-clause-nucleus
+# TNK-JM154-verbless-clause-nucleus
 # ---------------------------------------------------------------------------
 
 def check_JM154_verbless_clause_nucleus(
@@ -702,7 +702,7 @@ def check_JM154_verbless_clause_nucleus(
     chapter: int,
     verse_num: int,
 ) -> Optional[dict]:
-    """JM154-verbless-clause-nucleus — Verbless-clause nucleus integrity.
+    """TNK-JM154-verbless-clause-nucleus — Verbless-clause nucleus integrity.
 
     Encoded question: Is the subject of a verbless clause on line N while
     the predicative PP or nominal predicate begins line N+1, splitting the
@@ -712,11 +712,11 @@ def check_JM154_verbless_clause_nucleus(
     wg_class="pp" or nominal predicate (role="p"). Both token sets within the
     same Macula wg_class="cl" constituent.
 
-    Interaction: JM121-participial-predicate takes priority when N+1 opens
+    Interaction: TNK-JM121-participial-predicate takes priority when N+1 opens
     with a participle — check Token.is_participle first; if True, skip here.
 
     Guard: heavy-predicate exception (>= 6 prosodic words on N+1) → ADVISORY.
-    Guard: casus pendens (JM156) and discourse particle (JM155) take priority.
+    Guard: casus pendens (TNK-JM156) and discourse particle (TNK-JM155) take priority.
 
     Macula API used: Token.is_finite_verb, Token.is_participle, Token.role,
     Token.pos, Token.parent_constituent, Constituent.is_clause, Constituent.is_pp.
@@ -747,10 +747,10 @@ def check_JM154_verbless_clause_nucleus(
             if any(t.is_finite_verb for t in n_tokens):
                 continue
 
-            # JM121 takes priority: if N+1 opens with a participle, skip
+            # TNK-JM121 takes priority: if N+1 opens with a participle, skip
             first_n1 = next((t for t in n1_tokens if t.text.strip()), None)
             if first_n1 and first_n1.is_participle:
-                continue  # Handled by JM121-participial-predicate
+                continue  # Handled by TNK-JM121-participial-predicate
 
             # N+1 must begin with a PP or nominal predicate
             # Macula: Token.parent_constituent.is_pp for PP check
@@ -852,7 +852,7 @@ def check_JM154_verbless_clause_nucleus(
 
 
 # ---------------------------------------------------------------------------
-# JM121-participial-predicate
+# TNK-JM121-participial-predicate
 # ---------------------------------------------------------------------------
 
 def check_JM121_participial_predicate(
@@ -862,7 +862,7 @@ def check_JM121_participial_predicate(
     chapter: int,
     verse_num: int,
 ) -> Optional[dict]:
-    """JM121-participial-predicate — Participial-predicate nucleus integrity.
+    """TNK-JM121-participial-predicate — Participial-predicate nucleus integrity.
 
     Encoded question: Is a subject NP on line N separated from its predicative
     participle on line N+1, splitting a participial-predicate clause nucleus?
@@ -1009,7 +1009,7 @@ def check_JM121_participial_predicate(
 
 
 # ---------------------------------------------------------------------------
-# JM133-verb-pp-complement
+# TNK-JM133-verb-pp-complement
 # ---------------------------------------------------------------------------
 
 def check_JM133_verb_pp_complement(
@@ -1019,7 +1019,7 @@ def check_JM133_verb_pp_complement(
     chapter: int,
     verse_num: int,
 ) -> Optional[dict]:
-    """JM133-verb-pp-complement — Verb-PP complement bond.
+    """TNK-JM133-verb-pp-complement — Verb-PP complement bond.
 
     Encoded question: Is a finite verb with an obligatory PP complement
     (שָׁמַע לְ, פָּנָה אֶל, בָּטַח בְּ, etc.) on line N while that PP
@@ -1200,12 +1200,12 @@ def check_JM133_verb_pp_complement(
 
 # Canonical 5-arg check registry — single source of truth for this module.
 CHECKS_5ARG: dict[str, Callable] = {
-    "JM125-verb-object-bond":        check_JM125_verb_object_bond,
-    "JM125-coordinated-objects":     check_JM125_coordinated_objects,
-    "JM157-complement-integrity":    check_JM157_complement_integrity,
-    "JM154-verbless-clause-nucleus": check_JM154_verbless_clause_nucleus,
-    "JM121-participial-predicate":   check_JM121_participial_predicate,
-    "JM133-verb-pp-complement":      check_JM133_verb_pp_complement,
+    "TNK-JM125-verb-object-bond":        check_JM125_verb_object_bond,
+    "TNK-JM125-coordinated-objects":     check_JM125_coordinated_objects,
+    "TNK-JM157-complement-integrity":    check_JM157_complement_integrity,
+    "TNK-JM154-verbless-clause-nucleus": check_JM154_verbless_clause_nucleus,
+    "TNK-JM121-participial-predicate":   check_JM121_participial_predicate,
+    "TNK-JM133-verb-pp-complement":      check_JM133_verb_pp_complement,
 }
 
 

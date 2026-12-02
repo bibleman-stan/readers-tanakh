@@ -2,17 +2,17 @@
 # -*- coding: utf-8 -*-
 """checks_bound_nominals.py — Constraint checks for the bound-nominals cluster.
 
-Implements JM129-construct-chain using the Macula lowfat IR.
+Implements TNK-JM129-construct-chain using the Macula lowfat IR.
 
 Covered by this file
 --------------------
-  JM129-construct-chain   Construct-chain integrity (BIND, HARD, prec 2)
+  TNK-JM129-construct-chain   Construct-chain integrity (BIND, HARD, prec 2)
 
 Already implemented elsewhere (do NOT re-implement here)
 ---------------------------------------------------------
-  JM13-maqqef-group        audit_constraints.py  check_maqqef_indivisible
-  JM103-proclitic-stranding audit_constraints.py  check_proclitic_stranded
-  JM103e-compound-prep-object audit_constraints.py check_compound_prep_object
+  TNK-JM13-maqqef-group        audit_constraints.py  check_maqqef_indivisible
+  TNK-JM103-proclitic-stranding audit_constraints.py  check_proclitic_stranded
+  TNK-JM103e-compound-prep-object audit_constraints.py check_compound_prep_object
 
 Registration
 ------------
@@ -27,7 +27,7 @@ Two integration paths:
   Path B — shim for the current 2-arg registry (book_slug/chapter/verse_num
       are not available at call time, so the Macula path is skipped and the
       function returns the surface-heuristic fallback only):
-      CHECK_REGISTRY["JM129-construct-chain"] = check_construct_chain_shim
+      CHECK_REGISTRY["TNK-JM129-construct-chain"] = check_construct_chain_shim
 
   The register_with() helper below packages both paths.  Pass the registry dict
   and the optional book_slug resolver; if no resolver is supplied it installs
@@ -152,7 +152,7 @@ def _token_line_map(verse_tokens: list[Token], lines: list[str]) -> dict[str, in
 
 
 # ---------------------------------------------------------------------------
-# JM129-construct-chain — full Macula implementation (5-arg)
+# TNK-JM129-construct-chain — full Macula implementation (5-arg)
 # ---------------------------------------------------------------------------
 
 def check_construct_chain(
@@ -162,7 +162,7 @@ def check_construct_chain(
     chapter: int,
     verse_num: int,
 ) -> Optional[dict]:
-    """JM129 — Construct-chain integrity.
+    """TNK-JM129 — Construct-chain integrity.
 
     Returns {"fires": bool, "verdict": str, "reason": str, "details": dict}.
     Never returns None (fully implemented).
@@ -180,7 +180,7 @@ def check_construct_chain(
       Pass B (token fallback):
         For every adjacent line pair (N, N+1):
           • last token of line N has Token.is_construct == True AND
-          • it does NOT have maqqef after it (maqqef case is JM13's domain) AND
+          • it does NOT have maqqef after it (maqqef case is TNK-JM13's domain) AND
           • first token of line N+1 exists (i.e., there is a following line)
         If yes → CONFLICT (possible construct head stranded without rectum).
 
@@ -278,7 +278,7 @@ def check_construct_chain(
         first_tok_next = lt_n1[0]
         if (
             last_tok.is_construct
-            and not last_tok.has_maqqef_after()  # maqqef case belongs to JM13
+            and not last_tok.has_maqqef_after()  # maqqef case belongs to TNK-JM13
         ):
             return {
                 "fires": True,
@@ -332,7 +332,7 @@ def _check_construct_chain_surface(lines: list[str], error_note: str) -> dict:
         ),
         "details": {
             "macula_error": error_note,
-            "gap": "JM129 requires Macula lowfat XML; surface heuristic not reliable",
+            "gap": "TNK-JM129 requires Macula lowfat XML; surface heuristic not reliable",
         },
     }
 
@@ -349,19 +349,19 @@ def check_construct_chain_shim(verse_text: str, source_text: str) -> Optional[di
     without book coordinates, this shim returns NO-EFFECT with a documented
     gap until audit_constraints.py is upgraded to the 5-arg registry.
 
-    To get the full JM129 check, upgrade CHECK_REGISTRY to pass book_slug,
+    To get the full TNK-JM129 check, upgrade CHECK_REGISTRY to pass book_slug,
     chapter, verse_num and call check_construct_chain() directly.
     """
     return {
         "fires": False,
         "verdict": "NO-EFFECT",
         "reason": (
-            "JM129 shim: book_slug/chapter/verse_num not available in 2-arg "
+            "TNK-JM129 shim: book_slug/chapter/verse_num not available in 2-arg "
             "registry — full Macula check requires 5-arg registry upgrade. "
             "See checks_bound_nominals.register_with() for integration path."
         ),
         "details": {
-            "gap": "Upgrade CHECK_REGISTRY to 5-arg signature to enable JM129",
+            "gap": "Upgrade CHECK_REGISTRY to 5-arg signature to enable TNK-JM129",
         },
     }
 
@@ -371,7 +371,7 @@ def check_construct_chain_shim(verse_text: str, source_text: str) -> Optional[di
 # ---------------------------------------------------------------------------
 
 CHECKS_5ARG: dict[str, Callable] = {
-    "JM129-construct-chain": check_construct_chain,
+    "TNK-JM129-construct-chain": check_construct_chain,
 }
 
 

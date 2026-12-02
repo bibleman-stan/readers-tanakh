@@ -4,10 +4,10 @@
 bonded-pair / formula / cross-verse cluster.
 
 Implements four entries:
-  JM177-bonded-pair          BIND HARD prec 2
-  JM-oath-formula            BIND HARD prec 3
-  JM-cross-verse-continuity  BIND HARD prec 4
-  JM-wayehi-fef-protasis     BIND/SPLIT HARD prec 4
+  TNK-JM177-bonded-pair          BIND HARD prec 2
+  TNK-JM-oath-formula            BIND HARD prec 3
+  TNK-JM-cross-verse-continuity  BIND HARD prec 4
+  TNK-JM-wayehi-fef-protasis     BIND/SPLIT HARD prec 4
 
 Each check follows the extended signature used by audit_constraints.py
 registry: callable(verse_text, source_text, book_slug, chapter, verse_num)
@@ -58,7 +58,7 @@ except ImportError:
     Token = None  # type: ignore[assignment,misc]
 
 # The canonical bonded-pair lookup is `is_bonded_pair(lemma_a, lemma_b)`, but
-# JM177's surface-match path needs to query by *consonant skeleton* (no lemma
+# TNK-JM177's surface-match path needs to query by *consonant skeleton* (no lemma
 # is available until Macula tokens are matched). We derive `skel_pair_map`
 # fresh from the canonical sets on every invocation, which means any future
 # fix to BONDED_NOUN_PAIRS / SELF_PAIR_LEMMAS propagates automatically.
@@ -71,12 +71,12 @@ from _shared.bonded_noun_pairs import (
 # Closed lists
 # ---------------------------------------------------------------------------
 
-# JM177 bonded-pair list and self-pair list now live in the canonical module
+# TNK-JM177 bonded-pair list and self-pair list now live in the canonical module
 # 5-machinery/validators/_shared/bonded_noun_pairs.py. We consult that authoritative source
 # via `is_bonded_pair(lemma_a, lemma_b)`. Building a skeleton-pair lookup here
 # allows the surface-only fallback path when Macula lemmas are unavailable.
 
-# JM-oath-formula: heads of oath formula
+# TNK-JM-oath-formula: heads of oath formula
 # Catalog: חֵי (oath particle, q.v. Joüon §147) in construct before divine name.
 # Lemma in Macula is "חַי" (absolute form); oath use detected via context.
 OATH_FORMULA_LEMMAS: frozenset[str] = frozenset({"חַי"})
@@ -105,7 +105,7 @@ OATH_PROPER_NOUNS: frozenset[str] = frozenset({
 # Typically אִם (sworn negation), כִּי, or a finite verb.
 ASSEVERATION_CONJUNCTIONS: frozenset[str] = frozenset({"אִם", "כִּי"})
 
-# JM-cross-verse-continuity: subordinating conjunctions whose verse-final
+# TNK-JM-cross-verse-continuity: subordinating conjunctions whose verse-final
 # position signals a grammatical unit crossing the verse boundary.
 SUBORDINATING_CONJUNCTIONS: frozenset[str] = frozenset({
     "כִּי",
@@ -124,7 +124,7 @@ SPEECH_FRAME_LEMMAS: frozenset[str] = frozenset({
     "אָמַר",    # bare speech verb at verse-end without content
 })
 
-# JM-wayehi-fef-protasis: lemma of the FEF trigger verb
+# TNK-JM-wayehi-fef-protasis: lemma of the FEF trigger verb
 HAYAH_LEMMA = "הָיָה"
 
 # Temporal-conjunction heads that introduce FEF protases
@@ -201,7 +201,7 @@ def _macula_line_has_finite_verb(tokens: list) -> bool:  # type: ignore[type-arg
 
 
 # ---------------------------------------------------------------------------
-# JM177-bonded-pair
+# TNK-JM177-bonded-pair
 # ---------------------------------------------------------------------------
 
 def check_JM177_bonded_pair(
@@ -211,7 +211,7 @@ def check_JM177_bonded_pair(
     chapter: int = 0,
     verse_num: int = 0,
 ) -> Optional[dict]:
-    """JM177: Bonded pair (hendiadys / merism) integrity.
+    """TNK-JM177: Bonded pair (hendiadys / merism) integrity.
 
     Fires BIND when:
       - Line N ends with token whose lemma is pair[0]
@@ -325,7 +325,7 @@ def check_JM177_bonded_pair(
 
 
 # ---------------------------------------------------------------------------
-# JM-oath-formula
+# TNK-JM-oath-formula
 # ---------------------------------------------------------------------------
 
 def check_JM_oath_formula(
@@ -335,7 +335,7 @@ def check_JM_oath_formula(
     chapter: int = 0,
     verse_num: int = 0,
 ) -> Optional[dict]:
-    """JM-oath-formula: Oath-formula integrity.
+    """TNK-JM-oath-formula: Oath-formula integrity.
 
     Fires BIND when:
       - Line N ends with [בְּ]חֵי + [maqqef] + divine-name/proper-noun token
@@ -481,7 +481,7 @@ def check_JM_oath_formula(
 
 
 # ---------------------------------------------------------------------------
-# JM-cross-verse-continuity
+# TNK-JM-cross-verse-continuity
 # ---------------------------------------------------------------------------
 
 def check_JM_cross_verse_continuity(
@@ -491,7 +491,7 @@ def check_JM_cross_verse_continuity(
     chapter: int = 0,
     verse_num: int = 0,
 ) -> Optional[dict]:
-    """JM-cross-verse-continuity: Cross-verse grammatical-unit continuity.
+    """TNK-JM-cross-verse-continuity: Cross-verse grammatical-unit continuity.
 
     Examines the FINAL token of the current verse against four sub-cases
     (catalog H10):
@@ -503,7 +503,7 @@ def check_JM_cross_verse_continuity(
       Case 3: Speech-frame token (לֵאמֹר) alone at verse-end
               → BIND (speech content continues into next verse)
       Case 4: Bare proclitic conjunction (וְ/וַ prefix without host) at verse-end
-              → BIND (same as JM103 applied cross-verse)
+              → BIND (same as TNK-JM103 applied cross-verse)
 
     The check operates on the verse text + Macula token data.  For cases 1
     and 4 the surface skeleton is sufficient; case 2 requires
@@ -658,7 +658,7 @@ def check_JM_cross_verse_continuity(
 
 
 # ---------------------------------------------------------------------------
-# JM-wayehi-fef-protasis
+# TNK-JM-wayehi-fef-protasis
 # ---------------------------------------------------------------------------
 
 def check_JM_wayehi_fef_protasis(
@@ -668,7 +668,7 @@ def check_JM_wayehi_fef_protasis(
     chapter: int = 0,
     verse_num: int = 0,
 ) -> Optional[dict]:
-    """JM-wayehi-fef-protasis: Wayehi-FEF protasis integrity.
+    """TNK-JM-wayehi-fef-protasis: Wayehi-FEF protasis integrity.
 
     Trigger: וַיְהִי (wayyiqtol of הָיָה) introducing a Frame-Establishing
     Formula with a temporal expression.
@@ -855,10 +855,10 @@ def check_JM_wayehi_fef_protasis(
 # does NOT modify that module's global.  Call register_with() to integrate.
 
 CHECKS_5ARG: dict[str, Callable] = {
-    "JM177-bonded-pair":         check_JM177_bonded_pair,
-    "JM-oath-formula":           check_JM_oath_formula,
-    "JM-cross-verse-continuity": check_JM_cross_verse_continuity,
-    "JM-wayehi-fef-protasis":    check_JM_wayehi_fef_protasis,
+    "TNK-JM177-bonded-pair":         check_JM177_bonded_pair,
+    "TNK-JM-oath-formula":           check_JM_oath_formula,
+    "TNK-JM-cross-verse-continuity": check_JM_cross_verse_continuity,
+    "TNK-JM-wayehi-fef-protasis":    check_JM_wayehi_fef_protasis,
 }
 
 
@@ -892,8 +892,8 @@ if __name__ == "__main__":
 
     print("=== checks_bonded_formula.py self-test ===\n")
 
-    # --- JM177 bonded-pair ---
-    print("JM177-bonded-pair")
+    # --- TNK-JM177 bonded-pair ---
+    print("TNK-JM177-bonded-pair")
     # Positive: חֶסֶד / וֶאֱמֶת across lines (bare lemma forms, no suffix)
     # Surface skeleton of "חֶסֶד" = "חסד"; "וֶאֱמֶת" = "ואמת" → stripping ו → "אמת"
     r = check_JM177_bonded_pair("חֶסֶד\nוֶאֱמֶת יְהוָה", "")
@@ -913,8 +913,8 @@ if __name__ == "__main__":
     print(f"  NEGATIVE (non-pair) fires={r['fires']}")
     print()
 
-    # --- JM-oath-formula ---
-    print("JM-oath-formula")
+    # --- TNK-JM-oath-formula ---
+    print("TNK-JM-oath-formula")
     # Positive: חֵי יְהוָה / כִּי asseveration
     r = check_JM_oath_formula("וְאָמַר חֵי יְהוָה\nכִּי אֶת־הַדָּבָר הַזֶּה לֹא", "")
     assert r and r["fires"], f"Expected BIND, got {r}"
@@ -925,8 +925,8 @@ if __name__ == "__main__":
     print(f"  NEGATIVE fires={r['fires']}")
     print()
 
-    # --- JM-cross-verse-continuity ---
-    print("JM-cross-verse-continuity")
+    # --- TNK-JM-cross-verse-continuity ---
+    print("TNK-JM-cross-verse-continuity")
     # Positive case 1: verse ends with כִּי
     r = check_JM_cross_verse_continuity("וַיַּרְא אֱלֹהִים כִּי", "")
     assert r and r["fires"], f"Expected BIND, got {r}"
@@ -941,8 +941,8 @@ if __name__ == "__main__":
     print(f"  NEGATIVE fires={r['fires']}")
     print()
 
-    # --- JM-wayehi-fef-protasis ---
-    print("JM-wayehi-fef-protasis")
+    # --- TNK-JM-wayehi-fef-protasis ---
+    print("TNK-JM-wayehi-fef-protasis")
     # Positive BIND: wayehi on line 1, temporal content on line 2 with no main clause
     r = check_JM_wayehi_fef_protasis("וַיְהִי בַּיּוֹם\nכַּאֲשֶׁר", "")
     # The temporal "כאשר" appears on next line, no finite verb there

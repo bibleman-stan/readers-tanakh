@@ -2,10 +2,10 @@
 
 Implements four constraints from constraints/particles_and_particles.md:
 
-    JM155-discourse-particle      BIND   HARD     prec 3
-    JM161-interrogative-particle  BIND   HARD     prec 3
-    JM160-negation-scope          BIND   HARD     prec 2
-    JM147-vocative-extraclausal   INFORM ADVISORY prec 6
+    TNK-JM155-discourse-particle      BIND   HARD     prec 3
+    TNK-JM161-interrogative-particle  BIND   HARD     prec 3
+    TNK-JM160-negation-scope          BIND   HARD     prec 2
+    TNK-JM147-vocative-extraclausal   INFORM ADVISORY prec 6
 
 Each check function carries the full Macula-aware signature:
 
@@ -138,7 +138,7 @@ def _surface_tokens(line: str) -> list[str]:
 
 
 # ---------------------------------------------------------------------------
-# JM155-discourse-particle
+# TNK-JM155-discourse-particle
 # BIND  HARD  prec 3
 # ---------------------------------------------------------------------------
 
@@ -262,7 +262,7 @@ def check_JM155_discourse_particle(
 
 
 # ---------------------------------------------------------------------------
-# JM161-interrogative-particle
+# TNK-JM161-interrogative-particle
 # BIND  HARD  prec 3
 # ---------------------------------------------------------------------------
 
@@ -357,7 +357,7 @@ def check_JM161_interrogative_particle(
 
 
 # ---------------------------------------------------------------------------
-# JM160-negation-scope
+# TNK-JM160-negation-scope
 # BIND  HARD  prec 2
 # ---------------------------------------------------------------------------
 
@@ -380,7 +380,7 @@ def check_JM160_negation_scope(
       no separate verb token, the particle alone is bare and fires.
     - Oath-formula context (אַל in an oath) is not detected here;
       the surface check fires conservatively; editorial adjudication per
-      JM-oath-formula resolves the edge case.
+      TNK-JM-oath-formula resolves the edge case.
 
     Source: JM §160; WO §39.3.3.
     """
@@ -462,7 +462,7 @@ def check_JM160_negation_scope(
 
 
 # ---------------------------------------------------------------------------
-# JM147-vocative-extraclausal
+# TNK-JM147-vocative-extraclausal
 # INFORM  ADVISORY  prec 6
 # ---------------------------------------------------------------------------
 
@@ -574,10 +574,10 @@ def check_JM147_vocative_extraclausal(
 
 # Ordered map: constraint ID → full-signature check function.
 CHECKS_5ARG: dict[str, Callable] = {
-    "JM160-negation-scope":         check_JM160_negation_scope,         # prec 2
-    "JM155-discourse-particle":     check_JM155_discourse_particle,      # prec 3
-    "JM161-interrogative-particle": check_JM161_interrogative_particle,  # prec 3
-    "JM147-vocative-extraclausal":  check_JM147_vocative_extraclausal,   # prec 6
+    "TNK-JM160-negation-scope":         check_JM160_negation_scope,         # prec 2
+    "TNK-JM155-discourse-particle":     check_JM155_discourse_particle,      # prec 3
+    "TNK-JM161-interrogative-particle": check_JM161_interrogative_particle,  # prec 3
+    "TNK-JM147-vocative-extraclausal":  check_JM147_vocative_extraclausal,   # prec 6
 }
 
 

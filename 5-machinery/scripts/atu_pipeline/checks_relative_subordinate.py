@@ -4,14 +4,14 @@
 for the relative + subordinate clause cluster.
 
 Implements 8 constraints from constraint_catalog_v1.md:
-  JM158-nonrestrictive-relative  INFORM    ADVISORY prec 7
-  JM156-casus-pendens            SPLIT     HARD     prec 3
-  JM168-purpose-clause           JUDGMENT-REQUIRED ADVISORY prec 5
-  JM159e-conditional-protasis    JUDGMENT-REQUIRED ADVISORY prec 5
-  JM157-ki-recitativum           JUDGMENT-REQUIRED ADVISORY prec 5
-  JM174-gapped-verb              INFORM    ADVISORY prec 6
-  JM123-inf-abs-predicate        BIND      HARD     prec 3
-  JM158-restrictive-relative     BIND      ADVISORY prec 5
+  TNK-JM158-nonrestrictive-relative  INFORM    ADVISORY prec 7
+  TNK-JM156-casus-pendens            SPLIT     HARD     prec 3
+  TNK-JM168-purpose-clause           JUDGMENT-REQUIRED ADVISORY prec 5
+  TNK-JM159e-conditional-protasis    JUDGMENT-REQUIRED ADVISORY prec 5
+  TNK-JM157-ki-recitativum           JUDGMENT-REQUIRED ADVISORY prec 5
+  TNK-JM174-gapped-verb              INFORM    ADVISORY prec 6
+  TNK-JM123-inf-abs-predicate        BIND      HARD     prec 3
+  TNK-JM158-restrictive-relative     BIND      ADVISORY prec 5
     (enhanced Macula version; supersedes surface heuristic in audit_constraints.py
      when Macula XML is available — falls back gracefully when not)
 
@@ -199,7 +199,7 @@ def _all_constituents_recursive(constituents) -> list:
 
 
 # ---------------------------------------------------------------------------
-# JM158-restrictive-relative (enhanced — Macula-driven with surface fallback)
+# TNK-JM158-restrictive-relative (enhanced — Macula-driven with surface fallback)
 # BIND / ADVISORY / prec 5
 # ---------------------------------------------------------------------------
 
@@ -220,7 +220,7 @@ def check_jm158_restrictive_relative(
     sof-pasuq.
 
     Non-restrictive guard: if the head noun token has type_=="proper" or
-    lemma is YHWH-class, route to JM158-nonrestrictive instead of firing here.
+    lemma is YHWH-class, route to TNK-JM158-nonrestrictive instead of firing here.
     """
     lines = _sense_lines(verse_text)
     if len(lines) < 2:
@@ -295,7 +295,7 @@ def check_jm158_restrictive_relative(
                     for t in head_tokens_on_prior
                 )
                 if is_proper:
-                    # Non-restrictive — handled by JM158-nonrestrictive
+                    # Non-restrictive — handled by TNK-JM158-nonrestrictive
                     continue
 
                 return {
@@ -331,7 +331,7 @@ def check_jm158_restrictive_relative(
 
 
 # ---------------------------------------------------------------------------
-# JM158-nonrestrictive-relative
+# TNK-JM158-nonrestrictive-relative
 # INFORM / ADVISORY / prec 7
 # ---------------------------------------------------------------------------
 
@@ -471,7 +471,7 @@ def check_jm158_nonrestrictive_relative(
 
 
 # ---------------------------------------------------------------------------
-# JM156-casus-pendens
+# TNK-JM156-casus-pendens
 # SPLIT / HARD / prec 3
 # ---------------------------------------------------------------------------
 
@@ -573,7 +573,7 @@ def check_jm156_casus_pendens(
 
 
 # ---------------------------------------------------------------------------
-# JM168-purpose-clause
+# TNK-JM168-purpose-clause
 # JUDGMENT-REQUIRED / ADVISORY / prec 5
 # ---------------------------------------------------------------------------
 
@@ -718,7 +718,7 @@ def check_jm168_purpose_clause(
 
 
 # ---------------------------------------------------------------------------
-# JM159e-conditional-protasis
+# TNK-JM159e-conditional-protasis
 # JUDGMENT-REQUIRED / ADVISORY / prec 5
 # ---------------------------------------------------------------------------
 
@@ -842,7 +842,7 @@ def check_jm159e_conditional_protasis(
 
 
 # ---------------------------------------------------------------------------
-# JM157-ki-recitativum
+# TNK-JM157-ki-recitativum
 # JUDGMENT-REQUIRED / ADVISORY / prec 5
 # ---------------------------------------------------------------------------
 
@@ -862,7 +862,7 @@ def check_jm157_ki_recitativum(
     to YHWH? If yes, flag JUDGMENT-REQUIRED for recitativum possibility.
 
     Guard: if prior line N has a cognition/speech verb that would license
-    JM157-complement-integrity (obligatory complement), do NOT fire here —
+    TNK-JM157-complement-integrity (obligatory complement), do NOT fire here —
     the complement constraint takes precedence.
 
     MACULA-GAP: determining whether YHWH is the speaker (vs. merely a
@@ -879,7 +879,7 @@ def check_jm157_ki_recitativum(
                 "reason": "single-line verse"}
 
     # Obligatory-complement verb lemma skeletons — when prior line ends with
-    # these, JM157-complement-integrity governs (not recitativum). The
+    # these, TNK-JM157-complement-integrity governs (not recitativum). The
     # authoritative list lives in checks_clause_nucleus._OBL_COMP_SKEL; we
     # import to avoid drift.
     from checks_clause_nucleus import _OBL_COMP_SKEL as _COMPLEMENT_VERBS
@@ -916,7 +916,7 @@ def check_jm157_ki_recitativum(
             if prior_verbs:
                 last_verb = prior_verbs[-1]
                 if _strip_all(getattr(last_verb, "lemma", "") or "") in _COMPLEMENT_VERBS:
-                    # JM157-complement-integrity governs — skip recitativum check
+                    # TNK-JM157-complement-integrity governs — skip recitativum check
                     continue
 
             # Check for divine speech context:
@@ -991,7 +991,7 @@ def check_jm157_ki_recitativum(
 
 
 # ---------------------------------------------------------------------------
-# JM174-gapped-verb
+# TNK-JM174-gapped-verb
 # INFORM / ADVISORY / prec 6
 # ---------------------------------------------------------------------------
 
@@ -1115,7 +1115,7 @@ def check_jm174_gapped_verb(
 
 
 # ---------------------------------------------------------------------------
-# JM123-inf-abs-predicate
+# TNK-JM123-inf-abs-predicate
 # BIND / HARD / prec 3
 # ---------------------------------------------------------------------------
 
@@ -1266,14 +1266,14 @@ def check_jm123_inf_abs_predicate(
 # constraint-id → check-function mapping. Consumed by register_with() and
 # directly by audit_constraints.py._register_cluster_checks().
 CHECKS_5ARG: dict[str, Callable] = {
-    "JM158-restrictive-relative":   check_jm158_restrictive_relative,
-    "JM158-nonrestrictive-relative": check_jm158_nonrestrictive_relative,
-    "JM156-casus-pendens":           check_jm156_casus_pendens,
-    "JM168-purpose-clause":          check_jm168_purpose_clause,
-    "JM159e-conditional-protasis":   check_jm159e_conditional_protasis,
-    "JM157-ki-recitativum":          check_jm157_ki_recitativum,
-    "JM174-gapped-verb":             check_jm174_gapped_verb,
-    "JM123-inf-abs-predicate":       check_jm123_inf_abs_predicate,
+    "TNK-JM158-restrictive-relative":   check_jm158_restrictive_relative,
+    "TNK-JM158-nonrestrictive-relative": check_jm158_nonrestrictive_relative,
+    "TNK-JM156-casus-pendens":           check_jm156_casus_pendens,
+    "TNK-JM168-purpose-clause":          check_jm168_purpose_clause,
+    "TNK-JM159e-conditional-protasis":   check_jm159e_conditional_protasis,
+    "TNK-JM157-ki-recitativum":          check_jm157_ki_recitativum,
+    "TNK-JM174-gapped-verb":             check_jm174_gapped_verb,
+    "TNK-JM123-inf-abs-predicate":       check_jm123_inf_abs_predicate,
 }
 
 
@@ -1310,21 +1310,21 @@ if __name__ == "__main__":
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
     _SAMPLE_VERSES: list[tuple[str, str]] = [
-        # JM158-restrictive: אשר on line 2 after indefinite head
+        # TNK-JM158-restrictive: אשר on line 2 after indefinite head
         ("הָאִישׁ\nאֲשֶׁר שָׁלַחְתָּ אֵלֵינוּ", "the man whom you sent to us"),
-        # JM158-nonrestrictive: אשר after divine name
+        # TNK-JM158-nonrestrictive: אשר after divine name
         ("יְהוָה אֱלֹהֶיךָ\nאֲשֶׁר הוֹצֵאתִיךָ מִמִּצְרָיִם", "YHWH your God who brought you"),
-        # JM168-purpose-clause: לְ + inf construct (short)
+        # TNK-JM168-purpose-clause: לְ + inf construct (short)
         ("וַיִּשְׁלַח\nלִרְאוֹת אֶת הָאָרֶץ", "and he sent / to see the land"),
-        # JM159e-conditional: short אם protasis
+        # TNK-JM159e-conditional: short אם protasis
         ("אִם תֵּלְכִי אִתִּי\nוְהָלַכְתִּי", "if you go with me / then I will go"),
-        # JM157-ki-recitativum: כי after YHWH context
+        # TNK-JM157-ki-recitativum: כי after YHWH context
         ("נְאֻם יְהוָה\nכִּי אָנֹכִי אֵשֵׁב", "oracle of YHWH / for I will dwell"),
-        # JM174-gapped: parallel bicola, line 2 no verb
+        # TNK-JM174-gapped: parallel bicola, line 2 no verb
         ("יְסַפְּרוּ הַשָּׁמַיִם כְּבוֹדוֹ\nוּמַעֲשֵׂה יָדָיו הָרָקִיעַ", "heavens declare / firmament shows"),
-        # JM156-casus-pendens: no Macula — expect NO-EFFECT
+        # TNK-JM156-casus-pendens: no Macula — expect NO-EFFECT
         ("וְהָאָרֶץ הָיְתָה תֹהוּ", "and the earth was formless"),
-        # JM123-inf-abs: no Macula — expect NO-EFFECT
+        # TNK-JM123-inf-abs: no Macula — expect NO-EFFECT
         ("בָּרֵךְ אֲבָרֶכְךָ", "surely I will bless you"),
     ]
 

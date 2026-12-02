@@ -1,4 +1,4 @@
-"""Bonded noun pairs for JM177-bonded-pair constraint (Hebrew Constraint Catalog v1).
+"""Bonded noun pairs for TNK-JM177-bonded-pair constraint (Hebrew Constraint Catalog v1).
 
 Per Joüon-Muraoka §177 / Waltke-O'Connor §4.6.5: certain noun pairs function as
 single rhetorical-semantic units (hendiadys, merism, or cognate-pair). A line
