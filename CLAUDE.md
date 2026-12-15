@@ -20,8 +20,8 @@ A colometric reading edition of the Hebrew Bible at **tanakh-reader.com**. Each 
 
 | For | Go to |
 |---|---|
-| **decisions waiting on Stan** | `atu-method/Pending-Decisions.md` — this repo has no queue of its own; tag the entry *tanakh* |
-| **decisions already made** | `atu-method/Decision-Log.md` |
+| **decisions waiting on Stan** | `atu-method/method-pending-decisions.md` — this repo has no queue of its own; tag the entry *tanakh* |
+| **decisions already made** | `atu-method/method-decision-log.md` |
 | what is live, per reader | `atu-method/2-evidence/deployment-status.md` — never infer it from this file |
 | the doc map | [`3-project/00-index.md`](3-project/00-index.md) |
 | retractions | [`2-evidence/retraction-log.md`](2-evidence/retraction-log.md) |
