@@ -6,7 +6,7 @@
 
 A colometric reading edition of the Hebrew Bible. The Masoretic Text is reformatted into **sense-lines** — each line one **atomic thought unit (ATU)** — and rendered alongside three conforming layers: transliteration, an interlinear morphological gloss, and the King James English. The formatting recovers compositional architecture that prose paragraphs hide and lets a non-expert reader take Scripture one atomic thought at a time.
 
-**Live at [tanakh-reader.com](https://tanakh-reader.com).** All 39 books are in editorial work; ongoing rule refinement and per-verse review continue corpus-wide.
+**Live at [tanakh-reader.com](https://tanakh-reader.com).**
 
 ## What This Edition Provides
 
@@ -17,37 +17,24 @@ A colometric reading edition of the Hebrew Bible. The Masoretic Text is reformat
 - **Petucha / Setuma** divisions preserved as structural cues.
 - **TaNaK book order** (Torah / Nevi'im / Ketuvim) with Hebrew-primary versification and a Christian-numbering crosswalk.
 
-## Method
+## Edition and rebuild
 
-This edition implements the **ATU Method** — a cross-corpus methodology framework maintained at [atu-method](https://github.com/bibleman-stan/atu-method) and shared with the sibling readers ([readers-gnt](https://github.com/bibleman-stan/readers-gnt), [readers-bofm](https://github.com/bibleman-stan/readers-bofm)).
+The pages in [books](books/) preserve the existing edition. See the
+[publication list](.github/site-files.txt) for the files the site serves.
 
-Every editorial break is positively justified. Three forces operate at every candidate boundary:
+Under [m222](https://github.com/bibleman-stan/atu-method/blob/main/method-decision-log.md),
+the five readers share a computational pipeline and documentation. Each
+automated view follows its named method on a specific edition of the text.
+Stan's hand-curated edition is separate. No old line decision automatically
+changes either one. Keep the deployed pages intact until a replacement is
+verified and approved. Earlier implementation details are available at
+Git tag `before-clean-slate-2026-12-19`.
 
-- **Generative.** Each proposition splits by default (`framework.md §1.1`). Five structural justifications (J1–J5: parallel series, portrait accumulation, speech-act announcement, classical commata, substantive adjunct) extend the rule to non-predicated atomic thoughts.
-- **Subtractive.** Four merge-overrides (M1–M4: bonded-pair, complement integrity, bare-governor indivisibility, fragmented atomic thought) catch cases where naïve application of split-triggers would fragment a unit that should stay whole.
-- **Diagnostic.** When the generative and subtractive forces leave a candidate boundary genuinely ambiguous, a single-image / camera-angle check is the tiebreaker.
-
-The Hebrew layer is the segmentation target; the other three layers conform. The KJV is structurally anchored to the Hebrew via deterministic Strong's-number routing (using the [STEPBible TAHOT](https://github.com/STEPBible/STEPBible-Data) and [viz.bible MetaV](https://viz.bible) substrates). The KJV is the display anchor, never the editorial canvas.
+## Textual evidence
 
 **The te'amim are textual evidence, not editorial authority.** Niqqud, te'amim, sof pasuq, paseq, and versification are preserved as part of the Masoretic textual tradition but carry no force in editorial decisions (this was an explicit canon revision; the project does not implement a te'amim-prior or te'amim-derivative segmentation). The Westminster Leningrad Codex (transmitted via STEPBible TAHOT) is the textual base; OSHB and UXLC serve as transcription cross-checks; Miqra `al pi ha-Mesorah is vendored as Aleppo-tradition reference. The project does not adjudicate the Masoretic Text against ancient versions.
 
 The methodology's grammatical grounding follows standard reference grammars — **Waltke & O'Connor**, *An Introduction to Biblical Hebrew Syntax* (1990), and **Arnold & Choi**, *A Guide to Biblical Hebrew Syntax* (2003) — supplemented by Joüon-Muraoka and GKC.
-
-## Architecture
-
-The repository contains the **editorial corpus** (Hebrew text + per-word display layers + built HTML) and the **Tanakh-specific rules and validators**. The cross-corpus methodology framework, the KJV alignment library, and the shared discipline memories live in [atu-method](https://github.com/bibleman-stan/atu-method).
-
-Pipeline:
-
-| Tier | Path | Source |
-|---|---|---|
-| v0 | `data/text-files/v0/prose/` | Raw STEPBible TAHOT (never edited) |
-| v1 | `data/text-files/v1/he-baseline/` | Historical mechanical draft from te'amim parse (retained for reference) |
-| **v2** (= the v1.5 *stage*; dir name is accidental) | `data/text-files/v2/heb/` | **Deployed mechanical-first ATU output** (BHSA clause-atoms + binding rules; 37 books published 2026-05-22, Aramaic held). Single source of truth the reader builds from — regenerable method output, not hand-edited. See `atu-method/2-evidence/deployment-status.md`. |
-| v2 derived | `data/text-files/v2/{translit,eng-interlinear,eng-kjv}/` | Regenerated from v2/heb per build run |
-| books | `books/<book>/<book>-NN.html` | Built reader pages (one per chapter) |
-
-The Tanakh canon (`private/01-method/colometry-canon.md`) instantiates the framework for Hebrew-specific rules (H1–H19) — maqqef-group indivisibility, construct-chain handling, complement integrity, FEF *wayehi*-protasis, casus pendens, and the rest. A validator suite (`5-machinery/validators/syntax/` for Layer 1 grammatical legality, `5-machinery/validators/colometry/` for Layer 3 editorial rules) runs against every commit through a pre-commit baseline check.
 
 ## Data Sources
 
@@ -82,4 +69,5 @@ Machine-readable citation: [CITATION.cff](CITATION.cff) (auto-rendered by GitHub
 
 ## Contributing
 
-Issues and suggestions welcome via GitHub Issues. Colometric corrections should reference the specific verse and proposed line-break change with the Hebrew-syntactic or atomic-thought rationale; corrections framed purely on te'amim grounds will be evaluated against the canon's positive criteria (see *Method* above).
+When reporting a problem, identify the edition, reference and view. Check
+the supplied text and divisions before proposing a display change.
