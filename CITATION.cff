@@ -34,7 +34,6 @@ references:
     title: "ATU Method: Computational Colometry for Canonical Texts"
     authors:
       - name: "Stan the Bible Man"
-    repository-code: "https://github.com/bibleman-stan/atu-method"
     notes: "Methodology and apparatus used to produce this edition."
   - type: data
     title: "STEPBible TAHOT (Translators Amalgamated Hebrew OT)"
