@@ -1,58 +1,59 @@
-# Tanakh Reader — Claude Code Instructions
+# Tanakh reader: Claude Code instructions
 
-**Work here. Do not hand off.** The gates live where the corpus lives: the
-pre-commit validators and the regression gate in `refresh_book.py` run in this
-repo. (Until 2026-11-30 this file told sessions to hand off to a user-home
-orchestrator at `C:\Users\bibleman\`; that orchestrator was retired in the
-2026-06-28 repo-autonomy reorganization and no longer exists.)
+tanakh-reader.com shows the Hebrew Bible divided into lines, with a transliteration, a word-by-word gloss and the King
+James English under each line.
 
-## What this is
+## What governs the work
 
-A colometric reading edition of the Hebrew Bible at **tanakh-reader.com**. Each line on the page is an atomic thought unit (ATU); four layers stack per Hebrew cola — Hebrew (RTL pointed) / Translit / Interlinear / KJV verbatim. Modern pill toggles archaic→modern on the English row only. Sibling to readers-bofm + readers-gnt.
+- **One plan covers all five readers** (Stan, 2026-12-19, m222): `atu-nlp-wiki/admin/rebuild-plan.md`. What still holds
+  from earlier rulings is in `atu-nlp-wiki/admin/rulings-in-force.md`.
+- **The pages now online stay as they are** until a replacement is checked and Stan approves it.
+- **The old line rules, overrides, holds and adjudications govern nothing in the rebuild.** The old programs stay only
+  where the online edition needs them.
+- The rebuild has two products: automated layers, each a named, published method run by a program on one fixed text, and
+  Stan's edition, made by hand. No program fills in, corrects or scores Stan's edition.
+- **Everything that stays has to be justified,** and a change carries its documentation with it.
 
-- **Data sources**: TAHOT for v0/v1 (word-stream canon); BHSA via Text-Fabric for ATU boundary identification (in `~/repos/biblical-corpora/bhsa/`)
-- **Source files**: `data/text-files/v2/heb/` — the **deployed mechanical-first pipeline** ATU output (BHSA clause-atoms + binding rules; Aramaic verses held). Single source of truth the reader builds from. The *source text* (v0 forms / consonants / niqqud / te'amim) is never modified; the ATU partitions are regenerable method output, **not** a hand-edit oracle.
-- **Build**: `PYTHONIOENCODING=utf-8 py -3 5-machinery/scripts/refresh_book.py --book <slug> --build` runs `apply_validators.py → propagate_editorial_layers.py → regenerate_english.py → build_books.py` with regression-gate enforced
-- **Live deploy**: tanakh-reader.com — GitHub Actions publishes only the paths in `.github/site-files.txt` (since 2026-11-30). A file the reader needs must be on that list.
-- **Pipeline implementation**: `5-machinery/scripts/atu_pipeline_v2/` (mechanical-first, 14 binding rules). What remains **deferred** is the separate **BHSA-canon-migration** — switching the word-*form* source from TAHOT to BHSA; `data/text-files/v2-pipeline-draft/` is scratch for that, NOT the ATU-break status.
+## Who does what
 
-## Where to look
-
-| For | Go to |
+| Who | Does |
 |---|---|
-| **decisions waiting on Stan** | `atu-method/method-pending-decisions.md` — this repo has no queue of its own; tag the entry *tanakh* |
-| **decisions already made** | `atu-method/method-decision-log.md` |
-| what is live, per reader | `atu-method/2-evidence/deployment-status.md` — never infer it from this file |
-| the doc map | [`3-project/00-index.md`](3-project/00-index.md) |
-| retractions | [`2-evidence/retraction-log.md`](2-evidence/retraction-log.md) |
-| cross-corpus method (authoritative for canon) | `atu-method/00-start-here.md`, `atu-method/1-method/framework.md`, `atu-method/1-method/binding-rules-hebrew.md` |
-| pipeline + apparatus docs | `atu-method/3-implementation/toolset-architecture.md`, `atu-method/3-implementation/apparatus.md` |
-| the code | `5-machinery/` (`scripts/`, `validators/`) |
+| **This repo** | the website: pages, display, what gets published |
+| **CodPipe** (Codex, `atu-pipeline`) | the computing: checking editions, word numbers, parses, Text-Fabric, layers |
+| **ClWiki** (`atu-nlp-wiki`) | research, how results are evaluated, the plan |
+| **ClAM** (`atu-method`) | advice on method and source; decisions, open and made |
+| **CodAM** (Codex) | leads the clean-up, challenges designs |
 
-**Before acting on anything decided in another repo, read that repo's session
-transcript** (`JSONL: <workspace>`). Decisions made in `atu-method` or
-`readers-bofm` routinely govern work here.
+A display fault is fixed here. A fault in the data goes to CodPipe. Never change the words
+or a supplied division to repair the display.
 
-## Editorial discipline (Tanakh-specific; applies whenever touching this repo)
+Still open for this reader: matching its text (STEPBible TAHOT) to the ETCBC's. The plan uses the ETCBC's own clauses, and
+the Masoretic accents as a layer of their own.
 
-Moved here 2026-05-29 from user-level `~/.claude/CLAUDE.md` as part of the orientation-file restructure (per-repo-shard recommendation from the absorption audit). These ALL stay load-bearing whenever Hebrew/Tanakh work is in scope:
+## The edition now online
 
-- **Anchor in Hebrew syntax, not English-translation surface.** KJV smooths wayyiqtol chains into English temporal subordinations ("when she saw"). Check Macula `_morph_tag` before agreeing/disagreeing with an editorial intuition sourced from English. Wayyiqtols (`Vqw*`, `Vnw*`) without intervening subordinator = sequential chain → split per framework.
-- **Stan-flagged verse = class-investigation directive.** Diagnose underlying pattern → audit self first (bidirectional test + binding rules from `binding-rules-hebrew.md`) → only if step 2 finds a real gap, investigate corpus-wide.
-- **Editorial-call structure.** When Stan names a verse with desired partition: line 1 = "Got it — [Stan's reading]"; line 2-N = the diff. No leading analytical defense of alternatives.
-- **Cascade integrity.** `apply_validators.py` causes regression → revert → root-cause → fix → re-apply with integrity gate. Do NOT build downstream-recovery tools first.
-- **No editorial overlay has force.** Te'amim, niqqud, sof-pasuq, paseq, versification: preserved for textual fidelity, zero force in editorial decisions.
-- **Audit the foundation, don't assume it.** When residuals cluster and look "irreducible," suspect the substrate first (normalizer/parser/treebank) and verify each form against the ACTUAL parser, not a spelling heuristic — an unaudited foundation poisons every rule above it (51% of EME -eth/-est verbs were mis-tagged behind a suffix-only gap-detector).
-- **Read full untruncated lines; audit proactively.** Truncation hides fractures (subject severed from predicate). When Stan flags ONE symptom, do a full untruncated line-by-line audit of the affected book and surface the rest yourself — don't make him flag them one at a time. Verify expected behavior, not just the absence of a diff.
-- **User-facing site copy stays scholarly — NO internal jargon.** Internal substrate/method terms (gold, spray, judgment-residual, fly-swatting, v1.5/v2 stage labels) must NEVER appear in live reader text — name the actual scholarly object. Scan ported/rebranded reader copy for leaks before deploy.
+| What | Where |
+|---|---|
+| Hebrew lines, and the three layers matched to them | `data/text-files/v2/`: `heb/`, `translit/`, `eng-interlinear/`, `eng-kjv/` |
+| rebuild one book | `PYTHONIOENCODING=utf-8 py -3 5-machinery/scripts/refresh_book.py --book <name> --build` |
+| what gets published | `.github/site-files.txt`; a file the site needs must be on it |
+| map of the documents | `3-project/00-index.md` |
 
-## History
+Committing a change under `v2/heb/` makes the commit hook rebuild that book and add the whole English, gloss,
+transliteration and `books/` folders to the commit. Make sure nothing unrelated is changed there first, and read the
+finished commit.
 
-The full prior operational discipline (183-line CLAUDE.md, before the 2026-05-19
-vault unification) is archived at
-[`_archive/2026-05-19-pre-unification/CLAUDE.md`](_archive/2026-05-19-pre-unification/CLAUDE.md),
-with the old cross-repo directives queue beside it. This file was a hand-off stub
-from 2026-05-19 until 2026-11-30; it was rewritten on `readers-bofm`'s pattern
-under atu-method decision m17.
+The English lines are made with `atu-method/atu_method/kjv_alignment/`, and the Modern words with
+`atu-method/atu_method/swaps/`. Check that both are there before a rebuild.
 
-`Audit-skippable per §7.3 (§7.4 — documentation only; no canon, no rule, no data)`
+## Rules
+
+- **This repository is public.** Commit only what may be given out. Restricted sources stay in `private/`, which is not committed. Keep every license, credit and source declaration.
+- Before a push, look at every commit it would send and what it changes on the site. After it, compare the live page with what you meant to publish.
+- Remove an old program only after checking what calls it. Never delete untracked or private files in a clean-up.
+- Never change the Hebrew source text: letters, vowels or accents.
+- Judge the Hebrew by the Hebrew, not by the King James wording. Look in the MACULA or ETCBC annotation first. Use a pattern in the spelling only where they have nothing.
+- If a commit hook blocks, find the cause. Never run `--update-baseline` without Stan saying so.
+- Never `--no-verify` without Stan saying so.
+- The words on the site are for readers: no internal terms such as "gold", "v1.5" or "substrate".
+- Before acting on a decision made in another repo, read it there. Open decisions: `atu-method/method-pending-decisions.md`; made: `atu-method/method-decision-log.md`.
