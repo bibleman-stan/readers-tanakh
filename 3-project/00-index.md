@@ -1,6 +1,6 @@
 # Handoff Index — Tanakh Reader
 
-These documents capture project state so that any session (human or AI) can spin up with full context. Read them in order.
+These handoffs describe the earlier edition. Start with [the reader guide](../README.md) for current work. Earlier procedures and line rules are historical under m222.
 
 | File | Covers |
 |---|---|
@@ -12,7 +12,7 @@ These documents capture project state so that any session (human or AI) can spin
 
 The slots `02-` and `05-13-` are intentionally skipped. Methodology (the colometry canon) lives in `private/01-method/colometry-canon.md`, not in handoffs, because it is pre-publication scholarly material. The `14-` slot mirrors the bofm/gnt convention so the operational-protocols file occupies the same numeric position across sibling projects (an internal convention only — repos remain publicly siloed per CLAUDE.md).
 
-**Methodology and architecture references**: this repo's methodology canon at `private/01-method/colometry-canon.md` and several handoffs (01, 03, 04) cite framework material that now lives authoritatively in atu-method: `atu-method/1-method/framework.md`, `atu-method/1-method/glossary.md`, `atu-method/3-implementation/architecture.md`, `atu-method/3-implementation/apparatus.md` (the former change-protocol is now framework §7). When reading those handoffs, treat framework-level content as a recap and the atu-method docs as normative. *(Repointed 2026-11-30 from the retired atu-method docs/ folder; the files above were renumbered into the five tiers — the old names survive in their own headings.)*
+For the shared rebuild and current responsibilities, see `../../atu-method/00-start-here.md` (m222).
 
 ---
 
