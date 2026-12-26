@@ -39,6 +39,15 @@ RELA = {"NA": "", "Attr": "relative", "Adju": "adjunct", "Coor": "coordinate wit
         "RgRc": "governed by the noun before", "Spec": "specifies the word before"}
 
 
+def in_english(c, v):
+    """The King James chapter and verse of a Hebrew verse, for the chapters in 2 Nephi (see verse_numbers.py)."""
+    return (9, 1) if (c, v) == (8, 23) else (9, v + 1) if c == 9 else (c, v)
+
+
+def in_hebrew(c, v):
+    return (8, 23) if (c, v) == (9, 1) else (9, v - 1) if c == 9 else (c, v)
+
+
 def bare(s):
     return re.sub("[^\u05d0-\u05ea]", "", unicodedata.normalize("NFD", s))
 
@@ -56,6 +65,8 @@ feat = {n: node_feature(BHSA / f"{n}.tf") for n in
 slots = edge_feature(BHSA / "oslots.tf")
 verse_nodes = {int(feat["verse"][n]): n for n, t in feat["otype"].items()
                if t == "verse" and feat["book"].get(n) == "Jesaia" and feat["chapter"].get(n) == str(CH)}
+if CH == 52:
+    verse_nodes = {v: verse_nodes[v] for v in (1, 2)}      # 2 Nephi has only these two
 heb, place = {}, {}                      # verse -> [(word, trailer)];  slot -> (verse, word number)
 for v, node in sorted(verse_nodes.items()):
     heb[v], cur = [], ""
@@ -63,6 +74,9 @@ for v, node in sorted(verse_nodes.items()):
         if s in feat["qere_utf8"]:
             print(f"margin reading at {CH}:{v}: text {feat['g_word_utf8'][s]}, margin {feat['qere_utf8'][s]}")
         cur += feat["qere_utf8"].get(s, feat["g_word_utf8"][s])
+        while " " in cur:                # a name of several written words is one word in the BHSA (Shear-jashub)
+            first, cur = cur.split(" ", 1)
+            heb[v].append((first, " "))
         place[s] = (v, len(heb[v]) + 1)
         trailer = feat["trailer_utf8"].get(s, "")
         if trailer:
@@ -76,7 +90,7 @@ other = {"TAHOT": collections.defaultdict(list), "MACULA": collections.defaultdi
 strongs = collections.defaultdict(list)
 for line in TAHOT.read_text(encoding="utf-8").split("\n"):
     m = re.match(rf"Isa\.(\d+)\.(\d+)(?:\((\d+)\.(\d+)\))?#\d+=\S+\t([^\t]*)\t[^\t]*\t[^\t]*\t([^\t]*)", line)
-    if m and int(m[3] or m[1]) == CH:
+    if m and int(m[3] or m[1]) == CH and int(m[4] or m[2]) in heb:
         v = int(m[4] or m[2])
         other["TAHOT"][v].append(m[5].split("\\")[0])      # without the punctuation and paragraph marks
         strongs[v].append({int(x) for x in re.findall(r"\{H(\d+)", m[6])})
@@ -111,8 +125,11 @@ for name, text in other.items():
 kjv = collections.defaultdict(list)
 with open(BRIDGE, encoding="utf-8", newline="") as f:
     for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
-        if r["book"] == "2 Nephi" and r["isaiah"].startswith(f"{CH}:") and r["n"]:
-            kjv[int(r["isaiah"].split(":")[1])].append(
+        if r["book"] != "2 Nephi" or not r["n"]:
+            continue
+        c, v = in_hebrew(*map(int, r["isaiah"].split(":")))
+        if c == CH:
+            kjv[v].append(
                 (int(r["n"]), r["kjv"], r["italic"] == "1", [int(x[1:]) for x in r["strongs"].split()]))
 match = {}
 for line in (HERE / f"isaiah-{CH:02}-match.txt").read_text(encoding="utf-8").split("\n"):
@@ -129,7 +146,7 @@ for line in (HERE / f"isaiah-{CH:02}-match.txt").read_text(encoding="utf-8").spl
             assert (not nums) == italic, (v, w, "supplied words must be the italic ones")
             assert all(1 <= x <= len(heb[v]) for x in nums), (v, w)
             match[v].append((w, nums))
-assert set(match) == set(kjv) == set(heb), "verse numbers differ: this chapter needs a verse table"
+assert set(match) == set(kjv) == set(heb), "not the same verses"
 agree, differ = 0, []
 for v, words in kjv.items():
     for (n, w, _, tags), (_, nums) in zip(sorted(words), match[v]):
@@ -176,7 +193,9 @@ for v, words in heb.items():
         if len(set(marks)) > 1:
             sys.exit(f"{v} {w}: two dividing accents, decide by hand")
         if i == len(words):
-            assert METEG in w and SOF_PASUQ in trailer and not marks, (v, w)
+            assert SOF_PASUQ in trailer and not marks, (v, w)
+            if METEG not in w:
+                print(f"{CH}:{v} {w}: no silluq is written at the end of the verse; the table has one all the same")
             marks = [("silluq", 1)]
         elif not marks and MUNAH in w and PASEQ in trailer:
             marks = [("munah with a stroke (legarmeh, or munah and paseq)", 4)]
@@ -192,7 +211,10 @@ for n, t in feat["otype"].items():
     if t == "clause_atom" and slots[n][0] in place:      # a clause in one piece, or one piece of an interrupted clause
         end, whole = slots[n][-1], clause_of[slots[n][-1]]
         v, i = place[end]
-        assert place.get(end + 1) != (v, i), "a clause ends inside a word"
+        if place.get(end + 1) == (v, i):     # only an "and", written together with the clause that interrupts
+            assert len(slots[n]) == 1 and bare(feat["g_word_utf8"][end]) == "\u05d5", (v, i)
+            print(f"no row: at {CH}:{v} word {i} an interrupted clause has only the prefix \"and\" before the break")
+            continue
         typ, rela = feat["typ"][whole], RELA[feat["rela"][whole]]
         broken = "" if end == slots[whole][-1] else "interrupted here, goes on later"
         kind = f"clause {typ}: " + ", ".join(x for x in (TYPE.get(typ, "finite or imperative verb"), rela, broken) if x)
@@ -206,7 +228,7 @@ with open(out, "w", encoding="utf-8", newline="\n") as f:
     for v, i, _, witness, kind, grade, sent in sorted(rows):
         before, after, a, b, gap, state, why = english(v, i)
         following = heb[v][i][0] if i < len(heb[v]) else ""
-        print(f"{CH}:{v}", i, heb[v][i - 1][0], following, witness, kind, grade, sent, f"{CH}:{v}",
+        print(f"{CH}:{v}", i, heb[v][i - 1][0], following, witness, kind, grade, sent, "%d:%d" % in_english(CH, v),
               before, after, a, b, gap, state, why, sep="\t", file=f)
 
 # ---------- the counts used in README.md

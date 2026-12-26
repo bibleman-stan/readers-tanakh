@@ -1,0 +1,32 @@
+hebrew_verse	hebrew_word_no	hebrew_word_before	hebrew_word_after	witness	kind	accent_grade	bhsa_sentence_ends	kjv_verse	kjv_before	kjv_after	kjv_n_before	kjv_n_after	supplied_between	english_position	why_unclear
+52:1	1	עוּרִ֥י	עוּרִ֛י	clause	clause ZIm0: finite or imperative verb		yes	52:1	Awake	awake put on	1	2		clear	
+52:1	2	עוּרִ֛י	לִבְשִׁ֥י	clause	clause ZIm0: finite or imperative verb		yes	52:1	Awake awake	put on thy	2	3		clear	
+52:1	2	עוּרִ֛י	לִבְשִׁ֥י	accent	tevir	3		52:1	Awake awake	put on thy	2	3		clear	
+52:1	4	עֻזֵּ֖ךְ	צִיֹּ֑ון	clause	clause ZIm0: finite or imperative verb		no	52:1	on thy strength	O Zion put	6	7		clear	
+52:1	4	עֻזֵּ֖ךְ	צִיֹּ֑ון	accent	tifha	2		52:1	on thy strength	O Zion put	6	7		clear	
+52:1	5	צִיֹּ֑ון	לִבְשִׁ֣י	clause	clause Voct: vocative		yes	52:1	strength O Zion	put on thy	8	9		clear	
+52:1	5	צִיֹּ֑ון	לִבְשִׁ֣י	accent	atnah	1		52:1	strength O Zion	put on thy	8	9		clear	
+52:1	6	לִבְשִׁ֣י	בִּגְדֵ֣י	accent	munah with a stroke (legarmeh, or munah and paseq)	4		52:1	Zion put on	thy beautiful garments	10	11		clear	
+52:1	8	תִפְאַרְתֵּ֗ךְ	יְרוּשָׁלִַ֨ם֙	clause	clause ZIm0: finite or imperative verb		no	52:1	thy beautiful garments	O Jerusalem the	13	14		clear	
+52:1	8	תִפְאַרְתֵּ֗ךְ	יְרוּשָׁלִַ֨ם֙	accent	revia	3		52:1	thy beautiful garments	O Jerusalem the	13	14		clear	
+52:1	9	יְרוּשָׁלִַ֨ם֙	עִ֣יר	accent	pashta	3		52:1	garments O Jerusalem	the holy city	15	16		clear	
+52:1	11	הַקֹּ֔דֶשׁ	כִּ֣י	clause	clause Voct: vocative		yes	52:1	the holy city	for henceforth there	18	19		clear	
+52:1	11	הַקֹּ֔דֶשׁ	כִּ֣י	accent	zaqef qatan	2		52:1	the holy city	for henceforth there	18	19		clear	
+52:1	14	יֹוסִ֛יף	יָבֹא	clause	clause xYq0: finite or imperative verb		yes	52:1	there shall no	more come into	23	24		clear	
+52:1	14	יֹוסִ֛יף	יָבֹא	accent	tevir	3		52:1	there shall no	more come into	23	24		clear	
+52:1	17	עֹ֖וד	עָרֵ֥ל	accent	tifha	2		52:1	come into thee	the uncircumcised and	27	28		clear	
+52:1	19	וְטָמֵֽא		clause	clause ZYqX: finite or imperative verb		yes	52:1	and the unclean		32			verse end	
+52:1	19	וְטָמֵֽא		accent	silluq	1		52:1	and the unclean		32			verse end	
+52:2	2	מֵעָפָ֛ר	ק֥וּמִי	clause	clause ZIm0: finite or imperative verb		yes	52:2	from the dust	arise and sit	5	6		clear	
+52:2	2	מֵעָפָ֛ר	ק֥וּמִי	accent	tevir	3		52:2	from the dust	arise and sit	5	6		clear	
+52:2	3	ק֥וּמִי	שְּׁבִ֖י	clause	clause ZIm0: finite or imperative verb		yes	52:2	the dust arise	sit down O	6	8	and	clear, but for supplied words	
+52:2	4	שְּׁבִ֖י	יְרֽוּשָׁלִָ֑ם	clause	clause ZIm0: finite or imperative verb		no	52:2	and sit down	O Jerusalem loose	9	10		clear	
+52:2	4	שְּׁבִ֖י	יְרֽוּשָׁלִָ֑ם	accent	tifha	2		52:2	and sit down	O Jerusalem loose	9	10		clear	
+52:2	5	יְרֽוּשָׁלִָ֑ם	הִֽתְפַּתְּחִי֙	clause	clause Voct: vocative		yes	52:2	down O Jerusalem	loose thyself from	11	12		clear	
+52:2	5	יְרֽוּשָׁלִָ֑ם	הִֽתְפַּתְּחִי֙	accent	atnah	1		52:2	down O Jerusalem	loose thyself from	11	12		clear	
+52:2	6	הִֽתְפַּתְּחִי֙	מֹוסְרֵ֣י	accent	pashta	3		52:2	Jerusalem loose thyself	from the bands	13	14		clear	
+52:2	8	צַוָּארֵ֔ךְ	שְׁבִיָּ֖ה	clause	clause ZIm0: finite or imperative verb		no	52:2	of thy neck	O captive daughter	19	20		clear	
+52:2	8	צַוָּארֵ֔ךְ	שְׁבִיָּ֖ה	accent	zaqef qatan	2		52:2	of thy neck	O captive daughter	19	20		clear	
+52:2	9	שְׁבִיָּ֖ה	בַּת	accent	tifha	2		52:2	neck O captive	daughter of Zion	21	22		clear	
+52:2	11	צִיֹּֽון		clause	clause Voct: vocative		yes	52:2	daughter of Zion		24			verse end	
+52:2	11	צִיֹּֽון		accent	silluq	1		52:2	daughter of Zion		24			verse end	

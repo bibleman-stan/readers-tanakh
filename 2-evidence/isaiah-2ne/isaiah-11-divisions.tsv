@@ -1,0 +1,174 @@
+hebrew_verse	hebrew_word_no	hebrew_word_before	hebrew_word_after	witness	kind	accent_grade	bhsa_sentence_ends	kjv_verse	kjv_before	kjv_after	kjv_n_before	kjv_n_after	supplied_between	english_position	why_unclear
+11:1	2	חֹ֖טֶר	מִגֵּ֣זַע	accent	tifha	2		11:1	forth a rod	out of the	7	8		clear	
+11:1	4	יִשָׁ֑י	וְנֵ֖צֶר	clause	clause WQtX: finite or imperative verb		yes	11:1	stem of Jesse	and a Branch	13	14		clear	
+11:1	4	יִשָׁ֑י	וְנֵ֖צֶר	accent	atnah	1		11:1	stem of Jesse	and a Branch	13	14		clear	
+11:1	5	וְנֵ֖צֶר	מִשָּׁרָשָׁ֥יו	accent	tifha	2		11:1	and a Branch	shall grow out	16	17		clear	
+11:1	7	יִפְרֶֽה		clause	clause WXYq: finite or imperative verb		yes	11:1	of his roots		22			verse end	
+11:1	7	יִפְרֶֽה		accent	silluq	1		11:1	of his roots		22			verse end	
+11:2	2	עָלָ֖יו	ר֣וּחַ	accent	tifha	2		11:2						unclear	in English "the spirit of the LORD" (after the division in Hebrew) comes before "shall rest upon him" (before it)
+11:2	4	יְהוָ֑ה	ר֧וּחַ	accent	atnah	1		11:2	rest upon him	the spirit of	10	11		clear	
+11:2	7	וּבִינָ֗ה	ר֤וּחַ	accent	revia	3		11:2	wisdom and understanding	the spirit of	16	17		clear	
+11:2	9	עֵצָה֙	וּגְבוּרָ֔ה	accent	pashta	3		11:2	spirit of counsel	and might the	20	21		clear	
+11:2	10	וּגְבוּרָ֔ה	ר֥וּחַ	accent	zaqef qatan	2		11:2	counsel and might	the spirit of	22	23		clear	
+11:2	12	דַּ֖עַת	וְיִרְאַ֥ת	accent	tifha	2		11:2	spirit of knowledge	and of the	26	27		clear	
+11:2	14	יְהוָֽה		clause	clause WQtX: finite or imperative verb		yes	11:2	of the LORD		33			verse end	
+11:2	14	יְהוָֽה		accent	silluq	1		11:2	of the LORD		33			verse end	
+11:3	1	וַהֲרִיחֹ֖ו	בְּיִרְאַ֣ת	accent	tifha	2		11:3	of quick understanding	in the fear	7	8		clear	
+11:3	3	יְהוָ֑ה	וְלֹֽא	clause	clause NmCl: no verb (nominal)		yes	11:3	of the LORD	and he shall	13	14		clear	
+11:3	3	יְהוָ֑ה	וְלֹֽא	accent	atnah	1		11:3	of the LORD	and he shall	13	14		clear	
+11:3	6	עֵינָיו֙	יִשְׁפֹּ֔וט	accent	pashta	3		11:3						unclear	in English "he shall judge" (after the division in Hebrew) comes before "not after the sight of his eyes" (before it)
+11:3	7	יִשְׁפֹּ֔וט	וְלֹֽא	clause	clause WxY0: finite or imperative verb		yes	11:3	of his eyes	neither reprove after	24	25		clear	
+11:3	7	יִשְׁפֹּ֔וט	וְלֹֽא	accent	zaqef qatan	2		11:3	of his eyes	neither reprove after	24	25		clear	
+11:3	10	אָזְנָ֖יו	יֹוכִֽיחַ	accent	tifha	2		11:3						unclear	in English "reprove" (after the division in Hebrew) comes before "after the hearing of his ears" (before it)
+11:3	11	יֹוכִֽיחַ		clause	clause WxY0: finite or imperative verb		yes	11:3	of his ears		32			verse end	
+11:3	11	יֹוכִֽיחַ		accent	silluq	1		11:3	of his ears		32			verse end	
+11:4	2	בְּצֶ֨דֶק֙	דַּלִּ֔ים	accent	pashta	3		11:4	shall he judge	the poor and	6	7		clear	
+11:4	3	דַּלִּ֔ים	וְהֹוכִ֥יחַ	clause	clause WQt0: finite or imperative verb		yes	11:4	judge the poor	and reprove with	8	9		clear	
+11:4	3	דַּלִּ֔ים	וְהֹוכִ֥יחַ	accent	zaqef qatan	2		11:4	judge the poor	and reprove with	8	9		clear	
+11:4	5	בְּמִישֹׁ֖ור	לְעַנְוֵי	accent	tifha	2		11:4	reprove with equity	for the meek	12	13		clear	
+11:4	7	אָ֑רֶץ	וְהִֽכָּה	clause	clause WQt0: finite or imperative verb		yes	11:4	of the earth	and he shall	18	19		clear	
+11:4	7	אָ֑רֶץ	וְהִֽכָּה	accent	atnah	1		11:4	of the earth	and he shall	18	19		clear	
+11:4	9	אֶ֨רֶץ֙	בְּשֵׁ֣בֶט	accent	pashta	3		11:4	smite the earth	with the rod	24	25		clear	
+11:4	11	פִּ֔יו	וּבְר֥וּחַ	clause	clause WQt0: finite or imperative verb		yes	11:4	of his mouth	and with the	30	31		clear	
+11:4	11	פִּ֔יו	וּבְר֥וּחַ	accent	zaqef qatan	2		11:4	of his mouth	and with the	30	31		clear	
+11:4	13	שְׂפָתָ֖יו	יָמִ֥ית	accent	tifha	2		11:4	of his lips	shall he slay	37	38		clear	
+11:4	15	רָשָֽׁע		clause	clause WxY0: finite or imperative verb		yes	11:4	slay the wicked		42			verse end	
+11:4	15	רָשָֽׁע		accent	silluq	1		11:4	slay the wicked		42			verse end	
+11:5	2	צֶ֖דֶק	אֵזֹ֣ור	accent	tifha	2		11:5	righteousness shall be	the girdle of	4	5		clear	
+11:5	4	מָתְנָ֑יו	וְהָאֱמוּנָ֖ה	clause	clause WQtX: finite or imperative verb		no	11:5	of his loins	and faithfulness the	9	10		clear	
+11:5	4	מָתְנָ֑יו	וְהָאֱמוּנָ֖ה	accent	atnah	1		11:5	of his loins	and faithfulness the	9	10		clear	
+11:5	5	וְהָאֱמוּנָ֖ה	אֵזֹ֥ור	accent	tifha	2		11:5	loins and faithfulness	the girdle of	11	12		clear	
+11:5	7	חֲלָצָֽיו		clause	clause Ellp: verb left out (ellipsis)		yes	11:5	of his reins		16			verse end	
+11:5	7	חֲלָצָֽיו		accent	silluq	1		11:5	of his reins		16			verse end	
+11:6	2	זְאֵב֙	עִם	accent	pashta	3		11:6	also shall dwell	with the lamb	5	6		clear	
+11:6	4	כֶּ֔בֶשׂ	וְנָמֵ֖ר	clause	clause WQtX: finite or imperative verb		yes	11:6	with the lamb	and the leopard	8	9		clear	
+11:6	4	כֶּ֔בֶשׂ	וְנָמֵ֖ר	accent	zaqef qatan	2		11:6	with the lamb	and the leopard	8	9		clear	
+11:6	5	וְנָמֵ֖ר	עִם	accent	tifha	2		11:6	and the leopard	shall lie down	11	12		clear	
+11:6	8	יִרְבָּ֑ץ	וְעֵ֨גֶל	clause	clause WXYq: finite or imperative verb		yes	11:6	with the kid	and the calf	17	18		clear	
+11:6	8	יִרְבָּ֑ץ	וְעֵ֨גֶל	accent	atnah	1		11:6	with the kid	and the calf	17	18		clear	
+11:6	11	וּמְרִיא֙	יַחְדָּ֔ו	accent	pashta	3		11:6	and the fatling	together and a	27	28		clear	
+11:6	12	יַחְדָּ֔ו	וְנַ֥עַר	clause	clause NmCl: no verb (nominal)		yes	11:6	the fatling together	and a little	28	29		clear	
+11:6	12	יַחְדָּ֔ו	וְנַ֥עַר	accent	zaqef qatan	2		11:6	the fatling together	and a little	28	29		clear	
+11:6	14	קָטֹ֖ן	נֹהֵ֥ג	accent	tifha	2		11:6	a little child	shall lead them	32	33		clear	
+11:6	16	בָּֽם		clause	clause Ptcp: participle		yes	11:6	shall lead them		35			verse end	
+11:6	16	בָּֽם		accent	silluq	1		11:6	shall lead them		35			verse end	
+11:7	2	וָדֹב֙	תִּרְעֶ֔ינָה	accent	pashta	3		11:7	and the bear	shall feed their	6	7		clear	
+11:7	3	תִּרְעֶ֔ינָה	יַחְדָּ֖ו	accent	zaqef qatan	2		11:7	bear shall feed	their young ones	8	9		clear	
+11:7	4	יַחְדָּ֖ו	יִרְבְּצ֣וּ	clause	clause WXYq: finite or imperative verb		yes	11:7						unclear	in English "their young ones shall lie down" (after the division in Hebrew) comes before "together" (before it)
+11:7	4	יַחְדָּ֖ו	יִרְבְּצ֣וּ	accent	tifha	2		11:7						unclear	in English "their young ones shall lie down" (after the division in Hebrew) comes before "together" (before it)
+11:7	6	יַלְדֵיהֶ֑ן	וְאַרְיֵ֖ה	clause	clause ZYqX: finite or imperative verb		yes	11:7	lie down together	and the lion	15	16		clear	
+11:7	6	יַלְדֵיהֶ֑ן	וְאַרְיֵ֖ה	accent	atnah	1		11:7	lie down together	and the lion	15	16		clear	
+11:7	7	וְאַרְיֵ֖ה	כַּבָּקָ֥ר	accent	tifha	2		11:7	and the lion	shall eat straw	18	19		clear	
+11:7	10	תֶּֽבֶן		clause	clause WXYq: finite or imperative verb		yes	11:7	like the ox		24			verse end	
+11:7	10	תֶּֽבֶן		accent	silluq	1		11:7	like the ox		24			verse end	
+11:8	2	יֹונֵ֖ק	עַל	accent	tifha	2		11:8	child shall play	on the hole	6	7		clear	
+11:8	5	פָּ֑תֶן	וְעַל֙	clause	clause WQtX: finite or imperative verb		yes	11:8	of the asp	and the weaned	12	13		clear	
+11:8	5	פָּ֑תֶן	וְעַל֙	accent	atnah	1		11:8	of the asp	and the weaned	12	13		clear	
+11:8	6	וְעַל֙	מְאוּרַ֣ת	accent	pashta	3		11:8						unclear	in English "the weaned child shall put his hand" (after the division in Hebrew) comes before "on" (before it)
+11:8	8	צִפְעֹונִ֔י	גָּמ֖וּל	accent	zaqef qatan	2		11:8						unclear	in English "the weaned child shall put his hand" (after the division in Hebrew) comes before "on the cockatrice' den" (before it)
+11:8	9	גָּמ֖וּל	יָדֹ֥ו	accent	tifha	2		11:8						unclear	in English "shall put his hand" (after the division in Hebrew) comes before "on the cockatrice' den" (before it)
+11:8	11	הָדָֽה		clause	clause WXQt: finite or imperative verb		yes	11:8	the cockatrice' den		24			verse end	
+11:8	11	הָדָֽה		accent	silluq	1		11:8	the cockatrice' den		24			verse end	
+11:9	2	יָרֵ֥עוּ	וְלֹֽא	clause	clause xYq0: finite or imperative verb		yes	11:9	shall not hurt	nor destroy in	4	5		clear	
+11:9	4	יַשְׁחִ֖יתוּ	בְּכָל	accent	tifha	2		11:9	hurt nor destroy	in all my	6	7		clear	
+11:9	7	קָדְשִׁ֑י	כִּֽי	clause	clause WxY0: finite or imperative verb		yes	11:9	my holy mountain	for the earth	11	12		clear	
+11:9	7	קָדְשִׁ֑י	כִּֽי	accent	atnah	1		11:9	my holy mountain	for the earth	11	12		clear	
+11:9	10	הָאָ֗רֶץ	דֵּעָה֙	accent	revia	3		11:9	shall be full	of the knowledge	17	18		clear	
+11:9	11	דֵּעָה֙	אֶת	accent	pashta	3		11:9	of the knowledge	of the LORD	20	21		clear	
+11:9	13	יְהוָ֔ה	כַּמַּ֖יִם	clause	clause xQtX: finite or imperative verb		yes	11:9	of the LORD	as the waters	23	24		clear	
+11:9	13	יְהוָ֔ה	כַּמַּ֖יִם	accent	zaqef qatan	2		11:9	of the LORD	as the waters	23	24		clear	
+11:9	14	כַּמַּ֖יִם	לַיָּ֥ם	accent	tifha	2		11:9	as the waters	cover the sea	26	27		clear	
+11:9	16	מְכַסִּֽים		clause	clause Ptcp: participle		yes	11:9	cover the sea		29			verse end	
+11:9	16	מְכַסִּֽים		accent	silluq	1		11:9	cover the sea		29			verse end	
+11:10	1	וְהָיָה֙	בַּיֹּ֣ום	accent	pashta	3		11:10						unclear	in English "in that day" (after the division in Hebrew) comes before "there shall be" (before it)
+11:10	3	הַה֔וּא	שֹׁ֣רֶשׁ	clause	clause WQt0: finite or imperative verb		yes	11:10	there shall be	a root of	7	8		clear	
+11:10	3	הַה֔וּא	שֹׁ֣רֶשׁ	accent	zaqef qatan	2		11:10	there shall be	a root of	7	8		clear	
+11:10	5	יִשַׁ֗י	אֲשֶׁ֤ר	clause	clause CPen: casus pendens		no	11:10	root of Jesse	which shall stand	11	12		clear	
+11:10	5	יִשַׁ֗י	אֲשֶׁ֤ר	accent	revia	3		11:10	root of Jesse	which shall stand	11	12		clear	
+11:10	7	עֹמֵד֙	לְנֵ֣ס	accent	pashta	3		11:10	which shall stand	for an ensign	14	15		clear	
+11:10	9	עַמִּ֔ים	אֵלָ֖יו	clause	clause Ptcp: participle, relative		no	11:10	of the people	to it shall	20	21		clear	
+11:10	9	עַמִּ֔ים	אֵלָ֖יו	accent	zaqef qatan	2		11:10	of the people	to it shall	20	21		clear	
+11:10	10	אֵלָ֖יו	גֹּויִ֣ם	accent	tifha	2		11:10	people to it	shall the Gentiles	22	23		clear	
+11:10	12	יִדְרֹ֑שׁוּ	וְהָיְתָ֥ה	clause	clause XYqt: finite or imperative verb, resumes an earlier word		yes	11:10	the Gentiles seek	and his rest	26	27		clear	
+11:10	12	יִדְרֹ֑שׁוּ	וְהָיְתָ֥ה	accent	atnah	1		11:10	the Gentiles seek	and his rest	26	27		clear	
+11:10	14	מְנֻחָתֹ֖ו	כָּבֹֽוד	accent	tifha	2		11:10	rest shall be	glorious	31	32		clear	
+11:10	15	כָּבֹֽוד		clause	clause WQtX: finite or imperative verb		yes	11:10	shall be glorious		32			verse end	
+11:10	15	כָּבֹֽוד		accent	silluq	1		11:10	shall be glorious		32			verse end	
+11:11	1	וְהָיָ֣ה	בַּיֹּ֣ום	accent	munah with a stroke (legarmeh, or munah and paseq)	4		11:11	come to pass	in that day	6	7		clear	
+11:11	3	הַה֗וּא	יֹוסִ֨יף	clause	clause WQt0: finite or imperative verb		yes	11:11	in that day	the Lord shall	9	11	that	clear, but for supplied words	
+11:11	3	הַה֗וּא	יֹוסִ֨יף	accent	revia	3		11:11	in that day	the Lord shall	9	11	that	clear, but for supplied words	
+11:11	5	אֲדֹנָ֤י	שֵׁנִית֙	accent	paseq, a separating stroke after a joining accent			11:11						unclear	in English "his hand" (after the division in Hebrew) comes before "again" (before it)
+11:11	6	שֵׁנִית֙	יָדֹ֔ו	accent	pashta	3		11:11						unclear	in English "his hand" (after the division in Hebrew) comes before "again the second time" (before it)
+11:11	7	יָדֹ֔ו	לִקְנֹ֖ות	clause	clause ZYqX: finite or imperative verb		no	11:11	the second time	to recover the	20	21		clear	
+11:11	7	יָדֹ֔ו	לִקְנֹ֖ות	accent	zaqef qatan	2		11:11	the second time	to recover the	20	21		clear	
+11:11	8	לִקְנֹ֖ות	אֶת	accent	tifha	2		11:11	time to recover	the remnant of	22	23		clear	
+11:11	11	עַמֹּ֑ו	אֲשֶׁ֣ר	clause	clause InfC: infinitive construct, adjunct		no	11:11	of his people	which shall be	27	28		clear	
+11:11	11	עַמֹּ֑ו	אֲשֶׁ֣ר	accent	atnah	1		11:11	of his people	which shall be	27	28		clear	
+11:11	15	וּמִמִּצְרַ֜יִם	וּמִפַּתְרֹ֣וס	accent	geresh	4		11:11	and from Egypt	and from Pathros	36	37		clear	
+11:11	17	וּמִכּ֗וּשׁ	וּמֵעֵילָ֤ם	accent	revia	3		11:11	and from Cush	and from Elam	42	43		clear	
+11:11	19	וּמִשִּׁנְעָר֙	וּמֵ֣חֲמָ֔ת	accent	pashta	3		11:11	and from Shinar	and from Hamath	48	49		clear	
+11:11	20	וּמֵ֣חֲמָ֔ת	וּמֵאִיֵּ֖י	accent	zaqef qatan	2		11:11	and from Hamath	and from the	51	52		clear	
+11:11	21	וּמֵאִיֵּ֖י	הַיָּֽם	accent	tifha	2		11:11	from the islands	of the sea	55	56		clear	
+11:11	22	הַיָּֽם		clause	clause xYq0: finite or imperative verb, relative		yes	11:11	of the sea		58			verse end	
+11:11	22	הַיָּֽם		accent	silluq	1		11:11	of the sea		58			verse end	
+11:12	2	נֵס֙	לַגֹּויִ֔ם	accent	pashta	3		11:12	up an ensign	for the nations	7	8		clear	
+11:12	3	לַגֹּויִ֔ם	וְאָסַ֖ף	clause	clause WQt0: finite or imperative verb		yes	11:12	for the nations	and shall assemble	10	11		clear	
+11:12	3	לַגֹּויִ֔ם	וְאָסַ֖ף	accent	zaqef qatan	2		11:12	for the nations	and shall assemble	10	11		clear	
+11:12	4	וְאָסַ֖ף	נִדְחֵ֣י	accent	tifha	2		11:12	and shall assemble	the outcasts of	13	14		clear	
+11:12	6	יִשְׂרָאֵ֑ל	וּנְפֻצֹ֤ות	clause	clause WQt0: finite or imperative verb		yes	11:12	outcasts of Israel	and gather together	17	18		clear	
+11:12	6	יִשְׂרָאֵ֑ל	וּנְפֻצֹ֤ות	accent	atnah	1		11:12	outcasts of Israel	and gather together	17	18		clear	
+11:12	8	יְהוּדָה֙	יְקַבֵּ֔ץ	accent	pashta	3		11:12						unclear	in English "gather together" (after the division in Hebrew) comes before "the dispersed of Judah" (before it)
+11:12	9	יְקַבֵּ֔ץ	מֵאַרְבַּ֖ע	accent	zaqef qatan	2		11:12	dispersed of Judah	from the four	24	25		clear	
+11:12	10	מֵאַרְבַּ֖ע	כַּנְפֹ֥ות	accent	tifha	2		11:12	from the four	corners of the	27	28		clear	
+11:12	12	הָאָֽרֶץ		clause	clause WxY0: finite or imperative verb		yes	11:12	of the earth		31			verse end	
+11:12	12	הָאָֽרֶץ		accent	silluq	1		11:12	of the earth		31			verse end	
+11:13	1	וְסָ֨רָה֙	קִנְאַ֣ת	accent	pashta	3		11:13						unclear	in English "The envy of Ephraim" (after the division in Hebrew) comes before "also shall depart" (before it)
+11:13	3	אֶפְרַ֔יִם	וְצֹרְרֵ֥י	clause	clause WQtX: finite or imperative verb		yes	11:13	Ephraim shall depart	and the adversaries	7	8		clear	
+11:13	3	אֶפְרַ֔יִם	וְצֹרְרֵ֥י	accent	zaqef qatan	2		11:13	Ephraim shall depart	and the adversaries	7	8		clear	
+11:13	5	יְהוּדָ֖ה	יִכָּרֵ֑תוּ	accent	tifha	2		11:13	adversaries of Judah	shall be cut	12	13		clear	
+11:13	6	יִכָּרֵ֑תוּ	אֶפְרַ֨יִם֙	clause	clause WXYq: finite or imperative verb		yes	11:13	be cut off	Ephraim shall not	16	17		clear	
+11:13	6	יִכָּרֵ֑תוּ	אֶפְרַ֨יִם֙	accent	atnah	1		11:13	be cut off	Ephraim shall not	16	17		clear	
+11:13	7	אֶפְרַ֨יִם֙	לֹֽא	accent	pashta	3		11:13	cut off Ephraim	shall not envy	17	18		clear	
+11:13	11	יְהוּדָ֔ה	וִֽיהוּדָ֖ה	clause	clause XYqt: finite or imperative verb		yes	11:13	not envy Judah	and Judah shall	21	22		clear	
+11:13	11	יְהוּדָ֔ה	וִֽיהוּדָ֖ה	accent	zaqef qatan	2		11:13	not envy Judah	and Judah shall	21	22		clear	
+11:13	12	וִֽיהוּדָ֖ה	לֹֽא	accent	tifha	2		11:13	Judah and Judah	shall not vex	23	24		clear	
+11:13	16	אֶפְרָֽיִם		clause	clause WXYq: finite or imperative verb		yes	11:13	not vex Ephraim		27			verse end	
+11:13	16	אֶפְרָֽיִם		accent	silluq	1		11:13	not vex Ephraim		27			verse end	
+11:14	3	פְּלִשְׁתִּים֙	יָ֔מָּה	accent	pashta	3		11:14	of the Philistines	toward the west	10	11		clear	
+11:14	4	יָ֔מָּה	יַחְדָּ֖ו	clause	clause WQt0: finite or imperative verb		yes	11:14	toward the west	they shall spoil	13	14		clear	
+11:14	4	יָ֔מָּה	יַחְדָּ֖ו	accent	zaqef qatan	2		11:14	toward the west	they shall spoil	13	14		clear	
+11:14	5	יַחְדָּ֖ו	יָבֹ֣זּוּ	accent	tifha	2		11:14						unclear	in English "they shall spoil them of the east" (after the division in Hebrew) comes before "together" (before it)
+11:14	9	קֶ֑דֶם	אֱדֹ֤ום	clause	clause xYq0: finite or imperative verb		yes	11:14	the east together	they shall lay	21	22		clear	
+11:14	9	קֶ֑דֶם	אֱדֹ֤ום	accent	atnah	1		11:14	the east together	they shall lay	21	22		clear	
+11:14	11	וּמֹואָב֙	מִשְׁלֹ֣וח	accent	pashta	3		11:14						unclear	in English "they shall lay their hand" (after the division in Hebrew) comes before "upon Edom and Moab" (before it)
+11:14	13	יָדָ֔ם	וּבְנֵ֥י	clause	clause NmCl: no verb (nominal)		yes	11:14	Edom and Moab	and the children	30	31		clear	
+11:14	13	יָדָ֔ם	וּבְנֵ֥י	accent	zaqef qatan	2		11:14	Edom and Moab	and the children	30	31		clear	
+11:14	15	עַמֹּ֖ון	מִשְׁמַעְתָּֽם	accent	tifha	2		11:14	children of Ammon	shall obey them	35	36		clear	
+11:14	16	מִשְׁמַעְתָּֽם		clause	clause NmCl: no verb (nominal)		yes	11:14	shall obey them		38			verse end	
+11:14	16	מִשְׁמַעְתָּֽם		accent	silluq	1		11:14	shall obey them		38			verse end	
+11:15	2	יְהוָ֗ה	אֵ֚ת	accent	revia	3		11:15	shall utterly destroy	the tongue of	6	7		clear	
+11:15	3	אֵ֚ת	לְשֹׁ֣ון	accent	yetiv	3		11:15						unclear	the Hebrew word before the division has no English word
+11:15	6	מִצְרַ֔יִם	וְהֵנִ֥יף	clause	clause WQtX: finite or imperative verb		yes	11:15	the Egyptian sea	and with his	12	13		clear	
+11:15	6	מִצְרַ֔יִם	וְהֵנִ֥יף	accent	zaqef qatan	2		11:15	the Egyptian sea	and with his	12	13		clear	
+11:15	8	יָדֹ֛ו	עַל	accent	tevir	3		11:15						unclear	in English "with his mighty wind" (after the division in Hebrew) comes before "shall he shake his hand" (before it)
+11:15	10	הַנָּהָ֖ר	בַּעְיָ֣ם	accent	tifha	2		11:15						unclear	in English "with his mighty wind" (after the division in Hebrew) comes before "shall he shake his hand over the river" (before it)
+11:15	12	רוּחֹ֑ו	וְהִכָּ֨הוּ֙	clause	clause WQt0: finite or imperative verb		yes	11:15	over the river	and shall smite	25	26		clear	
+11:15	12	רוּחֹ֑ו	וְהִכָּ֨הוּ֙	accent	atnah	1		11:15	over the river	and shall smite	25	26		clear	
+11:15	13	וְהִכָּ֨הוּ֙	לְשִׁבְעָ֣ה	accent	pashta	3		11:15	shall smite it	in the seven	29	30		clear	
+11:15	15	נְחָלִ֔ים	וְהִדְרִ֖יךְ	clause	clause WQt0: finite or imperative verb		yes	11:15	the seven streams	and make men	33	34		clear	
+11:15	15	נְחָלִ֔ים	וְהִדְרִ֖יךְ	accent	zaqef qatan	2		11:15	the seven streams	and make men	33	34		clear	
+11:15	16	וְהִדְרִ֖יךְ	בַּנְּעָלִֽים	accent	tifha	2		11:15	men go over	dryshod	38	39		clear	
+11:15	17	בַּנְּעָלִֽים		clause	clause WQt0: finite or imperative verb		yes	11:15	go over dryshod		39			verse end	
+11:15	17	בַּנְּעָלִֽים		accent	silluq	1		11:15	go over dryshod		39			verse end	
+11:16	2	מְסִלָּ֔ה	לִשְׁאָ֣ר	accent	zaqef qatan	2		11:16	be an highway	for the remnant	6	7		clear	
+11:16	4	עַמֹּ֔ו	אֲשֶׁ֥ר	clause	clause WQtX: finite or imperative verb		no	11:16	of his people	which shall be	12	13		clear	
+11:16	4	עַמֹּ֔ו	אֲשֶׁ֥ר	accent	zaqef qatan	2		11:16	of his people	which shall be	12	13		clear	
+11:16	6	יִשָּׁאֵ֖ר	מֵֽאַשּׁ֑וּר	accent	tifha	2		11:16	shall be left	from Assyria like	16	17		clear	
+11:16	7	מֵֽאַשּׁ֑וּר	כַּאֲשֶׁ֤ר	clause	clause xYq0: finite or imperative verb, relative		no	11:16	left from Assyria	like as it	18	19		clear	
+11:16	7	מֵֽאַשּׁ֑וּר	כַּאֲשֶׁ֤ר	accent	atnah	1		11:16	left from Assyria	like as it	18	19		clear	
+11:16	9	הָֽיְתָה֙	לְיִשְׂרָאֵ֔ל	accent	pashta	3		11:16	as it was	to Israel in	22	23		clear	
+11:16	10	לְיִשְׂרָאֵ֔ל	בְּיֹ֥ום	accent	zaqef qatan	2		11:16	was to Israel	in the day	24	25		clear	
+11:16	11	בְּיֹ֥ום	עֲלֹתֹ֖ו	clause	clause xQt0: finite or imperative verb, adjunct		no	11:16	in the day	that he came	27	28		clear	
+11:16	12	עֲלֹתֹ֖ו	מֵאֶ֥רֶץ	accent	tifha	2		11:16	he came up	out of the	31	32		clear	
+11:16	14	מִצְרָֽיִם		clause	clause InfC: infinitive construct, governed by the noun before		yes	11:16	land of Egypt		37			verse end	
+11:16	14	מִצְרָֽיִם		accent	silluq	1		11:16	land of Egypt		37			verse end	

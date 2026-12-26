@@ -1,0 +1,34 @@
+# Isaiah 14: each King James word with the number of the Hebrew word it renders.
+# Made by hand (Claude, ClTanakh, 2026-12-26). The rules are at the head of isaiah-02-match.txt.
+1 For/1 the/3 LORD/3 will/2 have/2 mercy/2 on/5 Jacob/5 and/6 will/6 yet/7 choose/6 Israel/8 and/9 set/9 them/9 in/10 their/11 own/11 land/11 and/12 the/13 strangers/13 shall/12 be/12 joined/12 with/14 them/14 and/15 they/15 shall/15 cleave/15 to/16 the/17 house/17 of/18 Jacob/18
+2 And/1 the/2 people/2 shall/1 take/1 them/1 and/3 bring/3 them/3 to/4 their/5 place/5 and/6 the/7 house/7 of/8 Israel/8 shall/6 possess/6 them/6 in/9 the/10 land/10 of/11 the/11 LORD/11 for/12 servants/12 and/13 handmaids/13 and/14 they/14 shall/14 take/15 them/15 captives/15 whose/16 captives/16 they/16 were/16 and/17 they/17 shall/17 rule/17 over/18 their/18 oppressors/18
+3 And/1 it/1 shall/1 come/1 to/1 pass/1 in/2 the/2 day/2 that/3 the/4 LORD/4 shall/3 give/3 thee/5 rest/3 from/6 thy/6 sorrow/6 and/7 from/7 thy/7 fear/7 and/8 from/8 the/10 hard/10 bondage/9 wherein/11 thou/13 wast/12 made/12 to/12 serve/12
+4 That/1 thou/1 shalt/1 take/1 up/1 this/3 proverb/2 against/4 the/5 king/5 of/6 Babylon/6 and/7 say/7 How/8 hath/9 the/10 oppressor/10 ceased/9 the/12 golden/12 city/12 ceased/11
+5 The/2 LORD/2 hath/1 broken/1 the/3 staff/3 of/4 the/4 wicked/4 and/0 the/5 sceptre/5 of/6 the/6 rulers/6
+6 He/1 who/1 smote/1 the/2 people/2 in/3 wrath/3 with/5+6 a/5+6 continual/5+6 stroke/4 he/7 that/7 ruled/7 the/9 nations/9 in/8 anger/8 is/10 persecuted/10 and/0 none/11 hindereth/12
+7 The/4 whole/3 earth/4 is/1 at/1 rest/1 and/0 is/2 quiet/2 they/5 break/5 forth/5 into/6 singing/6
+8 Yea/1 the/2 fir/2 trees/2 rejoice/3 at/4 thee/4 and/0 the/5 cedars/5 of/6 Lebanon/6 saying/0 Since/7 thou/8 art/8 laid/8 down/8 no/9 feller/11 is/10 come/10 up/10 against/12 us/12
+9 Hell/1 from/2 beneath/2 is/3 moved/3 for/4 thee/4 to/5 meet/5 thee/0 at/6 thy/6 coming/6 it/7 stirreth/7 up/7 the/9 dead/9 for/8 thee/8 even/0 all/10 the/11 chief/11 ones/11 of/12 the/12 earth/12 it/13 hath/13 raised/13 up/13 from/14 their/14 thrones/14 all/15 the/16 kings/16 of/17 the/17 nations/17
+10 All/1 they/1 shall/2 speak/2 and/3 say/3 unto/4 thee/4 Art/7 thou/6 also/5 become/7 weak/7 as/8 we/8 art/10 thou/10 become/10 like/10 unto/9 us/9
+11 Thy/3 pomp/3 is/1 brought/1 down/1 to/2 the/2 grave/2 and/0 the/4 noise/4 of/5 thy/5 viols/5 the/8 worm/8 is/7 spread/7 under/6 thee/6 and/9 the/10 worms/10 cover/9 thee/9
+12 How/1 art/2 thou/2 fallen/2 from/3 heaven/3 O/4 Lucifer/4 son/5 of/6 the/6 morning/6 how/0 art/7 thou/7 cut/7 down/7 to/8 the/8 ground/8 which/9 didst/9 weaken/9 the/10+11 nations/10+11
+13 For/1 thou/1 hast/2 said/2 in/3 thine/3 heart/3 I/5 will/5 ascend/5 into/4 heaven/4 I/9 will/9 exalt/9 my/10 throne/10 above/6 the/7 stars/7 of/8 God/8 I/11 will/11 sit/11 also/11 upon/12 the/12 mount/12 of/13 the/13 congregation/13 in/14 the/14 sides/14 of/15 the/15 north/15
+14 I/1 will/1 ascend/1 above/2 the/3 heights/3 of/4 the/4 clouds/4 I/5 will/5 be/5 like/5 the/6 most/6 High/6
+15 Yet/1 thou/4 shalt/4 be/4 brought/4 down/4 to/2 hell/3 to/5 the/6 sides/6 of/7 the/7 pit/7
+16 They/1 that/1 see/1 thee/1 shall/3 narrowly/3 look/3 upon/2 thee/2 and/0 consider/5 thee/4 saying/0 Is/0 this/6 the/7 man/7 that/8 made/8 the/9 earth/9 to/8 tremble/8 that/10 did/10 shake/10 kingdoms/11
+17 That/0 made/1 the/2 world/2 as/3 a/3 wilderness/3 and/4 destroyed/5 the/4 cities/4 thereof/4 that/0 opened/8 not/7 the/9 house/9 of/6 his/6 prisoners/6
+18 All/1 the/2 kings/2 of/3 the/3 nations/3 even/0 all/4 of/4 them/4 lie/5 in/6 glory/6 every/7 one/7 in/8 his/8 own/8 house/8
+19 But/1 thou/1 art/2 cast/2 out/2 of/3 thy/3 grave/3 like/5 an/5 abominable/5 branch/4 and/0 as/0 the/6 raiment/6 of/7 those/7 that/7 are/7 slain/7 thrust/8 through/8 with/9 a/9 sword/9 that/10 go/10 down/10 to/11 the/12 stones/12 of/13 the/13 pit/13 as/14 a/14 carcase/14 trodden/15 under/15 feet/15
+20 Thou/2 shalt/2 not/1 be/2 joined/2 with/3 them/3 in/4 burial/4 because/5 thou/7 hast/7 destroyed/7 thy/6 land/6 and/0 slain/9 thy/8 people/8 the/13 seed/13 of/14 evildoers/14 shall/11 never/10+12 be/11 renowned/11
+21 Prepare/1 slaughter/3 for/2 his/2 children/2 for/4 the/4 iniquity/4 of/5 their/5 fathers/5 that/7 they/7 do/7 not/6 rise/7 nor/8 possess/8 the/9 land/9 nor/10 fill/10 the/11 face/11 of/12 the/12 world/12 with/13 cities/13
+22 For/1 I/1 will/1 rise/1 up/1 against/2 them/2 saith/3 the/4 LORD/4 of/5 hosts/5 and/6 cut/6 off/6 from/7 Babylon/7 the/8 name/8 and/9 remnant/9 and/10 son/10 and/11 nephew/11 saith/12 the/13 LORD/13
+23 I/1 will/1 also/1 make/1 it/1 a/2 possession/2 for/3 the/3 bittern/3 and/4 pools/4 of/5 water/5 and/6 I/6 will/6 sweep/6 it/6 with/7 the/7 besom/7 of/8 destruction/8 saith/9 the/10 LORD/10 of/11 hosts/11
+24 The/2 LORD/2 of/3 hosts/3 hath/1 sworn/1 saying/4 Surely/5+6 as/7 I/8 have/8 thought/8 so/9 shall/10 it/10 come/10 to/10 pass/10 and/11 as/11 I/12 have/12 purposed/12 so/0 shall/14 it/13 stand/14
+25 That/1 I/1 will/1 break/1 the/2 Assyrian/2 in/3 my/3 land/3 and/4 upon/4 my/5 mountains/5 tread/6 him/6 under/6 foot/6 then/7 shall/7 his/9 yoke/9 depart/7 from/8 off/8 them/8 and/10 his/10 burden/10 depart/13 from/11 off/11 their/12 shoulders/12
+26 This/1 is/0 the/2 purpose/2 that/3 is/3 purposed/3 upon/4 the/6 whole/5 earth/6 and/7 this/7 is/0 the/8 hand/8 that/9 is/9 stretched/9 out/9 upon/10 all/11 the/12 nations/12
+27 For/1 the/2 LORD/2 of/3 hosts/3 hath/4 purposed/4 and/5 who/5 shall/6 disannul/6 it/0 and/7 his/7 hand/7 is/0 stretched/8 out/8 and/9 who/9 shall/10 turn/10 it/10 back/10
+28 In/1 the/1 year/1 that/2 king/3 Ahaz/4 died/2 was/5 this/7 burden/6
+29 Rejoice/2 not/1 thou/4 whole/4 Palestina/3 because/5 the/7 rod/7 of/8 him/8 that/8 smote/8 thee/8 is/6 broken/6 for/9 out/11 of/11 the/11 serpent's/11 root/10 shall/12 come/12 forth/12 a/13 cockatrice/13 and/14 his/14 fruit/14 shall/0 be/0 a/15 fiery/15 flying/16 serpent/15
+30 And/1 the/2 firstborn/2 of/3 the/3 poor/3 shall/1 feed/1 and/4 the/4 needy/4 shall/6 lie/6 down/6 in/5 safety/5 and/7 I/7 will/7 kill/7 thy/9 root/9 with/8 famine/8 and/10 he/11 shall/11 slay/11 thy/10 remnant/10
+31 Howl/1 O/2 gate/2 cry/3 O/4 city/4 thou/7 whole/7 Palestina/6 art/0 dissolved/5 for/8 there/11 shall/11 come/11 from/9 the/9 north/9 a/10 smoke/10 and/12 none/12 shall/0 be/0 alone/13 in/14 his/14 appointed/14 times/14
+32 What/1 shall/2 one/0 then/1 answer/2 the/3 messengers/3 of/4 the/4 nation/4 That/5 the/6 LORD/6 hath/7 founded/7 Zion/8 and/9 the/11 poor/11 of/12 his/12 people/12 shall/10 trust/10 in/9 it/9

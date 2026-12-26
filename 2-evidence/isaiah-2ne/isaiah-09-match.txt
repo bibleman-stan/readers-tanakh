@@ -1,0 +1,23 @@
+# Isaiah 9: each King James word with the number of the Hebrew word it renders.
+# Made by hand (Claude, ClTanakh, 2026-12-26). The rules are at the head of isaiah-02-match.txt.
+# Verses have their Hebrew numbers: Hebrew 1 to 20 are 2 to 21 in English.
+1 The/1 people/1 that/2 walked/2 in/3 darkness/3 have/4 seen/4 a/6 great/6 light/5 they/7 that/7 dwell/7 in/8 the/8 land/8 of/9 the/9 shadow/9 of/9 death/9 upon/12 them/12 hath/11 the/10 light/10 shined/11
+2 Thou/1 hast/1 multiplied/1 the/2 nation/2 and/0 not/3 increased/4 the/5 joy/5 they/6 joy/6 before/7 thee/7 according/8 to/8 the/8 joy/8 in/9 harvest/9 and/0 as/10 men/0 rejoice/11 when/12 they/12 divide/12 the/13 spoil/13
+3 For/1 thou/11 hast/11 broken/11 the/3 yoke/3 of/4 his/4 burden/4 and/5 the/6 staff/6 of/7 his/7 shoulder/7 the/8 rod/8 of/9 his/10 oppressor/9 as/12 in/12 the/12 day/12 of/13 Midian/13
+4 For/1 every/2 battle/3 of/4 the/4 warrior/4 is/0 with/5 confused/5 noise/5 and/6 garments/6 rolled/7 in/8 blood/8 but/9 this/0 shall/9 be/9 with/10 burning/10 and/0 fuel/11 of/12 fire/12
+5 For/1 unto/4 us/4 a/2 child/2 is/3 born/3 unto/7 us/7 a/5 son/5 is/6 given/6 and/8 the/9 government/9 shall/8 be/8 upon/10 his/11 shoulder/11 and/12 his/13 name/13 shall/12 be/12 called/12 Wonderful/14 Counsellor/15 The/17 mighty/17 God/16 The/18 everlasting/18 Father/18 The/19 Prince/19 of/20 Peace/20
+6 Of/1 the/1 increase/1 of/2 his/0 government/2 and/3 peace/3 there/0 shall/0 be/0 no/4 end/5 upon/6 the/7 throne/7 of/8 David/8 and/9 upon/9 his/10 kingdom/10 to/11 order/11 it/12 and/13 to/13 establish/13 it/13 with/14 judgment/14 and/15 with/15 justice/15 from/16 henceforth/16 even/17 for/17 ever/18 The/19 zeal/19 of/20 the/20 LORD/20 of/21 hosts/21 will/22 perform/22 this/23
+7 The/3 Lord/3 sent/2 a/1 word/1 into/4 Jacob/4 and/5 it/5 hath/5 lighted/5 upon/6 Israel/6
+8 And/1 all/3 the/2 people/2 shall/1 know/1 even/0 Ephraim/4 and/5 the/5 inhabitant/5 of/6 Samaria/6 that/10 say/10 in/7 the/7 pride/7 and/8 stoutness/8 of/9 heart/9
+9 The/1 bricks/1 are/2 fallen/2 down/2 but/3 we/4 will/4 build/4 with/3 hewn/3 stones/3 the/5 sycomores/5 are/6 cut/6 down/6 but/7 we/8 will/8 change/8 them/0 into/0 cedars/7
+10 Therefore/1 the/2 LORD/2 shall/1 set/1 up/1 the/4 adversaries/4 of/5 Rezin/5 against/6 him/6 and/7 join/9 his/8 enemies/8 together/9
+11 The/1 Syrians/1 before/2 and/3 the/3 Philistines/3 behind/4 and/5 they/5 shall/5 devour/5 Israel/7 with/8 open/8 mouth/9 For/10 all/10 this/11 his/14 anger/14 is/13 not/12 turned/13 away/13 but/15 his/16 hand/16 is/0 stretched/17 out/17 still/15
+12 For/1 the/1 people/1 turneth/3 not/2 unto/4 him/5 that/5 smiteth/5 them/5 neither/6+9 do/10 they/10 seek/10 the/7 LORD/7 of/8 hosts/8
+13 Therefore/1 the/2 LORD/2 will/1 cut/1 off/1 from/3 Israel/3 head/4 and/5 tail/5 branch/6 and/7 rush/7 in/9 one/9 day/8
+14 The/1 ancient/1 and/2+3 honourable/2+3 he/4 is/0 the/5 head/5 and/6 the/6 prophet/6 that/7 teacheth/7 lies/8 he/9 is/0 the/10 tail/10
+15 For/1 the/2 leaders/2 of/4 this/4 people/3 cause/5 them/0 to/5 err/5 and/6 they/0 that/0 are/0 led/6 of/6 them/6 are/0 destroyed/7
+16 Therefore/1+2 the/7 Lord/7 shall/6 have/6 no/5 joy/6 in/3 their/4 young/4 men/4 neither/8+12 shall/13 have/13 mercy/13 on/9 their/9 fatherless/9 and/10 widows/11 for/14 every/15 one/15 is/0 an/16 hypocrite/16 and/17 an/17 evildoer/17 and/18 every/18 mouth/19 speaketh/20 folly/21 For/22 all/22 this/23 his/26 anger/26 is/25 not/24 turned/25 away/25 but/27 his/28 hand/28 is/0 stretched/29 out/29 still/27
+17 For/1 wickedness/4 burneth/2 as/3 the/3 fire/3 it/7 shall/7 devour/7 the/5 briers/5 and/6 thorns/6 and/8 shall/8 kindle/8 in/9 the/9 thickets/9 of/10 the/10 forest/10 and/11 they/11 shall/11 mount/11 up/11 like/0 the/12 lifting/12 up/12 of/13 smoke/13
+18 Through/1 the/1 wrath/1 of/2 the/2 LORD/2 of/3 hosts/3 is/4 the/5 land/5 darkened/4 and/6 the/7 people/7 shall/6 be/6 as/8 the/8 fuel/8 of/9 the/9 fire/9 no/13 man/10 shall/14 spare/14 his/12 brother/12
+19 And/1 he/1 shall/1 snatch/1 on/2 the/3 right/3 hand/3 and/4 be/4 hungry/4 and/5 he/5 shall/5 eat/5 on/6 the/7 left/7 hand/7 and/8 they/9 shall/9 not/8 be/9 satisfied/9 they/13 shall/13 eat/13 every/10 man/10 the/11 flesh/11 of/12 his/12 own/12 arm/12
+20 Manasseh/1 Ephraim/3 and/4 Ephraim/4 Manasseh/6 and/0 they/8 together/7 shall/0 be/0 against/9 Judah/10 For/11 all/11 this/12 his/15 anger/15 is/14 not/13 turned/14 away/14 but/16 his/17 hand/17 is/0 stretched/18 out/18 still/16

@@ -1,0 +1,167 @@
+hebrew_verse	hebrew_word_no	hebrew_word_before	hebrew_word_after	witness	kind	accent_grade	bhsa_sentence_ends	kjv_verse	kjv_before	kjv_after	kjv_n_before	kjv_n_after	supplied_between	english_position	why_unclear
+50:1	1	כֹּ֣ה	אָמַ֣ר	accent	munah with a stroke (legarmeh, or munah and paseq)	4		50:1	Thus	saith the LORD	1	2		clear	
+50:1	3	יְהוָ֗ה	אֵ֣י	clause	clause xQtX: finite or imperative verb		yes	50:1	saith the LORD	Where is the	4	5		clear	
+50:1	3	יְהוָ֗ה	אֵ֣י	accent	revia	3		50:1	saith the LORD	Where is the	4	5		clear	
+50:1	5	זֶ֠ה	סֵ֣פֶר	accent	telisha gedola	4		50:1	the LORD Where	the bill of	5	7	is	clear, but for supplied words	
+50:1	8	אִמְּכֶם֙	אֲשֶׁ֣ר	clause	clause NmCl: no verb (nominal)		no	50:1	your mother's divorcement	whom I have	12	13		clear	
+50:1	8	אִמְּכֶם֙	אֲשֶׁ֣ר	accent	pashta	3		50:1	your mother's divorcement	whom I have	12	13		clear	
+50:1	10	שִׁלַּחְתִּ֔יהָ	אֹ֚ו	clause	clause xQt0: finite or imperative verb, relative		yes	50:1	have put away	or which of	17	18		clear	
+50:1	10	שִׁלַּחְתִּ֔יהָ	אֹ֚ו	accent	zaqef qatan	2		50:1	have put away	or which of	17	18		clear	
+50:1	11	אֹ֚ו	מִ֣י	accent	yetiv	3		50:1	put away or	which of my	18	19		clear	
+50:1	13	מִנֹּושַׁ֔י	אֲשֶׁר	clause	clause NmCl: no verb (nominal)		no	50:1	of my creditors	to whom I	22	25	is it	clear, but for supplied words	
+50:1	13	מִנֹּושַׁ֔י	אֲשֶׁר	accent	zaqef qatan	2		50:1	of my creditors	to whom I	22	25	is it	clear, but for supplied words	
+50:1	16	אֶתְכֶ֖ם	לֹ֑ו	accent	tifha	2		50:1						unclear	in English "to whom" (after the division in Hebrew) comes before "whom I have sold you" (before it)
+50:1	17	לֹ֑ו	הֵ֤ן	clause	clause xQt0: finite or imperative verb, relative		yes	50:1	have sold you	Behold for your	30	31		clear	
+50:1	17	לֹ֑ו	הֵ֤ן	accent	atnah	1		50:1	have sold you	Behold for your	30	31		clear	
+50:1	19	בַּעֲוֹנֹֽתֵיכֶם֙	נִמְכַּרְתֶּ֔ם	accent	pashta	3		50:1	for your iniquities	have ye sold	34	35		clear	
+50:1	20	נִמְכַּרְתֶּ֔ם	וּבְפִשְׁעֵיכֶ֖ם	clause	clause xQt0: finite or imperative verb		yes	50:1	ye sold yourselves	and for your	38	39		clear	
+50:1	20	נִמְכַּרְתֶּ֔ם	וּבְפִשְׁעֵיכֶ֖ם	accent	zaqef qatan	2		50:1	ye sold yourselves	and for your	38	39		clear	
+50:1	21	וּבְפִשְׁעֵיכֶ֖ם	שֻׁלְּחָ֥ה	accent	tifha	2		50:1	for your transgressions	is your mother	42	43		clear	
+50:1	23	אִמְּכֶֽם		clause	clause WxQX: finite or imperative verb		yes	50:1	mother put away		47			verse end	
+50:1	23	אִמְּכֶֽם		accent	silluq	1		50:1	mother put away		47			verse end	
+50:2	2	בָּ֜אתִי	וְאֵ֣ין	clause	clause xQt0: finite or imperative verb		yes	50:2	when I came	no man when	4	7	was there	clear, but for supplied words	
+50:2	2	בָּ֜אתִי	וְאֵ֣ין	accent	geresh	4		50:2	when I came	no man when	4	7	was there	clear, but for supplied words	
+50:2	4	אִ֗ישׁ	קָרָ֥אתִי֮	clause	clause NmCl: no verb (nominal)		yes	50:2	there no man	when I called	8	9		clear	
+50:2	4	אִ֗ישׁ	קָרָ֥אתִי֮	accent	revia	3		50:2	there no man	when I called	8	9		clear	
+50:2	5	קָרָ֥אתִי֮	וְאֵ֣ין	clause	clause ZQt0: finite or imperative verb		yes	50:2	when I called	none to answer	11	14	was there	clear, but for supplied words	
+50:2	5	קָרָ֥אתִי֮	וְאֵ֣ין	accent	zarqa	3		50:2	when I called	none to answer	11	14	was there	clear, but for supplied words	
+50:2	7	עֹונֶה֒	הֲקָצֹ֨ור	clause	clause NmCl: no verb (nominal)		yes	50:2	none to answer	Is my hand	16	17		clear	
+50:2	7	עֹונֶה֒	הֲקָצֹ֨ור	accent	segolta	2		50:2	none to answer	Is my hand	16	17		clear	
+50:2	10	יָדִי֙	מִפְּד֔וּת	accent	pashta	3		50:2	shortened at all	that it cannot	22	23		clear	
+50:2	11	מִפְּד֔וּת	וְאִם	clause	clause xQtX: finite or imperative verb		yes	50:2	it cannot redeem	or have I	26	27		clear	
+50:2	11	מִפְּד֔וּת	וְאִם	accent	zaqef qatan	2		50:2	it cannot redeem	or have I	26	27		clear	
+50:2	15	כֹ֖חַ	לְהַצִּ֑יל	clause	clause NmCl: no verb (nominal)		no	50:2	I no power	to deliver behold	31	32		clear	
+50:2	15	כֹ֖חַ	לְהַצִּ֑יל	accent	tifha	2		50:2	I no power	to deliver behold	31	32		clear	
+50:2	16	לְהַצִּ֑יל	הֵ֣ן	clause	clause InfC: infinitive construct, adjunct		yes	50:2	power to deliver	behold at my	33	34		clear	
+50:2	16	לְהַצִּ֑יל	הֵ֣ן	accent	atnah	1		50:2	power to deliver	behold at my	33	34		clear	
+50:2	18	בְּגַעֲרָתִ֞י	אַחֲרִ֣יב	accent	gershayim	4		50:2	at my rebuke	I dry up	37	38		clear	
+50:2	20	יָ֗ם	אָשִׂ֤ים	clause	clause xYq0: finite or imperative verb		yes	50:2	up the sea	I make the	42	43		clear	
+50:2	20	יָ֗ם	אָשִׂ֤ים	accent	revia	3		50:2	up the sea	I make the	42	43		clear	
+50:2	22	נְהָרֹות֙	מִדְבָּ֔ר	accent	pashta	3		50:2	make the rivers	a wilderness their	46	47		clear	
+50:2	23	מִדְבָּ֔ר	תִּבְאַ֤שׁ	clause	clause ZYq0: finite or imperative verb		yes	50:2	rivers a wilderness	their fish stinketh	48	49		clear	
+50:2	23	מִדְבָּ֔ר	תִּבְאַ֤שׁ	accent	zaqef qatan	2		50:2	rivers a wilderness	their fish stinketh	48	49		clear	
+50:2	25	דְּגָתָם֙	מֵאֵ֣ין	accent	pashta	3		50:2	their fish stinketh	because there is	51	52		clear	
+50:2	27	מַ֔יִם	וְתָמֹ֖ת	clause	clause ZYqX: finite or imperative verb		yes	50:2	is no water	and dieth for	56	57		clear	
+50:2	27	מַ֔יִם	וְתָמֹ֖ת	accent	zaqef qatan	2		50:2	is no water	and dieth for	56	57		clear	
+50:2	28	וְתָמֹ֖ת	בַּצָּמָֽא	accent	tifha	2		50:2	water and dieth	for thirst	58	59		clear	
+50:2	29	בַּצָּמָֽא		clause	clause WYq0: finite or imperative verb		yes	50:2	dieth for thirst		60			verse end	
+50:2	29	בַּצָּמָֽא		accent	silluq	1		50:2	dieth for thirst		60			verse end	
+50:3	2	שָׁמַ֖יִם	קַדְר֑וּת	accent	tifha	2		50:3	clothe the heavens	with blackness and	4	5		clear	
+50:3	3	קַדְר֑וּת	וְשַׂ֖ק	clause	clause ZYq0: finite or imperative verb		yes	50:3	heavens with blackness	and I make	6	7		clear	
+50:3	3	קַדְר֑וּת	וְשַׂ֖ק	accent	atnah	1		50:3	heavens with blackness	and I make	6	7		clear	
+50:3	4	וְשַׂ֖ק	אָשִׂ֥ים	accent	tifha	2		50:3						unclear	in English "I make" (after the division in Hebrew) comes before "sackcloth" (before it)
+50:3	6	כְּסוּתָֽם		clause	clause WxY0: finite or imperative verb		yes	50:3	sackcloth their covering		12			verse end	
+50:3	6	כְּסוּתָֽם		accent	silluq	1		50:3	sackcloth their covering		12			verse end	
+50:4	2	יְהֹוִ֗ה	נָ֤תַן	accent	revia	3		50:4	The Lord GOD	hath given me	3	4		clear	
+50:4	4	לִי֙	לְשֹׁ֣ון	accent	pashta	3		50:4	hath given me	the tongue of	6	7		clear	
+50:4	6	לִמּוּדִ֔ים	לָדַ֛עַת	clause	clause XQtl: finite or imperative verb		no	50:4	of the learned	that I should	11	12		clear	
+50:4	6	לִמּוּדִ֔ים	לָדַ֛עַת	accent	zaqef qatan	2		50:4	of the learned	that I should	11	12		clear	
+50:4	7	לָדַ֛עַת	לָע֥וּת	clause	clause InfC: infinitive construct, adjunct		no	50:4	should know how	to speak a	16	17		clear	
+50:4	7	לָדַ֛עַת	לָע֥וּת	accent	tevir	3		50:4	should know how	to speak a	16	17		clear	
+50:4	10	יָעֵ֖ף	דָּבָ֑ר	accent	tifha	2		50:4						unclear	in English "a word" (after the division in Hebrew) comes before "in season to weary" (before it)
+50:4	11	דָּבָ֑ר	יָעִ֣יר	clause	clause InfC: infinitive construct, adjunct		yes	50:4	that is weary	he wakeneth morning	27	28		clear	
+50:4	11	דָּבָ֑ר	יָעִ֣יר	accent	atnah	1		50:4	that is weary	he wakeneth morning	27	28		clear	
+50:4	12	יָעִ֣יר	בַּבֹּ֣קֶר	accent	munah with a stroke (legarmeh, or munah and paseq)	4		50:4	weary he wakeneth	morning by morning	29	30		clear	
+50:4	14	בַּבֹּ֗קֶר	יָעִ֥יר	clause	clause ZYq0: finite or imperative verb		yes	50:4	morning by morning	he wakeneth mine	32	33		clear	
+50:4	14	בַּבֹּ֗קֶר	יָעִ֥יר	accent	revia	3		50:4	morning by morning	he wakeneth mine	32	33		clear	
+50:4	16	לִי֙	אֹ֔זֶן	accent	pashta	3		50:4	he wakeneth mine	ear to hear	35	36		clear	
+50:4	17	אֹ֔זֶן	לִשְׁמֹ֖עַ	clause	clause ZYq0: finite or imperative verb		no	50:4	wakeneth mine ear	to hear as	36	37		clear	
+50:4	17	אֹ֔זֶן	לִשְׁמֹ֖עַ	accent	zaqef qatan	2		50:4	wakeneth mine ear	to hear as	36	37		clear	
+50:4	18	לִשְׁמֹ֖עַ	כַּלִּמּוּדִֽים	accent	tifha	2		50:4	ear to hear	as the learned	38	39		clear	
+50:4	19	כַּלִּמּוּדִֽים		clause	clause InfC: infinitive construct, adjunct		yes	50:4	as the learned		41			verse end	
+50:4	19	כַּלִּמּוּדִֽים		accent	silluq	1		50:4	as the learned		41			verse end	
+50:5	2	יְהוִה֙	פָּתַֽח	accent	pashta	3		50:5	The Lord GOD	hath opened mine	3	4		clear	
+50:5	5	אֹ֔זֶן	וְאָנֹכִ֖י	clause	clause XQtl: finite or imperative verb		yes	50:5	opened mine ear	and I was	7	8		clear	
+50:5	5	אֹ֔זֶן	וְאָנֹכִ֖י	accent	zaqef qatan	2		50:5	opened mine ear	and I was	7	8		clear	
+50:5	6	וְאָנֹכִ֖י	לֹ֣א	accent	tifha	2		50:5	ear and I	was not rebellious	9	10		clear	
+50:5	8	מָרִ֑יתִי	אָחֹ֖ור	clause	clause WXQt: finite or imperative verb		yes	50:5	was not rebellious	neither turned away	12	13		clear	
+50:5	8	מָרִ֑יתִי	אָחֹ֖ור	accent	atnah	1		50:5	was not rebellious	neither turned away	12	13		clear	
+50:5	9	אָחֹ֖ור	לֹ֥א	accent	tifha	2		50:5						unclear	in English "neither turned away" (after the division in Hebrew) comes before "back" (before it)
+50:5	11	נְסוּגֹֽתִי		clause	clause xQt0: finite or imperative verb		yes	50:5	turned away back		16			verse end	
+50:5	11	נְסוּגֹֽתִי		accent	silluq	1		50:5	turned away back		16			verse end	
+50:6	1	גֵּוִי֙	נָתַ֣תִּי	accent	pashta	3		50:6						unclear	in English "I gave" (after the division in Hebrew) comes before "my back" (before it)
+50:6	3	לְמַכִּ֔ים	וּלְחָיַ֖י	clause	clause xQt0: finite or imperative verb		no	50:6	to the smiters	and my cheeks	7	8		clear	
+50:6	3	לְמַכִּ֔ים	וּלְחָיַ֖י	accent	zaqef qatan	2		50:6	to the smiters	and my cheeks	7	8		clear	
+50:6	4	וּלְחָיַ֖י	לְמֹֽרְטִ֑ים	accent	tifha	2		50:6	and my cheeks	to them that	10	11		clear	
+50:6	5	לְמֹֽרְטִ֑ים	פָּנַי֙	clause	clause Ellp: verb left out (ellipsis)		yes	50:6	off the hair	I hid not	17	18		clear	
+50:6	5	לְמֹֽרְטִ֑ים	פָּנַי֙	accent	atnah	1		50:6	off the hair	I hid not	17	18		clear	
+50:6	6	פָּנַי֙	לֹ֣א	accent	pashta	3		50:6						unclear	in English "I hid not" (after the division in Hebrew) comes before "my face" (before it)
+50:6	8	הִסְתַּ֔רְתִּי	מִכְּלִמֹּ֖ות	accent	zaqef qatan	2		50:6	not my face	from shame and	22	23		clear	
+50:6	9	מִכְּלִמֹּ֖ות	וָרֹֽק	accent	tifha	2		50:6	face from shame	and spitting	24	25		clear	
+50:6	10	וָרֹֽק		clause	clause xQt0: finite or imperative verb		yes	50:6	shame and spitting		26			verse end	
+50:6	10	וָרֹֽק		accent	silluq	1		50:6	shame and spitting		26			verse end	
+50:7	2	יְהוִה֙	יַֽעֲזָר	accent	pashta	3		50:7	the Lord GOD	will help me	4	5		clear	
+50:7	4	לִ֔י	עַל	clause	clause WXYq: finite or imperative verb		yes	50:7	will help me	therefore shall I	7	8		clear	
+50:7	4	לִ֔י	עַל	accent	zaqef qatan	2		50:7	will help me	therefore shall I	7	8		clear	
+50:7	6	כֵּ֖ן	לֹ֣א	accent	tifha	2		50:7	help me therefore	shall I not	8	9		clear	
+50:7	8	נִכְלָ֑מְתִּי	עַל	clause	clause xQt0: finite or imperative verb		yes	50:7	not be confounded	therefore have I	13	14		clear	
+50:7	8	נִכְלָ֑מְתִּי	עַל	accent	atnah	1		50:7	not be confounded	therefore have I	13	14		clear	
+50:7	10	כֵּ֞ן	שַׂ֤מְתִּי	accent	gershayim	4		50:7	be confounded therefore	have I set	14	15		clear	
+50:7	12	פָנַי֙	כַּֽחַלָּמִ֔ישׁ	accent	pashta	3		50:7	set my face	like a flint	19	20		clear	
+50:7	13	כַּֽחַלָּמִ֔ישׁ	וָאֵדַ֖ע	clause	clause xQt0: finite or imperative verb		yes	50:7	like a flint	and I know	22	23		clear	
+50:7	13	כַּֽחַלָּמִ֔ישׁ	וָאֵדַ֖ע	accent	zaqef qatan	2		50:7	like a flint	and I know	22	23		clear	
+50:7	14	וָאֵדַ֖ע	כִּי	clause	clause Way0: finite or imperative verb		no	50:7	and I know	that I shall	25	26		clear	
+50:7	14	וָאֵדַ֖ע	כִּי	accent	tifha	2		50:7	and I know	that I shall	25	26		clear	
+50:7	17	אֵבֹֽושׁ		clause	clause xYq0: finite or imperative verb, object		yes	50:7	not be ashamed		31			verse end	
+50:7	17	אֵבֹֽושׁ		accent	silluq	1		50:7	not be ashamed		31			verse end	
+50:8	1	קָרֹוב֙	מַצְדִּיקִ֔י	accent	pashta	3		50:8	He is near	that justifieth me	3	4		clear	
+50:8	2	מַצְדִּיקִ֔י	מִֽי	clause	clause AjCl: adjective		yes	50:8	that justifieth me	who will contend	6	7		clear	
+50:8	2	מַצְדִּיקִ֔י	מִֽי	accent	zaqef qatan	2		50:8	that justifieth me	who will contend	6	7		clear	
+50:8	5	אִתִּ֖י	נַ֣עַמְדָה	clause	clause XYqt: finite or imperative verb		yes	50:8	contend with me	let us stand	11	12		clear	
+50:8	5	אִתִּ֖י	נַ֣עַמְדָה	accent	tifha	2		50:8	contend with me	let us stand	11	12		clear	
+50:8	7	יָּ֑חַד	מִֽי	clause	clause ZYq0: finite or imperative verb		yes	50:8	us stand together	who is mine	15	16		clear	
+50:8	7	יָּ֑חַד	מִֽי	accent	atnah	1		50:8	us stand together	who is mine	15	16		clear	
+50:8	10	מִשְׁפָּטִ֖י	יִגַּ֥שׁ	clause	clause NmCl: no verb (nominal)		yes	50:8	is mine adversary	let him come	19	20		clear	
+50:8	10	מִשְׁפָּטִ֖י	יִגַּ֥שׁ	accent	tifha	2		50:8	is mine adversary	let him come	19	20		clear	
+50:8	12	אֵלָֽי		clause	clause ZYq0: finite or imperative verb		yes	50:8	near to me		25			verse end	
+50:8	12	אֵלָֽי		accent	silluq	1		50:8	near to me		25			verse end	
+50:9	3	יְהוִה֙	יַֽעֲזָר	accent	pashta	3		50:9	the Lord GOD	will help me	4	5		clear	
+50:9	5	לִ֔י	מִי	clause	clause XYqt: finite or imperative verb		yes	50:9	will help me	who is he	7	8		clear	
+50:9	5	לִ֔י	מִי	accent	zaqef qatan	2		50:9	will help me	who is he	7	8		clear	
+50:9	7	ה֖וּא	יַרְשִׁיעֵ֑נִי	clause	clause NmCl: no verb (nominal)		no	50:9	who is he	shall condemn me	10	12	that	clear, but for supplied words	
+50:9	7	ה֖וּא	יַרְשִׁיעֵ֑נִי	accent	tifha	2		50:9	who is he	shall condemn me	10	12	that	clear, but for supplied words	
+50:9	8	יַרְשִׁיעֵ֑נִי	הֵ֤ן	clause	clause ZYq0: finite or imperative verb, relative		yes	50:9	shall condemn me	lo they all	14	15		clear	
+50:9	8	יַרְשִׁיעֵ֑נִי	הֵ֤ן	accent	atnah	1		50:9	shall condemn me	lo they all	14	15		clear	
+50:9	10	כֻּלָּם֙	כַּבֶּ֣גֶד	accent	pashta	3		50:9	lo they all	shall wax old	17	18		clear	
+50:9	12	יִבְל֔וּ	עָ֖שׁ	clause	clause XYqt: finite or imperative verb		yes	50:9	as a garment	the moth shall	23	24		clear	
+50:9	12	יִבְל֔וּ	עָ֖שׁ	accent	zaqef qatan	2		50:9	as a garment	the moth shall	23	24		clear	
+50:9	13	עָ֖שׁ	יֹאכְלֵֽם	accent	tifha	2		50:9	garment the moth	shall eat them	25	26		clear	
+50:9	14	יֹאכְלֵֽם		clause	clause XYqt: finite or imperative verb		yes	50:9	eat them up		29			verse end	
+50:9	14	יֹאכְלֵֽם		accent	silluq	1		50:9	eat them up		29			verse end	
+50:10	2	בָכֶם֙	יְרֵ֣א	accent	pashta	3		50:10	is among you	that feareth the	4	5		clear	
+50:10	4	יְהוָ֔ה	שֹׁמֵ֖עַ	clause	clause AjCl: adjective		no	50:10	feareth the LORD	that obeyeth the	8	9		clear	
+50:10	4	יְהוָ֔ה	שֹׁמֵ֖עַ	accent	zaqef qatan	2		50:10	feareth the LORD	that obeyeth the	8	9		clear	
+50:10	5	שֹׁמֵ֖עַ	בְּקֹ֣ול	accent	tifha	2		50:10	LORD that obeyeth	the voice of	10	11		clear	
+50:10	7	עַבְדֹּ֑ו	אֲשֶׁ֣ר	clause	clause Ptcp: participle, coordinate with the one before		no	50:10	of his servant	that walketh in	15	16		clear	
+50:10	7	עַבְדֹּ֑ו	אֲשֶׁ֣ר	accent	atnah	1		50:10	of his servant	that walketh in	15	16		clear	
+50:10	8	אֲשֶׁ֣ר	הָלַ֣ךְ	accent	munah with a stroke (legarmeh, or munah and paseq)	4		50:10	his servant that	walketh in darkness	16	17		clear	
+50:10	10	חֲשֵׁכִ֗ים	וְאֵ֥ין	clause	clause xQt0: finite or imperative verb, relative		no	50:10	walketh in darkness	and hath no	19	20		clear	
+50:10	10	חֲשֵׁכִ֗ים	וְאֵ֥ין	accent	revia	3		50:10	walketh in darkness	and hath no	19	20		clear	
+50:10	12	נֹ֨גַהּ֙	לֹ֔ו	accent	pashta	3		50:10						unclear	in English "" (after the division in Hebrew) comes before "" (before it)
+50:10	13	לֹ֔ו	יִבְטַח֙	clause	clause NmCl: no verb (nominal), coordinate with the one before		yes	50:10	hath no light	let him trust	23	24		clear	
+50:10	13	לֹ֔ו	יִבְטַח֙	accent	zaqef qatan	2		50:10	hath no light	let him trust	23	24		clear	
+50:10	14	יִבְטַח֙	בְּשֵׁ֣ם	accent	pashta	3		50:10	let him trust	in the name	26	27		clear	
+50:10	16	יְהוָ֔ה	וְיִשָּׁעֵ֖ן	clause	clause ZYq0: finite or imperative verb		yes	50:10	of the LORD	and stay upon	32	33		clear	
+50:10	16	יְהוָ֔ה	וְיִשָּׁעֵ֖ן	accent	zaqef qatan	2		50:10	of the LORD	and stay upon	32	33		clear	
+50:10	17	וְיִשָּׁעֵ֖ן	בֵּאלֹהָֽיו	accent	tifha	2		50:10	LORD and stay	upon his God	34	35		clear	
+50:10	18	בֵּאלֹהָֽיו		clause	clause WYq0: finite or imperative verb		yes	50:10	upon his God		37			verse end	
+50:10	18	בֵּאלֹהָֽיו		accent	silluq	1		50:10	upon his God		37			verse end	
+50:11	2	כֻּלְּכֶ֛ם	קֹ֥דְחֵי	clause	clause Voct: vocative		no	50:11	Behold all ye	that kindle a	3	4		clear	
+50:11	2	כֻּלְּכֶ֛ם	קֹ֥דְחֵי	accent	tevir	3		50:11	Behold all ye	that kindle a	3	4		clear	
+50:11	4	אֵ֖שׁ	מְאַזְּרֵ֣י	clause	clause Ptcp: participle, relative		no	50:11	kindle a fire	that compass yourselves	7	8		clear	
+50:11	4	אֵ֖שׁ	מְאַזְּרֵ֣י	accent	tifha	2		50:11	kindle a fire	that compass yourselves	7	8		clear	
+50:11	6	זִיקֹ֑ות	לְכ֣וּ	clause	clause Ptcp: participle, coordinate with the one before		no	50:11	about with sparks	walk in the	13	14		clear	
+50:11	6	זִיקֹ֑ות	לְכ֣וּ	accent	atnah	1		50:11	about with sparks	walk in the	13	14		clear	
+50:11	7	לְכ֣וּ	בְּא֣וּר	accent	munah with a stroke (legarmeh, or munah and paseq)	4		50:11	with sparks walk	in the light	14	15		clear	
+50:11	9	אֶשְׁכֶ֗ם	וּבְזִיקֹות֙	clause	clause ZIm0: finite or imperative verb, goes with the vocative		no	50:11	of your fire	and in the	20	21		clear	
+50:11	9	אֶשְׁכֶ֗ם	וּבְזִיקֹות֙	accent	revia	3		50:11	of your fire	and in the	20	21		clear	
+50:11	10	וּבְזִיקֹות֙	בִּֽעַרְתֶּ֔ם	clause	clause Ellp: verb left out (ellipsis), coordinate with the one before		no	50:11	in the sparks	ye have kindled	24	26	that	clear, but for supplied words	
+50:11	10	וּבְזִיקֹות֙	בִּֽעַרְתֶּ֔ם	accent	pashta	3		50:11	in the sparks	ye have kindled	24	26	that	clear, but for supplied words	
+50:11	11	בִּֽעַרְתֶּ֔ם	מִיָּדִי֙	clause	clause ZQt0: finite or imperative verb, relative		yes	50:11	ye have kindled	This shall ye	28	29		clear	
+50:11	11	בִּֽעַרְתֶּ֔ם	מִיָּדִי֙	accent	zaqef qatan	2		50:11	ye have kindled	This shall ye	28	29		clear	
+50:11	12	מִיָּדִי֙	הָיְתָה	accent	pashta	3		50:11						unclear	in English "This shall ye have" (after the division in Hebrew) comes before "of mine hand" (before it)
+50:11	15	לָכֶ֔ם	לְמַעֲצֵבָ֖ה	clause	clause xQtX: finite or imperative verb		yes	50:11	of mine hand	ye shall lie	35	36		clear	
+50:11	15	לָכֶ֔ם	לְמַעֲצֵבָ֖ה	accent	zaqef qatan	2		50:11	of mine hand	ye shall lie	35	36		clear	
+50:11	16	לְמַעֲצֵבָ֖ה	תִּשְׁכָּבֽוּן	accent	tifha	2		50:11						unclear	in English "ye shall lie down" (after the division in Hebrew) comes before "in sorrow" (before it)
+50:11	17	תִּשְׁכָּבֽוּן		clause	clause xYq0: finite or imperative verb		yes	50:11	down in sorrow		41			verse end	
+50:11	17	תִּשְׁכָּבֽוּן		accent	silluq	1		50:11	down in sorrow		41			verse end	

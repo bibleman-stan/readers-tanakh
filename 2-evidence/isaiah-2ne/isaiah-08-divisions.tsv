@@ -1,0 +1,268 @@
+hebrew_verse	hebrew_word_no	hebrew_word_before	hebrew_word_after	witness	kind	accent_grade	bhsa_sentence_ends	kjv_verse	kjv_before	kjv_after	kjv_n_before	kjv_n_after	supplied_between	english_position	why_unclear
+8:1	2	יְהוָה֙	אֵלַ֔י	accent	pashta	3		8:1	the LORD said	unto me Take	4	5		clear	
+8:1	3	אֵלַ֔י	קַח	clause	clause WayX: finite or imperative verb		yes	8:1	said unto me	Take thee a	6	7		clear	
+8:1	3	אֵלַ֔י	קַח	accent	zaqef qatan	2		8:1	said unto me	Take thee a	6	7		clear	
+8:1	5	לְךָ֖	גִּלָּיֹ֣ון	accent	tifha	2		8:1	me Take thee	a great roll	8	9		clear	
+8:1	7	גָּדֹ֑ול	וּכְתֹ֤ב	clause	clause ZIm0: finite or imperative verb		yes	8:1	a great roll	and write in	11	12		clear	
+8:1	7	גָּדֹ֑ול	וּכְתֹ֤ב	accent	atnah	1		8:1	a great roll	and write in	11	12		clear	
+8:1	9	עָלָיו֙	בְּחֶ֣רֶט	accent	pashta	3		8:1	write in it	with a man's	15	16		clear	
+8:1	11	אֱנֹ֔ושׁ	לְמַהֵ֥ר	clause	clause WIm0: finite or imperative verb		yes	8:1	a man's pen	concerning Maher-shalal-hash-baz	19	20		clear	
+8:1	11	אֱנֹ֔ושׁ	לְמַהֵ֥ר	accent	zaqef qatan	2		8:1	a man's pen	concerning Maher-shalal-hash-baz	19	20		clear	
+8:1	13	שָׁלָ֖ל	חָ֥שׁ	accent	tifha	2		8:1						unclear	in English "" (after the division in Hebrew) comes before "" (before it)
+8:1	15	בַּֽז		clause	clause NmCl: no verb (nominal)		yes	8:1	pen concerning Maher-shalal-hash-baz		21			verse end	
+8:1	15	בַּֽז		accent	silluq	1		8:1	pen concerning Maher-shalal-hash-baz		21			verse end	
+8:2	2	לִּ֔י	עֵדִ֖ים	accent	zaqef qatan	2		8:2						unclear	in English "faithful witnesses" (after the division in Hebrew) comes before "to record" (before it)
+8:2	3	עֵדִ֖ים	נֶאֱמָנִ֑ים	accent	tifha	2		8:2						unclear	in English "faithful" (after the division in Hebrew) comes before "witnesses to record" (before it)
+8:2	4	נֶאֱמָנִ֑ים	אֵ֚ת	accent	atnah	1		8:2	witnesses to record	Uriah the priest	9	10		clear	
+8:2	5	אֵ֚ת	אוּרִיָּ֣ה	accent	yetiv	3		8:2						unclear	the Hebrew word before the division has no English word
+8:2	7	הַכֹּהֵ֔ן	וְאֶת	accent	zaqef qatan	2		8:2	Uriah the priest	and Zechariah the	12	13		clear	
+8:2	9	זְכַרְיָ֖הוּ	בֶּ֥ן	accent	tifha	2		8:2	priest and Zechariah	the son of	14	15		clear	
+8:2	11	יְבֶרֶכְיָֽהוּ		clause	clause WYq0: finite or imperative verb		yes	8:2	son of Jeberechiah		18			verse end	
+8:2	11	יְבֶרֶכְיָֽהוּ		accent	silluq	1		8:2	son of Jeberechiah		18			verse end	
+8:3	1	וָאֶקְרַב֙	אֶל	accent	pashta	3		8:3	And I went	unto the prophetess	3	4		clear	
+8:3	3	הַנְּבִיאָ֔ה	וַתַּ֖הַר	clause	clause Way0: finite or imperative verb		yes	8:3	unto the prophetess	and she conceived	6	7		clear	
+8:3	3	הַנְּבִיאָ֔ה	וַתַּ֖הַר	accent	zaqef qatan	2		8:3	unto the prophetess	and she conceived	6	7		clear	
+8:3	4	וַתַּ֖הַר	וַתֵּ֣לֶד	clause	clause Way0: finite or imperative verb		yes	8:3	and she conceived	and bare a	9	10		clear	
+8:3	4	וַתַּ֖הַר	וַתֵּ֣לֶד	accent	tifha	2		8:3	and she conceived	and bare a	9	10		clear	
+8:3	6	בֵּ֑ן	וַיֹּ֤אמֶר	clause	clause Way0: finite or imperative verb		yes	8:3	bare a son	Then said the	13	14		clear	
+8:3	6	בֵּ֑ן	וַיֹּ֤אמֶר	accent	atnah	1		8:3	bare a son	Then said the	13	14		clear	
+8:3	8	יְהוָה֙	אֵלַ֔י	accent	pashta	3		8:3	said the LORD	to me Call	17	18		clear	
+8:3	9	אֵלַ֔י	קְרָ֣א	clause	clause WayX: finite or imperative verb		yes	8:3	LORD to me	Call his name	19	20		clear	
+8:3	9	אֵלַ֔י	קְרָ֣א	accent	zaqef qatan	2		8:3	LORD to me	Call his name	19	20		clear	
+8:3	11	שְׁמֹ֔ו	מַהֵ֥ר	accent	zaqef qatan	2		8:3	Call his name	Maher-shalal-hash-baz	22	23		clear	
+8:3	13	שָׁלָ֖ל	חָ֥שׁ	accent	tifha	2		8:3						unclear	in English "" (after the division in Hebrew) comes before "" (before it)
+8:3	15	בַּֽז		clause	clause ZIm0: finite or imperative verb		yes	8:3	his name Maher-shalal-hash-baz		23			verse end	
+8:3	15	בַּֽז		accent	silluq	1		8:3	his name Maher-shalal-hash-baz		23			verse end	
+8:4	1	כִּ֗י	בְּטֶ֨רֶם֙	clause	clause xYq0: finite or imperative verb, interrupted here, goes on later		no	8:4	For	before the child	1	2		clear	
+8:4	1	כִּ֗י	בְּטֶ֨רֶם֙	accent	revia	3		8:4	For	before the child	1	2		clear	
+8:4	2	בְּטֶ֨רֶם֙	יֵדַ֣ע	accent	pashta	3		8:4	For before	the child shall	2	3		clear	
+8:4	4	הַנַּ֔עַר	קְרֹ֖א	clause	clause xYqX: finite or imperative verb, adjunct		no	8:4	shall have knowledge	to cry My	7	8		clear	
+8:4	4	הַנַּ֔עַר	קְרֹ֖א	accent	zaqef qatan	2		8:4	shall have knowledge	to cry My	7	8		clear	
+8:4	5	קְרֹ֖א	אָבִ֣י	accent	tifha	2		8:4	knowledge to cry	My father and	9	10		clear	
+8:4	7	וְאִמִּ֑י	יִשָּׂ֣א	clause	clause InfC: infinitive construct, object		no	8:4	and my mother	the riches of	14	15		clear	
+8:4	7	וְאִמִּ֑י	יִשָּׂ֣א	accent	atnah	1		8:4	and my mother	the riches of	14	15		clear	
+8:4	8	יִשָּׂ֣א	אֶת	accent	munah with a stroke (legarmeh, or munah and paseq)	4		8:4						unclear	in English "the riches of Damascus and the spoil of Samaria" (after the division in Hebrew) comes before "shall be taken away" (before it)
+8:4	11	דַּמֶּ֗שֶׂק	וְאֵת֙	accent	revia	3		8:4						unclear	in English "and the spoil of Samaria" (after the division in Hebrew) comes before "shall be taken away" (before it)
+8:4	12	וְאֵת֙	שְׁלַ֣ל	accent	pashta	3		8:4						unclear	in English "the spoil of Samaria" (after the division in Hebrew) comes before "shall be taken away" (before it)
+8:4	14	שֹׁמְרֹ֔ון	לִפְנֵ֖י	accent	zaqef qatan	2		8:4	be taken away	before the king	27	28		clear	
+8:4	15	לִפְנֵ֖י	מֶ֥לֶךְ	accent	tifha	2		8:4	taken away before	the king of	28	29		clear	
+8:4	17	אַשּֽׁוּר		clause	clause xYq0: finite or imperative verb		yes	8:4	king of Assyria		32			verse end	
+8:4	17	אַשּֽׁוּר		accent	silluq	1		8:4	king of Assyria		32			verse end	
+8:5	2	יְהוָ֔ה	דַּבֵּ֥ר	clause	clause WayX: finite or imperative verb		no	8:5						unclear	in English "spake" (after the division in Hebrew) comes before "also" (before it)
+8:5	2	יְהוָ֔ה	דַּבֵּ֥ר	accent	zaqef qatan	2		8:5						unclear	in English "spake" (after the division in Hebrew) comes before "also" (before it)
+8:5	4	אֵלַ֛י	עֹ֖וד	accent	tevir	3		8:5	also unto me	again saying	6	7		clear	
+8:5	5	עֹ֖וד	לֵאמֹֽר	clause	clause InfC: infinitive construct, adjunct		no	8:5	unto me again	saying	7	8		clear	
+8:5	5	עֹ֖וד	לֵאמֹֽר	accent	tifha	2		8:5	unto me again	saying	7	8		clear	
+8:5	6	לֵאמֹֽר		clause	clause InfC: infinitive construct, adjunct		yes	8:5	me again saying		8			verse end	
+8:5	6	לֵאמֹֽר		accent	silluq	1		8:5	me again saying		8			verse end	
+8:6	1	יַ֗עַן	כִּ֤י	accent	revia	3		8:6						unclear	in English "Forasmuch" (after the division in Hebrew) comes before "as" (before it)
+8:6	3	מָאַס֙	הָעָ֣ם	accent	pashta	3		8:6						unclear	in English "this people" (after the division in Hebrew) comes before "refuseth" (before it)
+8:6	5	הַזֶּ֔ה	אֵ֚ת	accent	zaqef qatan	2		8:6	this people refuseth	the waters of	5	6		clear	
+8:6	6	אֵ֚ת	מֵ֣י	accent	yetiv	3		8:6						unclear	the Hebrew word before the division has no English word
+8:6	8	הַשִּׁלֹ֔חַ	הַהֹלְכִ֖ים	clause	clause xQtX: finite or imperative verb		no	8:6	waters of Shiloah	that go softly	9	10		clear	
+8:6	8	הַשִּׁלֹ֔חַ	הַהֹלְכִ֖ים	accent	zaqef qatan	2		8:6	waters of Shiloah	that go softly	9	10		clear	
+8:6	9	הַהֹלְכִ֖ים	לְאַ֑ט	accent	tifha	2		8:6	Shiloah that go	softly and rejoice	11	12		clear	
+8:6	10	לְאַ֑ט	וּמְשֹׂ֥ושׂ	clause	clause Ptcp: participle, relative		no	8:6	that go softly	and rejoice in	12	13		clear	
+8:6	10	לְאַ֑ט	וּמְשֹׂ֥ושׂ	accent	atnah	1		8:6	that go softly	and rejoice in	12	13		clear	
+8:6	13	רְצִ֖ין	וּבֶן	accent	tifha	2		8:6	rejoice in Rezin	and Remaliah's son	16	17		clear	
+8:6	15	רְמַלְיָֽהוּ		clause	clause NmCl: no verb (nominal), coordinate with the one before		yes	8:6	and Remaliah's son		19			verse end	
+8:6	15	רְמַלְיָֽהוּ		accent	silluq	1		8:6	and Remaliah's son		19			verse end	
+8:7	1	וְלָכֵ֡ן	הִנֵּ֣ה	clause	clause MSyn: macrosyntactic sign		yes	8:7	Now therefore	behold the Lord	2	3		clear	
+8:7	1	וְלָכֵ֡ן	הִנֵּ֣ה	accent	pazer	4		8:7	Now therefore	behold the Lord	2	3		clear	
+8:7	5	עֲלֵיהֶ֜ם	אֶת	accent	geresh	4		8:7	up upon them	the waters of	9	10		clear	
+8:7	8	הַנָּהָ֗ר	הָעֲצוּמִים֙	accent	revia	3		8:7	of the river	strong and many	14	15		clear	
+8:7	9	הָעֲצוּמִים֙	וְהָ֣רַבִּ֔ים	accent	pashta	3		8:7	the river strong	and many even	15	16		clear	
+8:7	10	וְהָ֣רַבִּ֔ים	אֶת	accent	zaqef qatan	2		8:7	strong and many	the king of	17	19	even	clear, but for supplied words	
+8:7	13	אַשּׁ֖וּר	וְאֶת	accent	tifha	2		8:7	king of Assyria	and all his	22	23		clear	
+8:7	16	כְּבֹודֹ֑ו	וְעָלָה֙	clause	clause Ptcp: participle		yes	8:7	all his glory	and he shall	26	27		clear	
+8:7	16	כְּבֹודֹ֑ו	וְעָלָה֙	accent	atnah	1		8:7	all his glory	and he shall	26	27		clear	
+8:7	17	וְעָלָה֙	עַל	accent	pashta	3		8:7	shall come up	over all his	31	32		clear	
+8:7	20	אֲפִיקָ֔יו	וְהָלַ֖ךְ	clause	clause WQt0: finite or imperative verb		yes	8:7	all his channels	and go over	35	36		clear	
+8:7	20	אֲפִיקָ֔יו	וְהָלַ֖ךְ	accent	zaqef qatan	2		8:7	all his channels	and go over	35	36		clear	
+8:7	21	וְהָלַ֖ךְ	עַל	accent	tifha	2		8:7	channels and go	over all his	37	38		clear	
+8:7	24	גְּדֹותָֽיו		clause	clause WQt0: finite or imperative verb		yes	8:7	all his banks		41			verse end	
+8:7	24	גְּדֹותָֽיו		accent	silluq	1		8:7	all his banks		41			verse end	
+8:8	2	בִּֽיהוּדָה֙	שָׁטַ֣ף	clause	clause WQt0: finite or imperative verb		yes	8:8	pass through Judah	he shall overflow	6	7		clear	
+8:8	2	בִּֽיהוּדָה֙	שָׁטַ֣ף	accent	pashta	3		8:8	pass through Judah	he shall overflow	6	7		clear	
+8:8	3	שָׁטַ֣ף	וְעָבַ֔ר	clause	clause ZQt0: finite or imperative verb		yes	8:8	he shall overflow	and go over	9	10		clear	
+8:8	4	וְעָבַ֔ר	עַד	clause	clause WQt0: finite or imperative verb		yes	8:8	and go over	he shall reach	12	13		clear	
+8:8	4	וְעָבַ֔ר	עַד	accent	zaqef qatan	2		8:8	and go over	he shall reach	12	13		clear	
+8:8	6	צַוָּ֖אר	יַגִּ֑יעַ	accent	tifha	2		8:8						unclear	in English "he shall reach" (after the division in Hebrew) comes before "to the neck" (before it)
+8:8	7	יַגִּ֑יעַ	וְהָיָה֙	clause	clause xYq0: finite or imperative verb		yes	8:8	to the neck	and the stretching	19	20		clear	
+8:8	7	יַגִּ֑יעַ	וְהָיָה֙	accent	atnah	1		8:8	to the neck	and the stretching	19	20		clear	
+8:8	8	וְהָיָה֙	מֻטֹּ֣ות	accent	pashta	3		8:8						unclear	in English "the stretching out of his wings" (after the division in Hebrew) comes before "shall" (before it)
+8:8	10	כְּנָפָ֔יו	מְלֹ֥א	accent	zaqef qatan	2		8:8	his wings shall	fill the breadth	27	28		clear	
+8:8	13	אַרְצְךָ֖	עִמָּ֥נוּ	clause	clause WQtX: finite or imperative verb		yes	8:8	of thy land	O Immanuel	33	34		clear	
+8:8	13	אַרְצְךָ֖	עִמָּ֥נוּ	accent	tifha	2		8:8	of thy land	O Immanuel	33	34		clear	
+8:8	15	אֵֽל		clause	clause NmCl: no verb (nominal)		yes	8:8	land O Immanuel		35			verse end	
+8:8	15	אֵֽל		accent	silluq	1		8:8	land O Immanuel		35			verse end	
+8:9	1	רֹ֤עוּ	עַמִּים֙	clause	clause ZIm0: finite or imperative verb		no	8:9	Associate yourselves	O ye people	2	3		clear	
+8:9	2	עַמִּים֙	וָחֹ֔תּוּ	clause	clause Voct: vocative		yes	8:9	O ye people	and ye shall	5	6		clear	
+8:9	2	עַמִּים֙	וָחֹ֔תּוּ	accent	pashta	3		8:9	O ye people	and ye shall	5	6		clear	
+8:9	3	וָחֹ֔תּוּ	וְהַֽאֲזִ֔ינוּ	clause	clause WIm0: finite or imperative verb		yes	8:9	broken in pieces	and give ear	12	13		clear	
+8:9	3	וָחֹ֔תּוּ	וְהַֽאֲזִ֔ינוּ	accent	zaqef qatan	2		8:9	broken in pieces	and give ear	12	13		clear	
+8:9	4	וְהַֽאֲזִ֔ינוּ	כֹּ֖ל	clause	clause WIm0: finite or imperative verb		no	8:9	and give ear	all ye of	15	16		clear	
+8:9	4	וְהַֽאֲזִ֔ינוּ	כֹּ֖ל	accent	zaqef qatan	2		8:9	and give ear	all ye of	15	16		clear	
+8:9	5	כֹּ֖ל	מֶרְחַקֵּי	accent	tifha	2		8:9	give ear all	ye of far	16	17		clear	
+8:9	7	אָ֑רֶץ	הִתְאַזְּר֣וּ	clause	clause Voct: vocative		yes	8:9	of far countries	gird yourselves and	20	21		clear	
+8:9	7	אָ֑רֶץ	הִתְאַזְּר֣וּ	accent	atnah	1		8:9	of far countries	gird yourselves and	20	21		clear	
+8:9	8	הִתְאַזְּר֣וּ	וָחֹ֔תּוּ	clause	clause ZIm0: finite or imperative verb		yes	8:9	countries gird yourselves	and ye shall	22	23		clear	
+8:9	9	וָחֹ֔תּוּ	הִֽתְאַזְּר֖וּ	clause	clause WIm0: finite or imperative verb		yes	8:9	broken in pieces	gird yourselves and	29	30		clear	
+8:9	9	וָחֹ֔תּוּ	הִֽתְאַזְּר֖וּ	accent	zaqef qatan	2		8:9	broken in pieces	gird yourselves and	29	30		clear	
+8:9	10	הִֽתְאַזְּר֖וּ	וָחֹֽתּוּ	clause	clause ZIm0: finite or imperative verb		yes	8:9	pieces gird yourselves	and ye shall	31	32		clear	
+8:9	10	הִֽתְאַזְּר֖וּ	וָחֹֽתּוּ	accent	tifha	2		8:9	pieces gird yourselves	and ye shall	31	32		clear	
+8:9	11	וָחֹֽתּוּ		clause	clause WIm0: finite or imperative verb		yes	8:9	broken in pieces		38			verse end	
+8:9	11	וָחֹֽתּוּ		accent	silluq	1		8:9	broken in pieces		38			verse end	
+8:10	2	עֵצָ֖ה	וְתֻפָ֑ר	clause	clause ZIm0: finite or imperative verb		yes	8:10	Take counsel together	and it shall	3	4		clear	
+8:10	2	עֵצָ֖ה	וְתֻפָ֑ר	accent	tifha	2		8:10	Take counsel together	and it shall	3	4		clear	
+8:10	3	וְתֻפָ֑ר	דַּבְּר֤וּ	clause	clause WYq0: finite or imperative verb		yes	8:10	come to nought	speak the word	9	10		clear	
+8:10	3	וְתֻפָ֑ר	דַּבְּר֤וּ	accent	atnah	1		8:10	come to nought	speak the word	9	10		clear	
+8:10	5	דָבָר֙	וְלֹ֣א	clause	clause ZIm0: finite or imperative verb		yes	8:10	speak the word	and it shall	12	13		clear	
+8:10	5	דָבָר֙	וְלֹ֣א	accent	pashta	3		8:10	speak the word	and it shall	12	13		clear	
+8:10	7	יָק֔וּם	כִּ֥י	clause	clause WxY0: finite or imperative verb		yes	8:10	shall not stand	for God is	17	18		clear	
+8:10	7	יָק֔וּם	כִּ֥י	accent	zaqef qatan	2		8:10	shall not stand	for God is	17	18		clear	
+8:10	9	עִמָּ֖נוּ	אֵֽל	accent	tifha	2		8:10						unclear	in English "God" (after the division in Hebrew) comes before "with us" (before it)
+8:10	10	אֵֽל		clause	clause NmCl: no verb (nominal)		yes	8:10	is with us		22			verse end	
+8:10	10	אֵֽל		accent	silluq	1		8:10	is with us		22			verse end	
+8:11	4	יְהוָ֛ה	אֵלַ֖י	accent	tevir	3		8:11	LORD spake thus	to me with	5	6		clear	
+8:11	5	אֵלַ֖י	כְּחֶזְקַ֣ת	accent	tifha	2		8:11	thus to me	with a strong	7	8		clear	
+8:11	7	הַיָּ֑ד	וְיִסְּרֵ֕נִי	clause	clause xQtX: finite or imperative verb		no	8:11	a strong hand	and instructed me	11	12		clear	
+8:11	7	הַיָּ֑ד	וְיִסְּרֵ֕נִי	accent	atnah	1		8:11	a strong hand	and instructed me	11	12		clear	
+8:11	8	וְיִסְּרֵ֕נִי	מִלֶּ֛כֶת	clause	clause WYq0: finite or imperative verb		no	8:11	and instructed me	that I should	14	15		clear	
+8:11	8	וְיִסְּרֵ֕נִי	מִלֶּ֛כֶת	accent	zaqef gadol	2		8:11	and instructed me	that I should	14	15		clear	
+8:11	9	מִלֶּ֛כֶת	בְּדֶ֥רֶךְ	accent	tevir	3		8:11	should not walk	in the way	19	20		clear	
+8:11	12	הַזֶּ֖ה	לֵאמֹֽר	clause	clause InfC: infinitive construct, adjunct		yes	8:11	of this people	saying	25	26		clear	
+8:11	12	הַזֶּ֖ה	לֵאמֹֽר	accent	tifha	2		8:11	of this people	saying	25	26		clear	
+8:11	13	לֵאמֹֽר		clause	clause InfC: infinitive construct, adjunct		yes	8:11	this people saying		26			verse end	
+8:11	13	לֵאמֹֽר		accent	silluq	1		8:11	this people saying		26			verse end	
+8:12	3	קֶ֔שֶׁר	לְכֹ֧ל	accent	zaqef qatan	2		8:12	not A confederacy	to all them	5	6		clear	
+8:12	4	לְכֹ֧ל	אֲשֶׁר	clause	clause xYq0: finite or imperative verb		no	8:12	confederacy to all	whom this people	7	10	them to	clear, but for supplied words	
+8:12	6	יֹאמַ֛ר	הָעָ֥ם	accent	tevir	3		8:12						unclear	in English "this people" (after the division in Hebrew) comes before "shall say" (before it)
+8:12	8	הַזֶּ֖ה	קָ֑שֶׁר	accent	tifha	2		8:12	people shall say	A confederacy neither	14	15		clear	
+8:12	9	קָ֑שֶׁר	וְאֶת	clause	clause xYqX: finite or imperative verb, governed by the noun before		yes	8:12	say A confederacy	neither fear ye	16	17		clear	
+8:12	9	קָ֑שֶׁר	וְאֶת	accent	atnah	1		8:12	say A confederacy	neither fear ye	16	17		clear	
+8:12	13	תִֽירְא֖וּ	וְלֹ֥א	clause	clause WxY0: finite or imperative verb		yes	8:12	ye their fear	nor be afraid	21	22		clear	
+8:12	13	תִֽירְא֖וּ	וְלֹ֥א	accent	tifha	2		8:12	ye their fear	nor be afraid	21	22		clear	
+8:12	15	תַעֲרִֽיצוּ		clause	clause WxY0: finite or imperative verb		yes	8:12	nor be afraid		24			verse end	
+8:12	15	תַעֲרִֽיצוּ		accent	silluq	1		8:12	nor be afraid		24			verse end	
+8:13	3	צְבָאֹ֖ות	אֹתֹ֣ו	clause	clause CPen: casus pendens		no	8:13						unclear	in English "Sanctify" (after the division in Hebrew) comes before "the LORD of hosts" (before it)
+8:13	3	צְבָאֹ֖ות	אֹתֹ֣ו	accent	tifha	2		8:13						unclear	in English "Sanctify" (after the division in Hebrew) comes before "the LORD of hosts" (before it)
+8:13	5	תַקְדִּ֑ישׁוּ	וְה֥וּא	clause	clause xYq0: finite or imperative verb, resumes an earlier word		yes	8:13	of hosts himself	and let him	6	7		clear	
+8:13	5	תַקְדִּ֑ישׁוּ	וְה֥וּא	accent	atnah	1		8:13	of hosts himself	and let him	6	7		clear	
+8:13	7	מֹורַאֲכֶ֖ם	וְה֥וּא	clause	clause NmCl: no verb (nominal)		yes	8:13	be your fear	and let him	12	13		clear	
+8:13	7	מֹורַאֲכֶ֖ם	וְה֥וּא	accent	tifha	2		8:13	be your fear	and let him	12	13		clear	
+8:13	9	מַֽעֲרִֽצְכֶֽם		clause	clause NmCl: no verb (nominal)		yes	8:13	be your dread		18			verse end	
+8:13	9	מַֽעֲרִֽצְכֶֽם		accent	silluq	1		8:13	be your dread		18			verse end	
+8:14	1	וְהָיָ֖ה	לְמִקְדָּ֑שׁ	accent	tifha	2		8:14	he shall be	for a sanctuary	4	5		clear	
+8:14	2	לְמִקְדָּ֑שׁ	וּלְאֶ֣בֶן	clause	clause WQt0: finite or imperative verb		no	8:14	for a sanctuary	but for a	7	8		clear	
+8:14	2	לְמִקְדָּ֑שׁ	וּלְאֶ֣בֶן	accent	atnah	1		8:14	for a sanctuary	but for a	7	8		clear	
+8:14	4	נֶ֠גֶף	וּלְצ֨וּר	accent	telisha gedola	4		8:14	stone of stumbling	and for a	13	14		clear	
+8:14	6	מִכְשֹׁ֜ול	לִשְׁנֵ֨י	accent	geresh	4		8:14	rock of offence	to both the	19	20		clear	
+8:14	9	יִשְׂרָאֵל֙	לְפַ֣ח	clause	clause NmCl: no verb (nominal), coordinate with the one before		no	8:14	houses of Israel	for a gin	25	26		clear	
+8:14	9	יִשְׂרָאֵל֙	לְפַ֣ח	accent	pashta	3		8:14	houses of Israel	for a gin	25	26		clear	
+8:14	11	וּלְמֹוקֵ֔שׁ	לְיֹושֵׁ֖ב	accent	zaqef qatan	2		8:14	for a snare	to the inhabitants	32	33		clear	
+8:14	12	לְיֹושֵׁ֖ב	יְרוּשָׁלִָֽם	accent	tifha	2		8:14	to the inhabitants	of Jerusalem	35	36		clear	
+8:14	13	יְרוּשָׁלִָֽם		clause	clause NmCl: no verb (nominal), coordinate with the one before		yes	8:14	inhabitants of Jerusalem		37			verse end	
+8:14	13	יְרוּשָׁלִָֽם		accent	silluq	1		8:14	inhabitants of Jerusalem		37			verse end	
+8:15	2	בָ֖ם	רַבִּ֑ים	accent	tifha	2		8:15						unclear	in English "many" (after the division in Hebrew) comes before "among them shall stumble" (before it)
+8:15	3	רַבִּ֑ים	וְנָפְל֣וּ	clause	clause WQtX: finite or imperative verb		yes	8:15	them shall stumble	and fall and	6	7		clear	
+8:15	3	רַבִּ֑ים	וְנָפְל֣וּ	accent	atnah	1		8:15	them shall stumble	and fall and	6	7		clear	
+8:15	4	וְנָפְל֣וּ	וְנִשְׁבָּ֔רוּ	clause	clause WQt0: finite or imperative verb		yes	8:15	stumble and fall	and be broken	8	9		clear	
+8:15	5	וְנִשְׁבָּ֔רוּ	וְנֹוקְשׁ֖וּ	clause	clause WQt0: finite or imperative verb		yes	8:15	and be broken	and be snared	11	12		clear	
+8:15	5	וְנִשְׁבָּ֔רוּ	וְנֹוקְשׁ֖וּ	accent	zaqef qatan	2		8:15	and be broken	and be snared	11	12		clear	
+8:15	6	וְנֹוקְשׁ֖וּ	וְנִלְכָּֽדוּ	clause	clause WQt0: finite or imperative verb		yes	8:15	and be snared	and be taken	14	15		clear	
+8:15	6	וְנֹוקְשׁ֖וּ	וְנִלְכָּֽדוּ	accent	tifha	2		8:15	and be snared	and be taken	14	15		clear	
+8:15	7	וְנִלְכָּֽדוּ		clause	clause WQt0: finite or imperative verb		yes	8:15	and be taken		17			verse end	
+8:15	7	וְנִלְכָּֽדוּ		accent	silluq	1		8:15	and be taken		17			verse end	
+8:16	1	צֹ֖ור	תְּעוּדָ֑ה	accent	tifha	2		8:16	Bind up	the testimony seal	2	3		clear	
+8:16	2	תְּעוּדָ֑ה	חֲתֹ֥ום	clause	clause ZIm0: finite or imperative verb		yes	8:16	up the testimony	seal the law	4	5		clear	
+8:16	2	תְּעוּדָ֑ה	חֲתֹ֥ום	accent	atnah	1		8:16	up the testimony	seal the law	4	5		clear	
+8:16	4	תֹּורָ֖ה	בְּלִמֻּדָֽי	accent	tifha	2		8:16	seal the law	among my disciples	7	8		clear	
+8:16	5	בְּלִמֻּדָֽי		clause	clause ZIm0: finite or imperative verb		yes	8:16	among my disciples		10			verse end	
+8:16	5	בְּלִמֻּדָֽי		accent	silluq	1		8:16	among my disciples		10			verse end	
+8:17	1	וְחִכִּ֨יתִי֙	לַיהוָ֔ה	accent	pashta	3		8:17	I will wait	upon the LORD	4	5		clear	
+8:17	2	לַיהוָ֔ה	הַמַּסְתִּ֥יר	clause	clause WQt0: finite or imperative verb		no	8:17	upon the LORD	that hideth his	7	8		clear	
+8:17	2	לַיהוָ֔ה	הַמַּסְתִּ֥יר	accent	zaqef qatan	2		8:17	upon the LORD	that hideth his	7	8		clear	
+8:17	4	פָּנָ֖יו	מִבֵּ֣ית	accent	tifha	2		8:17	hideth his face	from the house	11	12		clear	
+8:17	6	יַעֲקֹ֑ב	וְקִוֵּ֖יתִֽי	clause	clause Ptcp: participle, relative		yes	8:17	house of Jacob	and I will	16	17		clear	
+8:17	6	יַעֲקֹ֑ב	וְקִוֵּ֖יתִֽי	accent	atnah	1		8:17	house of Jacob	and I will	16	17		clear	
+8:17	7	וְקִוֵּ֖יתִֽי	לֹֽו	accent	tifha	2		8:17	I will look	for him	20	21		clear	
+8:17	8	לֹֽו		clause	clause WQt0: finite or imperative verb		yes	8:17	look for him		22			verse end	
+8:17	8	לֹֽו		accent	silluq	1		8:17	look for him		22			verse end	
+8:18	2	אָנֹכִ֗י	וְהַיְלָדִים֙	accent	revia	3		8:18	Behold I	and the children	2	3		clear	
+8:18	3	וְהַיְלָדִים֙	אֲשֶׁ֣ר	clause	clause NmCl: no verb (nominal), interrupted here, goes on later		no	8:18	and the children	whom the LORD	5	6		clear	
+8:18	3	וְהַיְלָדִים֙	אֲשֶׁ֣ר	accent	pashta	3		8:18	and the children	whom the LORD	5	6		clear	
+8:18	7	יְהוָ֔ה	לְאֹתֹ֥ות	clause	clause xQtX: finite or imperative verb, relative		no	8:18	hath given me	for signs and	11	13	are	clear, but for supplied words	
+8:18	7	יְהוָ֔ה	לְאֹתֹ֥ות	accent	zaqef qatan	2		8:18	hath given me	for signs and	11	13	are	clear, but for supplied words	
+8:18	9	וּלְמֹופְתִ֖ים	בְּיִשְׂרָאֵ֑ל	accent	tifha	2		8:18	and for wonders	in Israel from	17	18		clear	
+8:18	10	בְּיִשְׂרָאֵ֑ל	מֵעִם֙	accent	atnah	1		8:18	wonders in Israel	from the LORD	19	20		clear	
+8:18	11	מֵעִם֙	יְהוָ֣ה	accent	pashta	3		8:18	in Israel from	the LORD of	20	21		clear	
+8:18	13	צְבָאֹ֔ות	הַשֹּׁכֵ֖ן	clause	clause NmCl: no verb (nominal)		no	8:18	LORD of hosts	which dwelleth in	24	25		clear	
+8:18	13	צְבָאֹ֔ות	הַשֹּׁכֵ֖ן	accent	zaqef qatan	2		8:18	LORD of hosts	which dwelleth in	24	25		clear	
+8:18	14	הַשֹּׁכֵ֖ן	בְּהַ֥ר	accent	tifha	2		8:18	hosts which dwelleth	in mount Zion	26	27		clear	
+8:18	16	צִיֹּֽון		clause	clause Ptcp: participle, relative		yes	8:18	in mount Zion		29			verse end	
+8:18	16	צִיֹּֽון		accent	silluq	1		8:18	in mount Zion		29			verse end	
+8:19	3	אֲלֵיכֶ֗ם	דִּרְשׁ֤וּ	clause	clause WxY0: finite or imperative verb		yes	8:19	say unto you	Seek unto them	7	8		clear	
+8:19	3	אֲלֵיכֶ֗ם	דִּרְשׁ֤וּ	accent	revia	3		8:19	say unto you	Seek unto them	7	8		clear	
+8:19	6	הָאֹבֹות֙	וְאֶל	accent	pashta	3		8:19	have familiar spirits	and unto wizards	14	15		clear	
+8:19	8	הַיִּדְּעֹנִ֔ים	הַֽמְצַפְצְפִ֖ים	clause	clause ZIm0: finite or imperative verb		no	8:19	and unto wizards	that peep and	17	18		clear	
+8:19	8	הַיִּדְּעֹנִ֔ים	הַֽמְצַפְצְפִ֖ים	accent	zaqef qatan	2		8:19	and unto wizards	that peep and	17	18		clear	
+8:19	9	הַֽמְצַפְצְפִ֖ים	וְהַמַּהְגִּ֑ים	clause	clause Ptcp: participle, relative		no	8:19	wizards that peep	and that mutter	19	20		clear	
+8:19	9	הַֽמְצַפְצְפִ֖ים	וְהַמַּהְגִּ֑ים	accent	tifha	2		8:19	wizards that peep	and that mutter	19	20		clear	
+8:19	10	וְהַמַּהְגִּ֑ים	הֲלֹוא	clause	clause Ptcp: participle, coordinate with the one before		yes	8:19	and that mutter	should not a	22	23		clear	
+8:19	10	וְהַמַּהְגִּ֑ים	הֲלֹוא	accent	atnah	1		8:19	and that mutter	should not a	22	23		clear	
+8:19	12	עַם֙	אֶל	accent	pashta	3		8:19						unclear	in English "should" (after the division in Hebrew) comes before "not a people" (before it)
+8:19	15	יִדְרֹ֔שׁ	בְּעַ֥ד	clause	clause XYqt: finite or imperative verb		no	8:19	unto their God	for the living	30	31		clear	
+8:19	15	יִדְרֹ֔שׁ	בְּעַ֥ד	accent	zaqef qatan	2		8:19	unto their God	for the living	30	31		clear	
+8:19	17	הַחַיִּ֖ים	אֶל	accent	tifha	2		8:19	for the living	to the dead	33	34		clear	
+8:19	19	הַמֵּתִֽים		clause	clause Ellp: verb left out (ellipsis)		yes	8:19	to the dead		36			verse end	
+8:19	19	הַמֵּתִֽים		accent	silluq	1		8:19	to the dead		36			verse end	
+8:20	1	לְתֹורָ֖ה	וְלִתְעוּדָ֑ה	accent	tifha	2		8:20	To the law	and to the	3	4		clear	
+8:20	2	וְלִתְעוּדָ֑ה	אִם	clause	clause NmCl: no verb (nominal)		yes	8:20	to the testimony	if they speak	7	8		clear	
+8:20	2	וְלִתְעוּדָ֑ה	אִם	accent	atnah	1		8:20	to the testimony	if they speak	7	8		clear	
+8:20	5	יֹֽאמְרוּ֙	כַּדָּבָ֣ר	accent	pashta	3		8:20	they speak not	according to this	11	12		clear	
+8:20	7	הַזֶּ֔ה	אֲשֶׁ֥ר	clause	clause xYq0: finite or imperative verb		no	8:20	to this word	because there is	15	18	it is	clear, but for supplied words	
+8:20	7	הַזֶּ֔ה	אֲשֶׁ֥ר	accent	zaqef qatan	2		8:20	to this word	because there is	15	18	it is	clear, but for supplied words	
+8:20	10	לֹ֖ו	שָֽׁחַר	accent	tifha	2		8:20						unclear	in English "light" (after the division in Hebrew) comes before "in them" (before it)
+8:20	11	שָֽׁחַר		clause	clause NmCl: no verb (nominal), relative		yes	8:20	light in them		24			verse end	
+8:20	11	שָֽׁחַר		accent	silluq	1		8:20	light in them		24			verse end	
+8:21	2	בָּ֖הּ	נִקְשֶׁ֣ה	clause	clause WQt0: finite or imperative verb		no	8:21	pass through it	hardly bestead and	6	7		clear	
+8:21	2	בָּ֖הּ	נִקְשֶׁ֣ה	accent	tifha	2		8:21	pass through it	hardly bestead and	6	7		clear	
+8:21	3	נִקְשֶׁ֣ה	וְרָעֵ֑ב	clause	clause Ptcp: participle, relative		no	8:21	it hardly bestead	and hungry and	8	9		clear	
+8:21	4	וְרָעֵ֑ב	וְהָיָ֨ה	clause	clause AjCl: adjective, coordinate with the one before		yes	8:21	bestead and hungry	and it shall	10	11		clear	
+8:21	4	וְרָעֵ֑ב	וְהָיָ֨ה	accent	atnah	1		8:21	bestead and hungry	and it shall	10	11		clear	
+8:21	5	וְהָיָ֨ה	כִֽי	clause	clause WQt0: finite or imperative verb		yes	8:21	come to pass	that when they	16	17		clear	
+8:21	7	יִרְעַ֜ב	וְהִתְקַצַּ֗ף	clause	clause xYq0: finite or imperative verb		yes	8:21	shall be hungry	they shall fret	22	23		clear	
+8:21	7	יִרְעַ֜ב	וְהִתְקַצַּ֗ף	accent	geresh	4		8:21	shall be hungry	they shall fret	22	23		clear	
+8:21	8	וְהִתְקַצַּ֗ף	וְקִלֵּ֧ל	clause	clause WQt0: finite or imperative verb		yes	8:21	shall fret themselves	and curse their	26	27		clear	
+8:21	8	וְהִתְקַצַּ֗ף	וְקִלֵּ֧ל	accent	revia	3		8:21	shall fret themselves	and curse their	26	27		clear	
+8:21	10	בְּמַלְכֹּ֛ו	וּבֵאלֹהָ֖יו	accent	tevir	3		8:21	curse their king	and their God	30	31		clear	
+8:21	11	וּבֵאלֹהָ֖יו	וּפָנָ֥ה	clause	clause WQt0: finite or imperative verb		yes	8:21	and their God	and look upward	33	34		clear	
+8:21	11	וּבֵאלֹהָ֖יו	וּפָנָ֥ה	accent	tifha	2		8:21	and their God	and look upward	33	34		clear	
+8:21	13	לְמָֽעְלָה		clause	clause WQt0: finite or imperative verb		yes	8:21	and look upward		36			verse end	
+8:21	13	לְמָֽעְלָה		accent	silluq	1		8:21	and look upward		36			verse end	
+8:22	2	אֶ֖רֶץ	יַבִּ֑יט	accent	tifha	2		8:22						unclear	in English "they shall look" (after the division in Hebrew) comes before "unto the earth" (before it)
+8:22	3	יַבִּ֑יט	וְהִנֵּ֨ה	clause	clause WxY0: finite or imperative verb		yes	8:22	unto the earth	and behold trouble	7	8		clear	
+8:22	3	יַבִּ֑יט	וְהִנֵּ֨ה	accent	atnah	1		8:22	unto the earth	and behold trouble	7	8		clear	
+8:22	6	וַחֲשֵׁכָה֙	מְע֣וּף	accent	pashta	3		8:22	trouble and darkness	dimness of anguish	12	13		clear	
+8:22	8	צוּקָ֔ה	וַאֲפֵלָ֖ה	clause	clause NmCl: no verb (nominal)		yes	8:22	dimness of anguish	and they shall	15	16		clear	
+8:22	8	צוּקָ֔ה	וַאֲפֵלָ֖ה	accent	zaqef qatan	2		8:22	dimness of anguish	and they shall	15	16		clear	
+8:22	9	וַאֲפֵלָ֖ה	מְנֻדָּֽח	accent	tifha	2		8:22						unclear	in English "driven" (after the division in Hebrew) comes before "to darkness" (before it)
+8:22	10	מְנֻדָּֽח		clause	clause Ptcp: participle		yes	8:22	driven to darkness		22			verse end	
+8:22	10	מְנֻדָּֽח		accent	silluq	1		8:22	driven to darkness		22			verse end	
+8:23	3	מוּעָף֮	לַאֲשֶׁ֣ר	clause	clause NmCl: no verb (nominal)		no	9:1	dimness shall not	such as was	5	7	be	clear, but for supplied words	
+8:23	3	מוּעָף֮	לַאֲשֶׁ֣ר	accent	zarqa	3		9:1	dimness shall not	such as was	5	7	be	clear, but for supplied words	
+8:23	6	לָהּ֒	כָּעֵ֣ת	clause	clause NmCl: no verb (nominal), predicate		yes	9:1	in her vexation	when at the	12	13		clear	
+8:23	6	לָהּ֒	כָּעֵ֣ת	accent	segolta	2		9:1	in her vexation	when at the	12	13		clear	
+8:23	8	הָרִאשֹׁ֗ון	הֵקַ֞ל	accent	revia	3		9:1	at the first	he lightly afflicted	16	17		clear	
+8:23	9	הֵקַ֞ל	אַ֤רְצָה	accent	gershayim	4		9:1	he lightly afflicted	the land of	19	20		clear	
+8:23	11	זְבֻלוּן֙	וְאַ֣רְצָה	accent	pashta	3		9:1	land of Zebulun	and the land	23	24		clear	
+8:23	13	נַפְתָּלִ֔י	וְהָאַחֲרֹ֖ון	clause	clause XQtl: finite or imperative verb		yes	9:1	land of Naphtali	and afterward did	28	29		clear	
+8:23	13	נַפְתָּלִ֔י	וְהָאַחֲרֹ֖ון	accent	zaqef qatan	2		9:1	land of Naphtali	and afterward did	28	29		clear	
+8:23	14	וְהָאַחֲרֹ֖ון	הִכְבִּ֑יד	accent	tifha	2		9:1	Naphtali and afterward	did more grievously	30	31		clear	
+8:23	15	הִכְבִּ֑יד	דֶּ֤רֶךְ	accent	atnah	1		9:1	more grievously afflict	the way of	34	37	her by	clear, but for supplied words	
+8:23	17	הַיָּם֙	עֵ֣בֶר	accent	pashta	3		9:1	of the sea	beyond Jordan in	41	42		clear	
+8:23	19	הַיַּרְדֵּ֔ן	גְּלִ֖יל	accent	zaqef qatan	2		9:1	sea beyond Jordan	in Galilee of	43	44		clear	
+8:23	20	גְּלִ֖יל	הַגֹּויִֽם	accent	tifha	2		9:1	Jordan in Galilee	of the nations	45	46		clear	
+8:23	21	הַגֹּויִֽם		clause	clause WXQt: finite or imperative verb		yes	9:1	of the nations		48			verse end	
+8:23	21	הַגֹּויִֽם		accent	silluq	1		9:1	of the nations		48			verse end	

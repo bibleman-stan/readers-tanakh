@@ -1,0 +1,176 @@
+hebrew_verse	hebrew_word_no	hebrew_word_before	hebrew_word_after	witness	kind	accent_grade	bhsa_sentence_ends	kjv_verse	kjv_before	kjv_after	kjv_n_before	kjv_n_after	supplied_between	english_position	why_unclear
+6:1	2	מֹות֙	הַמֶּ֣לֶךְ	accent	pashta	3		6:1						unclear	in English "king Uzziah" (after the division in Hebrew) comes before "died" (before it)
+6:1	4	עֻזִּיָּ֔הוּ	וָאֶרְאֶ֧ה	clause	clause NmCl: no verb (nominal)		yes	6:1	king Uzziah died	I saw also	7	8		clear	
+6:1	4	עֻזִּיָּ֔הוּ	וָאֶרְאֶ֧ה	accent	zaqef qatan	2		6:1	king Uzziah died	I saw also	7	8		clear	
+6:1	7	אֲדֹנָ֛י	יֹשֵׁ֥ב	clause	clause Way0: finite or imperative verb		no	6:1	also the Lord	sitting upon a	12	13		clear	
+6:1	7	אֲדֹנָ֛י	יֹשֵׁ֥ב	accent	tevir	3		6:1	also the Lord	sitting upon a	12	13		clear	
+6:1	10	כִּסֵּ֖א	רָ֣ם	accent	tifha	2		6:1	upon a throne	high and lifted	16	17		clear	
+6:1	12	וְנִשָּׂ֑א	וְשׁוּלָ֖יו	clause	clause Ptcp: participle, predicate adjunct		yes	6:1	and lifted up	and his train	20	21		clear	
+6:1	12	וְנִשָּׂ֑א	וְשׁוּלָ֖יו	accent	atnah	1		6:1	and lifted up	and his train	20	21		clear	
+6:1	13	וְשׁוּלָ֖יו	מְלֵאִ֥ים	accent	tifha	2		6:1	and his train	filled the temple	23	24		clear	
+6:1	16	הַהֵיכָֽל		clause	clause Ptcp: participle		yes	6:1	filled the temple		26			verse end	
+6:1	16	הַהֵיכָֽל		accent	silluq	1		6:1	filled the temple		26			verse end	
+6:2	2	עֹמְדִ֤ים	מִמַּ֨עַל֙	accent	paseq, a separating stroke after a joining accent			6:2						unclear	in English "Above it" (after the division in Hebrew) comes before "stood the seraphims" (before it)
+6:2	3	מִמַּ֨עַל֙	לֹ֔ו	accent	pashta	3		6:2						unclear	in English "it" (after the division in Hebrew) comes before "stood the seraphims" (before it)
+6:2	4	לֹ֔ו	שֵׁ֧שׁ	clause	clause Ptcp: participle		yes	6:2	stood the seraphims	each one had	5	6		clear	
+6:2	4	לֹ֔ו	שֵׁ֧שׁ	accent	zaqef qatan	2		6:2	stood the seraphims	each one had	5	6		clear	
+6:2	6	כְּנָפַ֛יִם	שֵׁ֥שׁ	accent	tevir	3		6:2						unclear	in English "each one had six" (after the division in Hebrew) comes before "six wings" (before it)
+6:2	8	כְּנָפַ֖יִם	לְאֶחָ֑ד	accent	tifha	2		6:2						unclear	in English "each one had" (after the division in Hebrew) comes before "six wings" (before it)
+6:2	9	לְאֶחָ֑ד	בִּשְׁתַּ֣יִם	clause	clause NmCl: no verb (nominal)		yes	6:2	had six wings	with twain he	10	11		clear	
+6:2	9	לְאֶחָ֑ד	בִּשְׁתַּ֣יִם	accent	atnah	1		6:2	had six wings	with twain he	10	11		clear	
+6:2	10	בִּשְׁתַּ֣יִם	יְכַסֶּ֣ה	accent	munah with a stroke (legarmeh, or munah and paseq)	4		6:2	wings with twain	he covered his	12	13		clear	
+6:2	12	פָנָ֗יו	וּבִשְׁתַּ֛יִם	clause	clause xYq0: finite or imperative verb		yes	6:2	covered his face	and with twain	16	17		clear	
+6:2	12	פָנָ֗יו	וּבִשְׁתַּ֛יִם	accent	revia	3		6:2	covered his face	and with twain	16	17		clear	
+6:2	13	וּבִשְׁתַּ֛יִם	יְכַסֶּ֥ה	accent	tevir	3		6:2	and with twain	he covered his	19	20		clear	
+6:2	15	רַגְלָ֖יו	וּבִשְׁתַּ֥יִם	clause	clause WxY0: finite or imperative verb		yes	6:2	covered his feet	and with twain	23	24		clear	
+6:2	15	רַגְלָ֖יו	וּבִשְׁתַּ֥יִם	accent	tifha	2		6:2	covered his feet	and with twain	23	24		clear	
+6:2	17	יְעֹופֵֽף		clause	clause WxY0: finite or imperative verb		yes	6:2	he did fly		29			verse end	
+6:2	17	יְעֹופֵֽף		accent	silluq	1		6:2	he did fly		29			verse end	
+6:3	4	זֶה֙	וְאָמַ֔ר	clause	clause WQtX: finite or imperative verb		yes	6:3	cried unto another	and said Holy	5	6		clear	
+6:3	4	זֶה֙	וְאָמַ֔ר	accent	pashta	3		6:3	cried unto another	and said Holy	5	6		clear	
+6:3	5	וְאָמַ֔ר	קָדֹ֧ושׁ	clause	clause WQt0: finite or imperative verb		yes	6:3	another and said	Holy holy holy	7	8		clear	
+6:3	5	וְאָמַ֔ר	קָדֹ֧ושׁ	accent	zaqef qatan	2		6:3	another and said	Holy holy holy	7	8		clear	
+6:3	6	קָדֹ֧ושׁ	קָדֹ֛ושׁ	accent	paseq, a separating stroke after a joining accent			6:3	and said Holy	holy holy is	8	9		clear	
+6:3	7	קָדֹ֛ושׁ	קָדֹ֖ושׁ	accent	tevir	3		6:3	said Holy holy	holy is the	9	10		clear	
+6:3	8	קָדֹ֖ושׁ	יְהוָ֣ה	accent	tifha	2		6:3	Holy holy holy	the LORD of	10	12	is	clear, but for supplied words	
+6:3	10	צְבָאֹ֑ות	מְלֹ֥א	clause	clause AjCl: adjective		yes	6:3	LORD of hosts	the whole earth	15	16		clear	
+6:3	10	צְבָאֹ֑ות	מְלֹ֥א	accent	atnah	1		6:3	LORD of hosts	the whole earth	15	16		clear	
+6:3	13	הָאָ֖רֶץ	כְּבֹודֹֽו	accent	tifha	2		6:3	earth is full	of his glory	20	21		clear	
+6:3	14	כְּבֹודֹֽו		clause	clause NmCl: no verb (nominal)		yes	6:3	of his glory		23			verse end	
+6:3	14	כְּבֹודֹֽו		accent	silluq	1		6:3	of his glory		23			verse end	
+6:4	1	וַיָּנֻ֨עוּ֙	אַמֹּ֣ות	accent	pashta	3		6:4						unclear	in English "the posts of the door" (after the division in Hebrew) comes before "moved" (before it)
+6:4	3	הַסִּפִּ֔ים	מִקֹּ֖ול	accent	zaqef qatan	2		6:4	the door moved	at the voice	7	8		clear	
+6:4	4	מִקֹּ֖ול	הַקֹּורֵ֑א	accent	tifha	2		6:4	at the voice	of him that	10	11		clear	
+6:4	5	הַקֹּורֵ֑א	וְהַבַּ֖יִת	clause	clause WayX: finite or imperative verb		yes	6:4	him that cried	and the house	14	15		clear	
+6:4	5	הַקֹּורֵ֑א	וְהַבַּ֖יִת	accent	atnah	1		6:4	him that cried	and the house	14	15		clear	
+6:4	6	וְהַבַּ֖יִת	יִמָּלֵ֥א	accent	tifha	2		6:4	and the house	was filled with	17	18		clear	
+6:4	8	עָשָֽׁן		clause	clause WXYq: finite or imperative verb		yes	6:4	filled with smoke		21			verse end	
+6:4	8	עָשָֽׁן		accent	silluq	1		6:4	filled with smoke		21			verse end	
+6:5	1	וָאֹמַ֞ר	אֹֽוי	clause	clause Way0: finite or imperative verb		yes	6:5	Then said I	Woe is me	3	4		clear	
+6:5	1	וָאֹמַ֞ר	אֹֽוי	accent	gershayim	4		6:5	Then said I	Woe is me	3	4		clear	
+6:5	3	לִ֣י	כִֽי	clause	clause NmCl: no verb (nominal)		yes	6:5	Woe is me	for I am	6	7		clear	
+6:5	5	נִדְמֵ֗יתִי	כִּ֣י	clause	clause xQt0: finite or imperative verb		yes	6:5	I am undone	because I am	10	11		clear	
+6:5	5	נִדְמֵ֗יתִי	כִּ֣י	accent	revia	3		6:5	I am undone	because I am	10	11		clear	
+6:5	9	שְׂפָתַ֨יִם֙	אָנֹ֔כִי	accent	pashta	3		6:5						unclear	in English "I" (after the division in Hebrew) comes before "a man of unclean lips" (before it)
+6:5	10	אָנֹ֔כִי	וּבְתֹוךְ֙	clause	clause NmCl: no verb (nominal)		yes	6:5	of unclean lips	and I dwell	18	19		clear	
+6:5	10	אָנֹ֔כִי	וּבְתֹוךְ֙	accent	zaqef qatan	2		6:5	of unclean lips	and I dwell	18	19		clear	
+6:5	11	וּבְתֹוךְ֙	עַם	accent	pashta	3		6:5						unclear	in English "I dwell" (after the division in Hebrew) comes before "in the midst" (before it)
+6:5	14	שְׂפָתַ֔יִם	אָנֹכִ֖י	accent	zaqef qatan	2		6:5						unclear	in English "I dwell" (after the division in Hebrew) comes before "in the midst of a people of unclean lips" (before it)
+6:5	15	אָנֹכִ֖י	יֹושֵׁ֑ב	accent	tifha	2		6:5						unclear	in English "dwell" (after the division in Hebrew) comes before "in the midst of a people of unclean lips" (before it)
+6:5	16	יֹושֵׁ֑ב	כִּ֗י	clause	clause Ptcp: participle		yes	6:5	of unclean lips	for mine eyes	30	31		clear	
+6:5	16	יֹושֵׁ֑ב	כִּ֗י	accent	atnah	1		6:5	of unclean lips	for mine eyes	30	31		clear	
+6:5	17	כִּ֗י	אֶת	accent	revia	3		6:5	unclean lips for	mine eyes have	31	32		clear	
+6:5	19	הַמֶּ֛לֶךְ	יְהוָ֥ה	accent	tevir	3		6:5						unclear	in English "mine eyes have seen" (after the division in Hebrew) comes before "the King" (before it)
+6:5	21	צְבָאֹ֖ות	רָא֥וּ	accent	tifha	2		6:5						unclear	in English "mine eyes have seen" (after the division in Hebrew) comes before "the King the LORD of hosts" (before it)
+6:5	23	עֵינָֽי		clause	clause xQtX: finite or imperative verb		yes	6:5	LORD of hosts		41			verse end	
+6:5	23	עֵינָֽי		accent	silluq	1		6:5	LORD of hosts		41			verse end	
+6:6	2	אֵלַ֗י	אֶחָד֙	accent	revia	3		6:6						unclear	in English "one of the seraphims" (after the division in Hebrew) comes before "unto me" (before it)
+6:6	3	אֶחָד֙	מִן	accent	pashta	3		6:6						unclear	in English "of the seraphims" (after the division in Hebrew) comes before "unto me" (before it)
+6:6	5	הַשְּׂרָפִ֔ים	וּבְיָדֹ֖ו	clause	clause WayX: finite or imperative verb		yes	6:6	seraphims unto me	having a live	8	9		clear	
+6:6	5	הַשְּׂרָפִ֔ים	וּבְיָדֹ֖ו	accent	zaqef qatan	2		6:6	seraphims unto me	having a live	8	9		clear	
+6:6	6	וּבְיָדֹ֖ו	רִצְפָּ֑ה	accent	tifha	2		6:6						unclear	in English "a live coal" (after the division in Hebrew) comes before "in his hand" (before it)
+6:6	7	רִצְפָּ֑ה	בְּמֶ֨לְקַחַ֔יִם	clause	clause NmCl: no verb (nominal)		no	6:6	in his hand	he had taken	15	17	which	clear, but for supplied words	
+6:6	7	רִצְפָּ֑ה	בְּמֶ֨לְקַחַ֔יִם	accent	atnah	1		6:6	in his hand	he had taken	15	17	which	clear, but for supplied words	
+6:6	8	בְּמֶ֨לְקַחַ֔יִם	לָקַ֖ח	accent	zaqef qatan	2		6:6						unclear	in English "he had taken" (after the division in Hebrew) comes before "with the tongs" (before it)
+6:6	9	לָקַ֖ח	מֵעַ֥ל	accent	tifha	2		6:6	with the tongs	from off the	22	23		clear	
+6:6	11	הַמִּזְבֵּֽחַ		clause	clause xQt0: finite or imperative verb, relative		yes	6:6	off the altar		26			verse end	
+6:6	11	הַמִּזְבֵּֽחַ		accent	silluq	1		6:6	off the altar		26			verse end	
+6:7	3	פִּ֔י	וַיֹּ֕אמֶר	clause	clause Way0: finite or imperative verb		yes	6:7	upon my mouth	and said Lo	7	8		clear	
+6:7	3	פִּ֔י	וַיֹּ֕אמֶר	accent	zaqef qatan	2		6:7	upon my mouth	and said Lo	7	8		clear	
+6:7	4	וַיֹּ֕אמֶר	הִנֵּ֛ה	clause	clause Way0: finite or imperative verb		yes	6:7	mouth and said	Lo this hath	9	10		clear	
+6:7	4	וַיֹּ֕אמֶר	הִנֵּ֛ה	accent	zaqef gadol	2		6:7	mouth and said	Lo this hath	9	10		clear	
+6:7	5	הִנֵּ֛ה	נָגַ֥ע	accent	tevir	3		6:7	and said Lo	this hath touched	10	11		clear	
+6:7	7	זֶ֖ה	עַל	accent	tifha	2		6:7	this hath touched	thy lips and	13	14		clear	
+6:7	9	שְׂפָתֶ֑יךָ	וְסָ֣ר	clause	clause xQtX: finite or imperative verb		yes	6:7	touched thy lips	and thine iniquity	15	16		clear	
+6:7	9	שְׂפָתֶ֑יךָ	וְסָ֣ר	accent	atnah	1		6:7	touched thy lips	and thine iniquity	15	16		clear	
+6:7	11	עֲוֹנֶ֔ךָ	וְחַטָּאתְךָ֖	clause	clause WQtX: finite or imperative verb		yes	6:7	is taken away	and thy sin	21	22		clear	
+6:7	11	עֲוֹנֶ֔ךָ	וְחַטָּאתְךָ֖	accent	zaqef qatan	2		6:7	is taken away	and thy sin	21	22		clear	
+6:7	12	וְחַטָּאתְךָ֖	תְּכֻפָּֽר	accent	tifha	2		6:7	and thy sin	purged	24	25		clear	
+6:7	13	תְּכֻפָּֽר		clause	clause WXYq: finite or imperative verb		yes	6:7	thy sin purged		25			verse end	
+6:7	13	תְּכֻפָּֽר		accent	silluq	1		6:7	thy sin purged		25			verse end	
+6:8	1	וָאֶשְׁמַ֞ע	אֶת	accent	gershayim	4		6:8	Also I heard	the voice of	3	4		clear	
+6:8	4	אֲדֹנָי֙	אֹמֵ֔ר	clause	clause Way0: finite or imperative verb		no	6:8	of the Lord	saying Whom shall	8	9		clear	
+6:8	4	אֲדֹנָי֙	אֹמֵ֔ר	accent	pashta	3		6:8	of the Lord	saying Whom shall	8	9		clear	
+6:8	5	אֹמֵ֔ר	אֶת	clause	clause Ptcp: participle, relative		yes	6:8	the Lord saying	Whom shall I	9	10		clear	
+6:8	5	אֹמֵ֔ר	אֶת	accent	zaqef qatan	2		6:8	the Lord saying	Whom shall I	9	10		clear	
+6:8	8	אֶשְׁלַ֖ח	וּמִ֣י	clause	clause xYq0: finite or imperative verb		yes	6:8	shall I send	and who will	13	14		clear	
+6:8	8	אֶשְׁלַ֖ח	וּמִ֣י	accent	tifha	2		6:8	shall I send	and who will	13	14		clear	
+6:8	11	לָ֑נוּ	וָאֹמַ֖ר	clause	clause WXYq: finite or imperative verb		yes	6:8	go for us	Then said I	19	20		clear	
+6:8	11	לָ֑נוּ	וָאֹמַ֖ר	accent	atnah	1		6:8	go for us	Then said I	19	20		clear	
+6:8	12	וָאֹמַ֖ר	הִנְנִ֥י	clause	clause Way0: finite or imperative verb		yes	6:8	Then said I	Here am I	22	23		clear	
+6:8	12	וָאֹמַ֖ר	הִנְנִ֥י	accent	tifha	2		6:8	Then said I	Here am I	22	23		clear	
+6:8	13	הִנְנִ֥י	שְׁלָחֵֽנִי	clause	clause NmCl: no verb (nominal)		yes	6:8	Here am I	send me	25	26		clear	
+6:8	14	שְׁלָחֵֽנִי		clause	clause ZIm0: finite or imperative verb		yes	6:8	I send me		27			verse end	
+6:8	14	שְׁלָחֵֽנִי		accent	silluq	1		6:8	I send me		27			verse end	
+6:9	1	וַיֹּ֕אמֶר	לֵ֥ךְ	clause	clause Way0: finite or imperative verb		yes	6:9	And he said	Go and tell	3	4		clear	
+6:9	1	וַיֹּ֕אמֶר	לֵ֥ךְ	accent	zaqef gadol	2		6:9	And he said	Go and tell	3	4		clear	
+6:9	2	לֵ֥ךְ	וְאָמַרְתָּ֖	clause	clause ZIm0: finite or imperative verb		yes	6:9	he said Go	and tell this	4	5		clear	
+6:9	3	וְאָמַרְתָּ֖	לָעָ֣ם	accent	tifha	2		6:9	Go and tell	this people Hear	6	7		clear	
+6:9	5	הַזֶּ֑ה	שִׁמְע֤וּ	clause	clause WQt0: finite or imperative verb		yes	6:9	tell this people	Hear ye indeed	8	9		clear	
+6:9	5	הַזֶּ֑ה	שִׁמְע֤וּ	accent	atnah	1		6:9	tell this people	Hear ye indeed	8	9		clear	
+6:9	7	שָׁמֹ֨ועַ֙	וְאַל	clause	clause ZIm0: finite or imperative verb		yes	6:9	Hear ye indeed	but understand not	11	12		clear	
+6:9	7	שָׁמֹ֨ועַ֙	וְאַל	accent	pashta	3		6:9	Hear ye indeed	but understand not	11	12		clear	
+6:9	9	תָּבִ֔ינוּ	וּרְא֥וּ	clause	clause WxY0: finite or imperative verb		yes	6:9	but understand not	and see ye	14	15		clear	
+6:9	9	תָּבִ֔ינוּ	וּרְא֥וּ	accent	zaqef qatan	2		6:9	but understand not	and see ye	14	15		clear	
+6:9	11	רָאֹ֖ו	וְאַל	clause	clause WIm0: finite or imperative verb		yes	6:9	see ye indeed	but perceive not	18	19		clear	
+6:9	11	רָאֹ֖ו	וְאַל	accent	tifha	2		6:9	see ye indeed	but perceive not	18	19		clear	
+6:9	13	תֵּדָֽעוּ		clause	clause WxY0: finite or imperative verb		yes	6:9	but perceive not		21			verse end	
+6:9	13	תֵּדָֽעוּ		accent	silluq	1		6:9	but perceive not		21			verse end	
+6:10	1	הַשְׁמֵן֙	לֵב	accent	pashta	3		6:10						unclear	in English "the heart of this people" (after the division in Hebrew) comes before "fat" (before it)
+6:10	4	הַזֶּ֔ה	וְאָזְנָ֥יו	clause	clause ZIm0: finite or imperative verb		yes	6:10	this people fat	and make their	7	8		clear	
+6:10	4	הַזֶּ֔ה	וְאָזְנָ֥יו	accent	zaqef qatan	2		6:10	this people fat	and make their	7	8		clear	
+6:10	6	הַכְבֵּ֖ד	וְעֵינָ֣יו	clause	clause WxI0: finite or imperative verb		yes	6:10	their ears heavy	and shut their	12	13		clear	
+6:10	6	הַכְבֵּ֖ד	וְעֵינָ֣יו	accent	tifha	2		6:10	their ears heavy	and shut their	12	13		clear	
+6:10	8	הָשַׁ֑ע	פֶּן	clause	clause WxI0: finite or imperative verb		yes	6:10	shut their eyes	lest they see	16	17		clear	
+6:10	8	הָשַׁ֑ע	פֶּן	accent	atnah	1		6:10	shut their eyes	lest they see	16	17		clear	
+6:10	11	בְעֵינָ֜יו	וּבְאָזְנָ֣יו	clause	clause xYq0: finite or imperative verb		yes	6:10	with their eyes	and hear with	22	23		clear	
+6:10	11	בְעֵינָ֜יו	וּבְאָזְנָ֣יו	accent	geresh	4		6:10	with their eyes	and hear with	22	23		clear	
+6:10	13	יִשְׁמָ֗ע	וּלְבָבֹ֥ו	clause	clause WxY0: finite or imperative verb		yes	6:10	with their ears	and understand with	27	28		clear	
+6:10	13	יִשְׁמָ֗ע	וּלְבָבֹ֥ו	accent	revia	3		6:10	with their ears	and understand with	27	28		clear	
+6:10	15	יָבִ֛ין	וָשָׁ֖ב	clause	clause WXYq: finite or imperative verb		yes	6:10	with their heart	and convert and	32	33		clear	
+6:10	15	יָבִ֛ין	וָשָׁ֖ב	accent	tevir	3		6:10	with their heart	and convert and	32	33		clear	
+6:10	16	וָשָׁ֖ב	וְרָ֥פָא	clause	clause WQt0: finite or imperative verb		yes	6:10	heart and convert	and be healed	34	35		clear	
+6:10	16	וָשָׁ֖ב	וְרָ֥פָא	accent	tifha	2		6:10	heart and convert	and be healed	34	35		clear	
+6:10	18	לֹֽו		clause	clause WQt0: finite or imperative verb		yes	6:10	and be healed		37			verse end	
+6:10	18	לֹֽו		accent	silluq	1		6:10	and be healed		37			verse end	
+6:11	1	וָאֹמַ֕ר	עַד	clause	clause Way0: finite or imperative verb		yes	6:11	Then said I	Lord how long	3	4		clear	
+6:11	1	וָאֹמַ֕ר	עַד	accent	zaqef gadol	2		6:11	Then said I	Lord how long	3	4		clear	
+6:11	3	מָתַ֖י	אֲדֹנָ֑י	clause	clause NmCl: no verb (nominal)		no	6:11						unclear	in English "Lord" (after the division in Hebrew) comes before "how long" (before it)
+6:11	3	מָתַ֖י	אֲדֹנָ֑י	accent	tifha	2		6:11						unclear	in English "Lord" (after the division in Hebrew) comes before "how long" (before it)
+6:11	4	אֲדֹנָ֑י	וַיֹּ֡אמֶר	clause	clause Voct: vocative		yes	6:11	Lord how long	And he answered	6	7		clear	
+6:11	4	אֲדֹנָ֑י	וַיֹּ֡אמֶר	accent	atnah	1		6:11	Lord how long	And he answered	6	7		clear	
+6:11	5	וַיֹּ֡אמֶר	עַ֣ד	clause	clause Way0: finite or imperative verb		yes	6:11	And he answered	Until the cities	9	10		clear	
+6:11	5	וַיֹּ֡אמֶר	עַ֣ד	accent	pazer	4		6:11	And he answered	Until the cities	9	10		clear	
+6:11	10	עָרִ֜ים	מֵאֵ֣ין	clause	clause xQtX: finite or imperative verb		no	6:11	cities be wasted	without inhabitant and	14	15		clear	
+6:11	10	עָרִ֜ים	מֵאֵ֣ין	accent	geresh	4		6:11	cities be wasted	without inhabitant and	14	15		clear	
+6:11	12	יֹושֵׁ֗ב	וּבָתִּים֙	clause	clause NmCl: no verb (nominal), relative		no	6:11	wasted without inhabitant	and the houses	16	17		clear	
+6:11	12	יֹושֵׁ֗ב	וּבָתִּים֙	accent	revia	3		6:11	wasted without inhabitant	and the houses	16	17		clear	
+6:11	13	וּבָתִּים֙	מֵאֵ֣ין	clause	clause Ellp: verb left out (ellipsis)		no	6:11	and the houses	without man and	19	20		clear	
+6:11	13	וּבָתִּים֙	מֵאֵ֣ין	accent	pashta	3		6:11	and the houses	without man and	19	20		clear	
+6:11	15	אָדָ֔ם	וְהָאֲדָמָ֖ה	clause	clause NmCl: no verb (nominal), relative		yes	6:11	houses without man	and the land	21	22		clear	
+6:11	15	אָדָ֔ם	וְהָאֲדָמָ֖ה	accent	zaqef qatan	2		6:11	houses without man	and the land	21	22		clear	
+6:11	16	וְהָאֲדָמָ֖ה	תִּשָּׁאֶ֥ה	accent	tifha	2		6:11	and the land	be utterly desolate	24	25		clear	
+6:11	18	שְׁמָמָֽה		clause	clause WXYq: finite or imperative verb		yes	6:11	be utterly desolate		27			verse end	
+6:11	18	שְׁמָמָֽה		accent	silluq	1		6:11	be utterly desolate		27			verse end	
+6:12	2	יְהוָ֖ה	אֶת	accent	tifha	2		6:12						unclear	in English "men" (after the division in Hebrew) comes before "far away" (before it)
+6:12	4	הָאָדָ֑ם	וְרַבָּ֥ה	clause	clause WQtX: finite or imperative verb		yes	6:12	men far away	and there be	8	9		clear	
+6:12	4	הָאָדָ֑ם	וְרַבָּ֥ה	accent	atnah	1		6:12	men far away	and there be	8	9		clear	
+6:12	6	הָעֲזוּבָ֖ה	בְּקֶ֥רֶב	accent	tifha	2		6:12	a great forsaking	in the midst	14	15		clear	
+6:12	8	הָאָֽרֶץ		clause	clause WQtX: finite or imperative verb		yes	6:12	of the land		20			verse end	
+6:12	8	הָאָֽרֶץ		accent	silluq	1		6:12	of the land		20			verse end	
+6:13	2	בָּהּ֙	עֲשִׂ֣רִיָּ֔ה	accent	pashta	3		6:13	yet in it	a tenth and	4	7	shall be	clear, but for supplied words	
+6:13	3	עֲשִׂ֣רִיָּ֔ה	וְשָׁ֖בָה	clause	clause NmCl: no verb (nominal)		yes	6:13	be a tenth	and it shall	8	9		clear	
+6:13	3	עֲשִׂ֣רִיָּ֔ה	וְשָׁ֖בָה	accent	zaqef qatan	2		6:13	be a tenth	and it shall	8	9		clear	
+6:13	4	וְשָׁ֖בָה	וְהָיְתָ֣ה	clause	clause WQt0: finite or imperative verb		yes	6:13	it shall return	and shall be	12	13		clear	
+6:13	4	וְשָׁ֖בָה	וְהָיְתָ֣ה	accent	tifha	2		6:13	it shall return	and shall be	12	13		clear	
+6:13	5	וְהָיְתָ֣ה	לְבָעֵ֑ר	clause	clause WQt0: finite or imperative verb		no	6:13	and shall be	eaten as a	15	16		clear	
+6:13	6	לְבָעֵ֑ר	כָּאֵלָ֣ה	clause	clause InfC: infinitive construct, adjunct		yes	6:13	shall be eaten	as a teil	16	17		clear	
+6:13	6	לְבָעֵ֑ר	כָּאֵלָ֣ה	accent	atnah	1		6:13	shall be eaten	as a teil	16	17		clear	
+6:13	8	וְכָאַלֹּ֗ון	אֲשֶׁ֤ר	clause	clause NmCl: no verb (nominal)		no	6:13	as an oak	whose substance is	24	25		clear	
+6:13	8	וְכָאַלֹּ֗ון	אֲשֶׁ֤ר	accent	revia	3		6:13	as an oak	whose substance is	24	25		clear	
+6:13	10	בְּשַׁלֶּ֨כֶת֙	מַצֶּ֣בֶת	accent	pashta	3		6:13						unclear	in English "substance in them" (after the division in Hebrew) comes before "when they cast" (before it)
+6:13	12	בָּ֔ם	זֶ֥רַע	clause	clause NmCl: no verb (nominal), relative		yes	6:13	when they cast	the holy seed	32	36	their leaves so	clear, but for supplied words	
+6:13	12	בָּ֔ם	זֶ֥רַע	accent	zaqef qatan	2		6:13	when they cast	the holy seed	32	36	their leaves so	clear, but for supplied words	
+6:13	14	קֹ֖דֶשׁ	מַצַּבְתָּֽהּ	accent	tifha	2		6:13	the holy seed	the substance thereof	38	41	shall be	clear, but for supplied words	
+6:13	15	מַצַּבְתָּֽהּ		clause	clause NmCl: no verb (nominal)		yes	6:13	the substance thereof		43			verse end	
+6:13	15	מַצַּבְתָּֽהּ		accent	silluq	1		6:13	the substance thereof		43			verse end	
