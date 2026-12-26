@@ -8,7 +8,7 @@ letter: a verse is left out of a layer if its words cannot be matched, if a brea
 can be matched in two ways that divide it differently.
 Source: BHSA 2021, ETCBC, Vrije Universiteit Amsterdam, https://doi.org/10.17026/dans-z6y-skyh, CC BY-NC 4.0.
 """
-import argparse, html, json, re, sys
+import argparse, html, json, re, sys, unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -21,7 +21,8 @@ ATNAH = "\u0591"
 
 
 def letters(text):
-    return re.sub(r"[^\u05d0-\u05ea]", "", text)
+    # NFD first: some texts store a letter and its point as one character, outside the alphabet's range.
+    return re.sub(r"[^\u05d0-\u05ea]", "", unicodedata.normalize("NFD", text))
 
 
 def page_verses(book):
