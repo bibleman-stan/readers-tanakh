@@ -3262,6 +3262,8 @@ function performSearch(query) {
 
   // Phones type curly quotation marks and apostrophes; the text has straight ones.
   query = query.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
+  // The page shows a space after maqqef; pasted text is still one joined pair.
+  query = query.replace(/\u05be\s+(?=[\u05d0-\u05ea])/g, '\u05be');
 
   statusEl.textContent = 'Searching...';
   resultsEl.innerHTML = '';
@@ -3337,7 +3339,7 @@ function performSearch(query) {
   // can only be found in the text of its own language.
   const queryHasHebrew = /[\u0590-\u05ff]/.test(query);
   const wordsOf = new Map(query.trim().split(/\s+/).map(w => [w, getWords(stripDiacritics(w))]).filter(([, parts]) => parts.length));
-  const enQueryWords = query.trim().toLowerCase().split(/\s+/).filter(w => w.length > 0);
+  const enQueryWords = [...wordsOf.keys()].map(w => w.toLowerCase());
 
   for (const entry of searchIndex) {
     // Corpus filter: skip books not in any active filter group

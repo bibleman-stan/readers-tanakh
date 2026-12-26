@@ -161,6 +161,11 @@ test('every kind of search uses the same word rules', () => {
   for (const query of ['על־פני','על־ פני','על פני','עַל־פְּנֵי','"על־פני"','"על־ פני"','"על פני"',
     '"על־פני תהום"','"על־פני ?"','"על ? תהום"','תהום׃']) assert.deepEqual(verses(query), [2], query);
   assert.deepEqual(verses('פני־על'), []);
+  // A joined pair is not found where its two words stand apart (Genesis 7:4).
+  ctx.searchIndex.push({verse: 4, text: 'על הארץ מעל פני', enText: '', textStripped: 'על הארץ מעל פני', enTextLower: ''});
+  for (const query of ['על־פני','על־ פני','עַל־ פְּנֵי','"על־ פני"','על־ פני NEAR9 תהום']) assert.deepEqual(verses(query), [2], query);
+  assert.deepEqual(verses('על פני'), [2,4]);
+  ctx.searchIndex.pop();
   assert.deepEqual(verses('הארץ׃'), [1]);
   for (const query of ['""','"','"׃"']) assert.deepEqual(verses(query), [], query);
   assert.deepEqual(verses('"in the beginning" "the earth"'), [1]);
@@ -172,6 +177,7 @@ test('every kind of search uses the same word rules', () => {
   // A quoted phrase is whole words; an ordinary English search is not.
   assert.deepEqual(verses('"he beginning"'), []);
   assert.deepEqual(verses('beginn'), [1]);
+  assert.deepEqual(verses('In — the beginning'), [1]);
 });
 test('only the words that matched are marked', () => {
   const {ctx} = reader();
