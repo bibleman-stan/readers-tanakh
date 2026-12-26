@@ -1,0 +1,28 @@
+# Isaiah 2: each King James word with the number of the Hebrew word it renders.
+# Made by hand (Claude, ClTanakh, 2026-12-26); checked by build.py against the Strong's numbers.
+# Hebrew words are counted by verse, divided at spaces and at the maqqef.
+# word/6      renders Hebrew word 6         word/1+2   renders words 1 and 2 together
+# word/0      supplied by the translators (the King James italics); no Hebrew word
+# "the", "of", "shall", "his" and the like go with the word they introduce.
+1 The/1 word/1 that/2 Isaiah/4 the/5 son/5 of/6 Amoz/6 saw/3 concerning/7 Judah/8 and/9 Jerusalem/9
+2 And/1 it/1 shall/1 come/1 to/1 pass/1 in/2 the/2 last/2 days/3 that/0 the/6 mountain/6 of/7 the/8 LORD'S/8 house/7 shall/5 be/5 established/4 in/9 the/9 top/9 of/10 the/10 mountains/10 and/11 shall/11 be/11 exalted/11 above/12 the/12 hills/12 and/13 all/15 nations/16 shall/13 flow/13 unto/14 it/14
+3 And/1 many/3 people/2 shall/1 go/1 and/4 say/4 Come/5 ye/5 and/6 let/6 us/6 go/6 up/6 to/7 the/8 mountain/8 of/9 the/9 LORD/9 to/10 the/11 house/11 of/12 the/12 God/12 of/13 Jacob/13 and/14 he/14 will/14 teach/14 us/14 of/15 his/15 ways/15 and/16 we/16 will/16 walk/16 in/17 his/17 paths/17 for/18 out/19 of/19 Zion/19 shall/20 go/20 forth/20 the/21 law/21 and/22 the/22 word/22 of/23 the/23 LORD/23 from/24 Jerusalem/24
+4 And/1 he/1 shall/1 judge/1 among/2 the/3 nations/3 and/4 shall/4 rebuke/4 many/6 people/5 and/7 they/7 shall/7 beat/7 their/8 swords/8 into/9 plowshares/9 and/10 their/10 spears/10 into/11 pruninghooks/11 nation/14 shall/13 not/12 lift/13 up/13 sword/17 against/15 nation/16 neither/18 shall/19 they/19 learn/19 war/21 any/20 more/20
+5 O/1 house/1 of/2 Jacob/2 come/3 ye/3 and/4 let/4 us/4 walk/4 in/5 the/5 light/5 of/6 the/6 LORD/6
+6 Therefore/1 thou/2 hast/2 forsaken/2 thy/3 people/3 the/4 house/4 of/5 Jacob/5 because/6 they/7 be/7 replenished/7 from/8 the/8 east/8 and/9 are/0 soothsayers/9 like/10 the/10 Philistines/10 and/11 they/13 please/13 themselves/13 in/11 the/11 children/11 of/12 strangers/12
+7 Their/2 land/2 also/1 is/1 full/1 of/3 silver/3 and/4 gold/4 neither/5 is/0 there/0 any/0 end/6 of/7 their/7 treasures/7 their/9 land/9 is/8 also/8 full/8 of/10 horses/10 neither/11 is/0 there/0 any/0 end/12 of/13 their/13 chariots/13
+8 Their/2 land/2 also/1 is/1 full/1 of/3 idols/3 they/6 worship/6 the/4 work/4 of/5 their/5 own/5 hands/5 that/7 which/7 their/9 own/9 fingers/9 have/8 made/8
+9 And/1 the/2 mean/2 man/2 boweth/1 down/1 and/3 the/4 great/4 man/4 humbleth/3 himself/3 therefore/5 forgive/6 them/7 not/5
+10 Enter/1 into/2 the/2 rock/2 and/3 hide/3 thee/3 in/4 the/4 dust/4 for/5 fear/6 of/7 the/7 LORD/7 and/8 for/8 the/8 glory/8 of/9 his/9 majesty/9
+11 The/2 lofty/2 looks/1 of/3 man/3 shall/4 be/4 humbled/4 and/5 the/6 haughtiness/6 of/7 men/7 shall/5 be/5 bowed/5 down/5 and/8 the/9 LORD/9 alone/10 shall/8 be/8 exalted/8 in/11 that/12 day/11
+12 For/1 the/2 day/2 of/3 the/3 LORD/3 of/4 hosts/4 shall/0 be/0 upon/5 every/6 one/0 that/0 is/0 proud/7 and/8 lofty/8 and/9 upon/9 every/10 one/0 that/0 is/0 lifted/11 up/11 and/12 he/12 shall/12 be/12 brought/12 low/12
+13 And/1 upon/1 all/2 the/3 cedars/3 of/4 Lebanon/4 that/0 are/0 high/5 and/6 lifted/6 up/6 and/7 upon/7 all/8 the/9 oaks/9 of/10 Bashan/10
+14 And/1 upon/1 all/2 the/3 high/4 mountains/3 and/5 upon/5 all/6 the/7 hills/7 that/0 are/0 lifted/8 up/8
+15 And/1 upon/1 every/2 high/4 tower/3 and/5 upon/5 every/6 fenced/8 wall/7
+16 And/1 upon/1 all/2 the/3 ships/3 of/4 Tarshish/4 and/5 upon/5 all/6 pleasant/8 pictures/7
+17 And/1 the/2 loftiness/2 of/3 man/3 shall/1 be/1 bowed/1 down/1 and/4 the/5 haughtiness/5 of/6 men/6 shall/4 be/4 made/4 low/4 and/7 the/8 LORD/8 alone/9 shall/7 be/7 exalted/7 in/10 that/11 day/10
+18 And/1 the/1 idols/1 he/3 shall/3 utterly/2 abolish/3
+19 And/1 they/1 shall/1 go/1 into/2 the/2 holes/2 of/3 the/3 rocks/3 and/4 into/4 the/4 caves/4 of/5 the/5 earth/5 for/6 fear/7 of/8 the/8 LORD/8 and/9 for/9 the/9 glory/9 of/10 his/10 majesty/10 when/11 he/11 ariseth/11 to/12 shake/12 terribly/12 the/13 earth/13
+20 In/1 that/2 day/1 a/4 man/4 shall/3 cast/3 his/7 idols/6 of/7 silver/7 and/8 his/10 idols/9 of/10 gold/10 which/11 they/12 made/12 each/0 one/0 for/13 himself/13 to/14 worship/14 to/15 the/15 moles/15+16 and/17 to/17 the/17 bats/17
+21 To/1 go/1 into/2 the/2 clefts/2 of/3 the/3 rocks/3 and/4 into/4 the/4 tops/4 of/5 the/5 ragged/5 rocks/5 for/6 fear/7 of/8 the/8 LORD/8 and/9 for/9 the/9 glory/9 of/10 his/10 majesty/10 when/11 he/11 ariseth/11 to/12 shake/12 terribly/12 the/13 earth/13
+22 Cease/1 ye/2 from/3 man/4 whose/5 breath/6 is/0 in/7 his/7 nostrils/7 for/8 wherein/9 is/10 he/11 to/10 be/10 accounted/10 of/10

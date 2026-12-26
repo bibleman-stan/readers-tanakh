@@ -1,0 +1,226 @@
+hebrew_verse	hebrew_word_no	hebrew_word_before	hebrew_word_after	witness	kind	accent_grade	bhsa_sentence_ends	kjv_verse	kjv_before	kjv_after	kjv_n_before	kjv_n_after	supplied_between	english_position	why_unclear
+2:1	1	הַדָּבָר֙	אֲשֶׁ֣ר	clause	clause NmCl: no verb (nominal)		no	2:1	The word	that Isaiah the	2	3		clear	
+2:1	1	הַדָּבָר֙	אֲשֶׁ֣ר	accent	pashta	3		2:1	The word	that Isaiah the	2	3		clear	
+2:1	3	חָזָ֔ה	יְשַֽׁעְיָ֖הוּ	accent	zaqef qatan	2		2:1						unclear	in English "Isaiah the son of Amoz" (after the division in Hebrew) comes before "saw" (before it)
+2:1	4	יְשַֽׁעְיָ֖הוּ	בֶּן	accent	tifha	2		2:1						unclear	in English "the son of Amoz" (after the division in Hebrew) comes before "saw" (before it)
+2:1	6	אָמֹ֑וץ	עַל	accent	atnah	1		2:1	of Amoz saw	concerning Judah and	9	10		clear	
+2:1	8	יְהוּדָ֖ה	וִירוּשָׁלִָֽם	accent	tifha	2		2:1	saw concerning Judah	and Jerusalem	11	12		clear	
+2:1	9	וִירוּשָׁלִָֽם		clause	clause xQtX: finite or imperative verb, relative		yes	2:1	Judah and Jerusalem		13			verse end	
+2:1	9	וִירוּשָׁלִָֽם		accent	silluq	1		2:1	Judah and Jerusalem		13			verse end	
+2:2	1	וְהָיָ֣ה	בְּאַחֲרִ֣ית	accent	munah with a stroke (legarmeh, or munah and paseq)	4		2:2	come to pass	in the last	6	7		clear	
+2:2	3	הַיָּמִ֗ים	נָכֹ֨ון	clause	clause WQt0: finite or imperative verb		yes	2:2	the last days	the mountain of	10	12	that	clear, but for supplied words	
+2:2	3	הַיָּמִ֗ים	נָכֹ֨ון	accent	revia	3		2:2	the last days	the mountain of	10	12	that	clear, but for supplied words	
+2:2	5	יִֽהְיֶ֜ה	הַ֤ר	accent	geresh	4		2:2						unclear	in English "the mountain of the LORD'S house" (after the division in Hebrew) comes before "shall be established" (before it)
+2:2	8	יְהוָה֙	בְּרֹ֣אשׁ	accent	pashta	3		2:2	shall be established	in the top	20	21		clear	
+2:2	10	הֶהָרִ֔ים	וְנִשָּׂ֖א	clause	clause xYqX: finite or imperative verb		no	2:2	of the mountains	and shall be	26	27		clear	
+2:2	10	הֶהָרִ֔ים	וְנִשָּׂ֖א	accent	zaqef qatan	2		2:2	of the mountains	and shall be	26	27		clear	
+2:2	11	וְנִשָּׂ֖א	מִגְּבָעֹ֑ות	accent	tifha	2		2:2	shall be exalted	above the hills	30	31		clear	
+2:2	12	מִגְּבָעֹ֑ות	וְנָהֲר֥וּ	clause	clause Ptcp: participle, coordinate with the one before		yes	2:2	above the hills	and all nations	33	34		clear	
+2:2	12	מִגְּבָעֹ֑ות	וְנָהֲר֥וּ	accent	atnah	1		2:2	above the hills	and all nations	33	34		clear	
+2:2	14	אֵלָ֖יו	כָּל	accent	tifha	2		2:2						unclear	in English "all nations" (after the division in Hebrew) comes before "shall flow unto it" (before it)
+2:2	16	הַגֹּויִֽם		clause	clause WQtX: finite or imperative verb		yes	2:2	flow unto it		40			verse end	
+2:2	16	הַגֹּויִֽם		accent	silluq	1		2:2	flow unto it		40			verse end	
+2:3	1	וְֽהָלְכ֞וּ	עַמִּ֣ים	accent	gershayim	4		2:3						unclear	in English "many people" (after the division in Hebrew) comes before "shall go" (before it)
+2:3	3	רַבִּ֗ים	וְאָמְרוּ֙	clause	clause WQtX: finite or imperative verb		yes	2:3	people shall go	and say Come	5	6		clear	
+2:3	3	רַבִּ֗ים	וְאָמְרוּ֙	accent	revia	3		2:3	people shall go	and say Come	5	6		clear	
+2:3	4	וְאָמְרוּ֙	לְכ֣וּ	clause	clause WQt0: finite or imperative verb		yes	2:3	go and say	Come ye and	7	8		clear	
+2:3	4	וְאָמְרוּ֙	לְכ֣וּ	accent	pashta	3		2:3	go and say	Come ye and	7	8		clear	
+2:3	5	לְכ֣וּ	וְנַעֲלֶ֣ה	clause	clause ZIm0: finite or imperative verb		yes	2:3	say Come ye	and let us	9	10		clear	
+2:3	5	לְכ֣וּ	וְנַעֲלֶ֣ה	accent	munah with a stroke (legarmeh, or munah and paseq)	4		2:3	say Come ye	and let us	9	10		clear	
+2:3	9	יְהוָ֗ה	אֶל	accent	revia	3		2:3	of the LORD	to the house	20	21		clear	
+2:3	11	בֵּית֙	אֱלֹהֵ֣י	accent	pashta	3		2:3	to the house	of the God	23	24		clear	
+2:3	13	יַעֲקֹ֔ב	וְיֹרֵ֨נוּ֙	clause	clause WYq0: finite or imperative verb		yes	2:3	God of Jacob	and he will	28	29		clear	
+2:3	13	יַעֲקֹ֔ב	וְיֹרֵ֨נוּ֙	accent	zaqef qatan	2		2:3	God of Jacob	and he will	28	29		clear	
+2:3	14	וְיֹרֵ֨נוּ֙	מִדְּרָכָ֔יו	accent	pashta	3		2:3	will teach us	of his ways	33	34		clear	
+2:3	15	מִדְּרָכָ֔יו	וְנֵלְכָ֖ה	clause	clause WYq0: finite or imperative verb		yes	2:3	of his ways	and we will	36	37		clear	
+2:3	15	מִדְּרָכָ֔יו	וְנֵלְכָ֖ה	accent	zaqef qatan	2		2:3	of his ways	and we will	36	37		clear	
+2:3	16	וְנֵלְכָ֖ה	בְּאֹרְחֹתָ֑יו	accent	tifha	2		2:3	we will walk	in his paths	40	41		clear	
+2:3	17	בְּאֹרְחֹתָ֑יו	כִּ֤י	clause	clause WYq0: finite or imperative verb		yes	2:3	in his paths	for out of	43	44		clear	
+2:3	17	בְּאֹרְחֹתָ֑יו	כִּ֤י	accent	atnah	1		2:3	in his paths	for out of	43	44		clear	
+2:3	19	מִצִּיֹּון֙	תֵּצֵ֣א	accent	pashta	3		2:3	out of Zion	shall go forth	47	48		clear	
+2:3	21	תֹורָ֔ה	וּדְבַר	clause	clause xYqX: finite or imperative verb		no	2:3	forth the law	and the word	52	53		clear	
+2:3	21	תֹורָ֔ה	וּדְבַר	accent	zaqef qatan	2		2:3	forth the law	and the word	52	53		clear	
+2:3	23	יְהוָ֖ה	מִירוּשָׁלִָֽם	accent	tifha	2		2:3	of the LORD	from Jerusalem	58	59		clear	
+2:3	24	מִירוּשָׁלִָֽם		clause	clause Ellp: verb left out (ellipsis)		yes	2:3	LORD from Jerusalem		60			verse end	
+2:3	24	מִירוּשָׁלִָֽם		accent	silluq	1		2:3	LORD from Jerusalem		60			verse end	
+2:4	1	וְשָׁפַט֙	בֵּ֣ין	accent	pashta	3		2:4	he shall judge	among the nations	4	5		clear	
+2:4	3	הַגֹּויִ֔ם	וְהֹוכִ֖יחַ	clause	clause WQt0: finite or imperative verb		yes	2:4	among the nations	and shall rebuke	7	8		clear	
+2:4	3	הַגֹּויִ֔ם	וְהֹוכִ֖יחַ	accent	zaqef qatan	2		2:4	among the nations	and shall rebuke	7	8		clear	
+2:4	4	וְהֹוכִ֖יחַ	לְעַמִּ֣ים	accent	tifha	2		2:4	and shall rebuke	many people and	10	11		clear	
+2:4	6	רַבִּ֑ים	וְכִתְּת֨וּ	clause	clause WQt0: finite or imperative verb		yes	2:4	rebuke many people	and they shall	12	13		clear	
+2:4	6	רַבִּ֑ים	וְכִתְּת֨וּ	accent	atnah	1		2:4	rebuke many people	and they shall	12	13		clear	
+2:4	8	חַרְבֹותָ֜ם	לְאִתִּ֗ים	accent	geresh	4		2:4	beat their swords	into plowshares and	18	19		clear	
+2:4	9	לְאִתִּ֗ים	וַחֲנִיתֹֽותֵיהֶם֙	clause	clause WQt0: finite or imperative verb		no	2:4	swords into plowshares	and their spears	20	21		clear	
+2:4	9	לְאִתִּ֗ים	וַחֲנִיתֹֽותֵיהֶם֙	accent	revia	3		2:4	swords into plowshares	and their spears	20	21		clear	
+2:4	10	וַחֲנִיתֹֽותֵיהֶם֙	לְמַזְמֵרֹ֔ות	accent	pashta	3		2:4	and their spears	into pruninghooks nation	23	24		clear	
+2:4	11	לְמַזְמֵרֹ֔ות	לֹא	clause	clause Ellp: verb left out (ellipsis)		yes	2:4	spears into pruninghooks	nation shall not	25	26		clear	
+2:4	11	לְמַזְמֵרֹ֔ות	לֹא	accent	zaqef qatan	2		2:4	spears into pruninghooks	nation shall not	25	26		clear	
+2:4	16	גֹּוי֙	חֶ֔רֶב	accent	pashta	3		2:4						unclear	in English "sword" (after the division in Hebrew) comes before "against nation" (before it)
+2:4	17	חֶ֔רֶב	וְלֹא	clause	clause xYqX: finite or imperative verb		yes	2:4	sword against nation	neither shall they	33	34		clear	
+2:4	17	חֶ֔רֶב	וְלֹא	accent	zaqef qatan	2		2:4	sword against nation	neither shall they	33	34		clear	
+2:4	20	עֹ֖וד	מִלְחָמָֽה	accent	tifha	2		2:4						unclear	in English "war" (after the division in Hebrew) comes before "any more" (before it)
+2:4	21	מִלְחָמָֽה		clause	clause WxY0: finite or imperative verb		yes	2:4	war any more		40			verse end	
+2:4	21	מִלְחָמָֽה		accent	silluq	1		2:4	war any more		40			verse end	
+2:5	1	בֵּ֖ית	יַעֲקֹ֑ב	accent	tifha	2		2:5	O house	of Jacob come	2	3		clear	
+2:5	2	יַעֲקֹ֑ב	לְכ֥וּ	clause	clause Voct: vocative		no	2:5	house of Jacob	come ye and	4	5		clear	
+2:5	2	יַעֲקֹ֑ב	לְכ֥וּ	accent	atnah	1		2:5	house of Jacob	come ye and	4	5		clear	
+2:5	3	לְכ֥וּ	וְנֵלְכָ֖ה	clause	clause ZIm0: finite or imperative verb, goes with the vocative		no	2:5	Jacob come ye	and let us	6	7		clear	
+2:5	4	וְנֵלְכָ֖ה	בְּאֹ֥ור	accent	tifha	2		2:5	let us walk	in the light	10	11		clear	
+2:5	6	יְהוָֽה		clause	clause WYq0: finite or imperative verb, coordinate with the one before		yes	2:5	of the LORD		16			verse end	
+2:5	6	יְהוָֽה		accent	silluq	1		2:5	of the LORD		16			verse end	
+2:6	2	נָטַ֗שְׁתָּה	עַמְּךָ֙	accent	revia	3		2:6	thou hast forsaken	thy people the	4	5		clear	
+2:6	3	עַמְּךָ֙	בֵּ֣ית	accent	pashta	3		2:6	forsaken thy people	the house of	6	7		clear	
+2:6	5	יַעֲקֹ֔ב	כִּ֤י	clause	clause xQt0: finite or imperative verb		yes	2:6	house of Jacob	because they be	10	11		clear	
+2:6	5	יַעֲקֹ֔ב	כִּ֤י	accent	zaqef qatan	2		2:6	house of Jacob	because they be	10	11		clear	
+2:6	7	מָלְאוּ֙	מִקֶּ֔דֶם	accent	pashta	3		2:6	they be replenished	from the east	14	15		clear	
+2:6	8	מִקֶּ֔דֶם	וְעֹֽנְנִ֖ים	clause	clause xQt0: finite or imperative verb		yes	2:6	from the east	and are soothsayers	17	18		clear	
+2:6	8	מִקֶּ֔דֶם	וְעֹֽנְנִ֖ים	accent	zaqef qatan	2		2:6	from the east	and are soothsayers	17	18		clear	
+2:6	9	וְעֹֽנְנִ֖ים	כַּפְּלִשְׁתִּ֑ים	accent	tifha	2		2:6	and are soothsayers	like the Philistines	20	21		clear	
+2:6	10	כַּפְּלִשְׁתִּ֑ים	וּבְיַלְדֵ֥י	clause	clause Ptcp: participle		yes	2:6	like the Philistines	and they please	23	24		clear	
+2:6	10	כַּפְּלִשְׁתִּ֑ים	וּבְיַלְדֵ֥י	accent	atnah	1		2:6	like the Philistines	and they please	23	24		clear	
+2:6	12	נָכְרִ֖ים	יַשְׂפִּֽיקוּ	accent	tifha	2		2:6						unclear	in English "they please themselves" (after the division in Hebrew) comes before "in the children of strangers" (before it)
+2:6	13	יַשְׂפִּֽיקוּ		clause	clause WxY0: finite or imperative verb		yes	2:6	children of strangers		32			verse end	
+2:6	13	יַשְׂפִּֽיקוּ		accent	silluq	1		2:6	children of strangers		32			verse end	
+2:7	2	אַרְצֹו֙	כֶּ֣סֶף	accent	pashta	3		2:7	also is full	of silver and	5	6		clear	
+2:7	4	וְזָהָ֔ב	וְאֵ֥ין	clause	clause WayX: finite or imperative verb		yes	2:7	silver and gold	neither is there	9	10		clear	
+2:7	4	וְזָהָ֔ב	וְאֵ֥ין	accent	zaqef qatan	2		2:7	silver and gold	neither is there	9	10		clear	
+2:7	6	קֵ֖צֶה	לְאֹצְרֹתָ֑יו	accent	tifha	2		2:7	there any end	of their treasures	14	15		clear	
+2:7	7	לְאֹצְרֹתָ֑יו	וַתִּמָּלֵ֤א	clause	clause NmCl: no verb (nominal)		yes	2:7	of their treasures	their land is	17	18		clear	
+2:7	7	לְאֹצְרֹתָ֑יו	וַתִּמָּלֵ֤א	accent	atnah	1		2:7	of their treasures	their land is	17	18		clear	
+2:7	9	אַרְצֹו֙	סוּסִ֔ים	accent	pashta	3		2:7	is also full	of horses neither	22	23		clear	
+2:7	10	סוּסִ֔ים	וְאֵ֥ין	clause	clause WayX: finite or imperative verb		yes	2:7	full of horses	neither is there	24	25		clear	
+2:7	10	סוּסִ֔ים	וְאֵ֥ין	accent	zaqef qatan	2		2:7	full of horses	neither is there	24	25		clear	
+2:7	12	קֵ֖צֶה	לְמַרְכְּבֹתָֽיו	accent	tifha	2		2:7	there any end	of their chariots	29	30		clear	
+2:7	13	לְמַרְכְּבֹתָֽיו		clause	clause NmCl: no verb (nominal)		yes	2:7	of their chariots		32			verse end	
+2:7	13	לְמַרְכְּבֹתָֽיו		accent	silluq	1		2:7	of their chariots		32			verse end	
+2:8	2	אַרְצֹ֖ו	אֱלִילִ֑ים	accent	tifha	2		2:8	also is full	of idols they	5	6		clear	
+2:8	3	אֱלִילִ֑ים	לְמַעֲשֵׂ֤ה	clause	clause WayX: finite or imperative verb		yes	2:8	full of idols	they worship the	7	8		clear	
+2:8	3	אֱלִילִ֑ים	לְמַעֲשֵׂ֤ה	accent	atnah	1		2:8	full of idols	they worship the	7	8		clear	
+2:8	5	יָדָיו֙	יִֽשְׁתַּחֲו֔וּ	accent	pashta	3		2:8						unclear	in English "they worship" (after the division in Hebrew) comes before "the work of their own hands" (before it)
+2:8	6	יִֽשְׁתַּחֲו֔וּ	לַאֲשֶׁ֥ר	clause	clause xYq0: finite or imperative verb		no	2:8	their own hands	that which their	15	16		clear	
+2:8	6	יִֽשְׁתַּחֲו֔וּ	לַאֲשֶׁ֥ר	accent	zaqef qatan	2		2:8	their own hands	that which their	15	16		clear	
+2:8	8	עָשׂ֖וּ	אֶצְבְּעֹתָֽיו	accent	tifha	2		2:8						unclear	in English "their own fingers" (after the division in Hebrew) comes before "have made" (before it)
+2:8	9	אֶצְבְּעֹתָֽיו		clause	clause xQtX: finite or imperative verb, coordinate with the one before		yes	2:8	fingers have made		22			verse end	
+2:8	9	אֶצְבְּעֹתָֽיו		accent	silluq	1		2:8	fingers have made		22			verse end	
+2:9	2	אָדָ֖ם	וַיִּשְׁפַּל	clause	clause WayX: finite or imperative verb		yes	2:9	man boweth down	and the great	6	7		clear	
+2:9	2	אָדָ֖ם	וַיִּשְׁפַּל	accent	tifha	2		2:9	man boweth down	and the great	6	7		clear	
+2:9	4	אִ֑ישׁ	וְאַל	clause	clause WayX: finite or imperative verb		yes	2:9	man humbleth himself	therefore forgive them	12	13		clear	
+2:9	4	אִ֑ישׁ	וְאַל	accent	atnah	1		2:9	man humbleth himself	therefore forgive them	12	13		clear	
+2:9	6	תִּשָּׂ֖א	לָהֶֽם	accent	tifha	2		2:9						unclear	in English "them" (after the division in Hebrew) comes before "not" (before it)
+2:9	7	לָהֶֽם		clause	clause WxY0: finite or imperative verb		yes	2:9	forgive them not		16			verse end	
+2:9	7	לָהֶֽם		accent	silluq	1		2:9	forgive them not		16			verse end	
+2:10	2	בַצּ֔וּר	וְהִטָּמֵ֖ן	clause	clause ZIm0: finite or imperative verb		yes	2:10	into the rock	and hide thee	4	5		clear	
+2:10	2	בַצּ֔וּר	וְהִטָּמֵ֖ן	accent	zaqef qatan	2		2:10	into the rock	and hide thee	4	5		clear	
+2:10	3	וְהִטָּמֵ֖ן	בֶּֽעָפָ֑ר	accent	tifha	2		2:10	and hide thee	in the dust	7	8		clear	
+2:10	4	בֶּֽעָפָ֑ר	מִפְּנֵי֙	accent	atnah	1		2:10	in the dust	for fear of	10	11		clear	
+2:10	5	מִפְּנֵי֙	פַּ֣חַד	accent	pashta	3		2:10	the dust for	fear of the	11	12		clear	
+2:10	7	יְהוָ֔ה	וּמֵהֲדַ֖ר	accent	zaqef qatan	2		2:10	of the LORD	and for the	15	16		clear	
+2:10	8	וּמֵהֲדַ֖ר	גְּאֹנֹֽו	accent	tifha	2		2:10	for the glory	of his majesty	19	20		clear	
+2:10	9	גְּאֹנֹֽו		clause	clause WIm0: finite or imperative verb		yes	2:10	of his majesty		22			verse end	
+2:10	9	גְּאֹנֹֽו		accent	silluq	1		2:10	of his majesty		22			verse end	
+2:11	1	עֵינֵ֞י	גַּבְה֤וּת	accent	gershayim	4		2:11						unclear	in English "The lofty" (after the division in Hebrew) comes before "looks" (before it)
+2:11	3	אָדָם֙	שָׁפֵ֔ל	accent	pashta	3		2:11	looks of man	shall be humbled	5	6		clear	
+2:11	4	שָׁפֵ֔ל	וְשַׁ֖ח	clause	clause XQtl: finite or imperative verb		yes	2:11	shall be humbled	and the haughtiness	8	9		clear	
+2:11	4	שָׁפֵ֔ל	וְשַׁ֖ח	accent	zaqef qatan	2		2:11	shall be humbled	and the haughtiness	8	9		clear	
+2:11	5	וְשַׁ֖ח	ר֣וּם	accent	tifha	2		2:11						unclear	in English "the haughtiness of men" (after the division in Hebrew) comes before "shall be bowed down" (before it)
+2:11	7	אֲנָשִׁ֑ים	וְנִשְׂגַּ֧ב	clause	clause WQtX: finite or imperative verb		yes	2:11	be bowed down	and the LORD	17	18		clear	
+2:11	7	אֲנָשִׁ֑ים	וְנִשְׂגַּ֧ב	accent	atnah	1		2:11	be bowed down	and the LORD	17	18		clear	
+2:11	9	יְהוָ֛ה	לְבַדֹּ֖ו	accent	tevir	3		2:11						unclear	in English "alone" (after the division in Hebrew) comes before "shall be exalted" (before it)
+2:11	10	לְבַדֹּ֖ו	בַּיֹּ֥ום	accent	tifha	2		2:11	shall be exalted	in that day	24	25		clear	
+2:11	12	הַהֽוּא		clause	clause WQtX: finite or imperative verb		yes	2:11	in that day		27			verse end	
+2:11	12	הַהֽוּא		accent	silluq	1		2:11	in that day		27			verse end	
+2:12	2	יֹ֞ום	לַיהוָ֧ה	accent	gershayim	4		2:12	For the day	of the LORD	3	4		clear	
+2:12	4	צְבָאֹ֛ות	עַ֥ל	accent	tevir	3		2:12	LORD of hosts	upon every one	8	11	shall be	clear, but for supplied words	
+2:12	7	גֵּאֶ֖ה	וָרָ֑ם	accent	tifha	2		2:12	that is proud	and lofty and	16	17		clear	
+2:12	8	וָרָ֑ם	וְעַ֖ל	clause	clause NmCl: no verb (nominal)		no	2:12	proud and lofty	and upon every	18	19		clear	
+2:12	8	וָרָ֑ם	וְעַ֖ל	accent	atnah	1		2:12	proud and lofty	and upon every	18	19		clear	
+2:12	9	וְעַ֖ל	כָּל	accent	tifha	2		2:12	lofty and upon	every one that	20	21		clear	
+2:12	12	וְשָׁפֵֽל		clause	clause Ellp: verb left out (ellipsis)		no	2:12	be brought low		32			verse end	
+2:12	12	וְשָׁפֵֽל		accent	silluq	1		2:12	be brought low		32			verse end	
+2:13	1	וְעַל֙	כָּל	accent	pashta	3		2:13	And upon	all the cedars	2	3		clear	
+2:13	4	הַלְּבָנֹ֔ון	הָרָמִ֖ים	accent	zaqef qatan	2		2:13	cedars of Lebanon	high and lifted	7	10	that are	clear, but for supplied words	
+2:13	5	הָרָמִ֖ים	וְהַנִּשָּׂאִ֑ים	accent	tifha	2		2:13	that are high	and lifted up	10	11		clear	
+2:13	6	וְהַנִּשָּׂאִ֑ים	וְעַ֖ל	clause	clause Ellp: verb left out (ellipsis)		no	2:13	and lifted up	and upon all	13	14		clear	
+2:13	6	וְהַנִּשָּׂאִ֑ים	וְעַ֖ל	accent	atnah	1		2:13	and lifted up	and upon all	13	14		clear	
+2:13	7	וְעַ֖ל	כָּל	accent	tifha	2		2:13	up and upon	all the oaks	15	16		clear	
+2:13	10	הַבָּשָֽׁן		clause	clause Ellp: verb left out (ellipsis)		no	2:13	oaks of Bashan		20			verse end	
+2:13	10	הַבָּשָֽׁן		accent	silluq	1		2:13	oaks of Bashan		20			verse end	
+2:14	1	וְעַ֖ל	כָּל	accent	tifha	2		2:14	And upon	all the high	2	3		clear	
+2:14	4	הָרָמִ֑ים	וְעַ֖ל	clause	clause Ellp: verb left out (ellipsis)		no	2:14	the high mountains	and upon all	6	7		clear	
+2:14	4	הָרָמִ֑ים	וְעַ֖ל	accent	atnah	1		2:14	the high mountains	and upon all	6	7		clear	
+2:14	5	וְעַ֖ל	כָּל	accent	tifha	2		2:14	mountains and upon	all the hills	8	9		clear	
+2:14	8	הַנִּשָּׂאֹֽות		clause	clause Ellp: verb left out (ellipsis)		no	2:14	are lifted up		15			verse end	
+2:14	8	הַנִּשָּׂאֹֽות		accent	silluq	1		2:14	are lifted up		15			verse end	
+2:15	1	וְעַ֖ל	כָּל	accent	tifha	2		2:15	And upon	every high tower	2	3		clear	
+2:15	4	גָּבֹ֑הַ	וְעַ֖ל	clause	clause Ellp: verb left out (ellipsis)		no	2:15	every high tower	and upon every	5	6		clear	
+2:15	4	גָּבֹ֑הַ	וְעַ֖ל	accent	atnah	1		2:15	every high tower	and upon every	5	6		clear	
+2:15	5	וְעַ֖ל	כָּל	accent	tifha	2		2:15	tower and upon	every fenced wall	7	8		clear	
+2:15	8	בְצוּרָֽה		clause	clause Ellp: verb left out (ellipsis)		no	2:15	every fenced wall		10			verse end	
+2:15	8	בְצוּרָֽה		accent	silluq	1		2:15	every fenced wall		10			verse end	
+2:16	1	וְעַ֖ל	כָּל	accent	tifha	2		2:16	And upon	all the ships	2	3		clear	
+2:16	4	תַּרְשִׁ֑ישׁ	וְעַ֖ל	clause	clause Ellp: verb left out (ellipsis)		no	2:16	ships of Tarshish	and upon all	7	8		clear	
+2:16	4	תַּרְשִׁ֑ישׁ	וְעַ֖ל	accent	atnah	1		2:16	ships of Tarshish	and upon all	7	8		clear	
+2:16	5	וְעַ֖ל	כָּל	accent	tifha	2		2:16	Tarshish and upon	all pleasant pictures	9	10		clear	
+2:16	8	הַחֶמְדָּֽה		clause	clause Ellp: verb left out (ellipsis)		yes	2:16	all pleasant pictures		12			verse end	
+2:16	8	הַחֶמְדָּֽה		accent	silluq	1		2:16	all pleasant pictures		12			verse end	
+2:17	1	וְשַׁח֙	גַּבְה֣וּת	accent	pashta	3		2:17						unclear	in English "the loftiness of man" (after the division in Hebrew) comes before "shall be bowed down" (before it)
+2:17	3	הָאָדָ֔ם	וְשָׁפֵ֖ל	clause	clause WQtX: finite or imperative verb		yes	2:17	be bowed down	and the haughtiness	9	10		clear	
+2:17	3	הָאָדָ֔ם	וְשָׁפֵ֖ל	accent	zaqef qatan	2		2:17	be bowed down	and the haughtiness	9	10		clear	
+2:17	4	וְשָׁפֵ֖ל	ר֣וּם	accent	tifha	2		2:17						unclear	in English "the haughtiness of men" (after the division in Hebrew) comes before "shall be made low" (before it)
+2:17	6	אֲנָשִׁ֑ים	וְנִשְׂגַּ֧ב	clause	clause WQtX: finite or imperative verb		yes	2:17	be made low	and the LORD	18	19		clear	
+2:17	6	אֲנָשִׁ֑ים	וְנִשְׂגַּ֧ב	accent	atnah	1		2:17	be made low	and the LORD	18	19		clear	
+2:17	8	יְהוָ֛ה	לְבַדֹּ֖ו	accent	tevir	3		2:17						unclear	in English "alone" (after the division in Hebrew) comes before "shall be exalted" (before it)
+2:17	9	לְבַדֹּ֖ו	בַּיֹּ֥ום	accent	tifha	2		2:17	shall be exalted	in that day	25	26		clear	
+2:17	11	הַהֽוּא		clause	clause WQtX: finite or imperative verb		yes	2:17	in that day		28			verse end	
+2:17	11	הַהֽוּא		accent	silluq	1		2:17	in that day		28			verse end	
+2:18	1	וְהָאֱלִילִ֖ים	כָּלִ֥יל	accent	tifha	2		2:18	And the idols	he shall utterly	3	4		clear	
+2:18	3	יַחֲלֹֽף		clause	clause WXYq: finite or imperative verb		yes	2:18	shall utterly abolish		7			verse end	
+2:18	3	יַחֲלֹֽף		accent	silluq	1		2:18	shall utterly abolish		7			verse end	
+2:19	1	וּבָ֨אוּ֙	בִּמְעָרֹ֣ות	accent	pashta	3		2:19	they shall go	into the holes	4	5		clear	
+2:19	3	צֻרִ֔ים	וּבִמְחִלֹּ֖ות	accent	zaqef qatan	2		2:19	of the rocks	and into the	10	11		clear	
+2:19	4	וּבִמְחִלֹּ֖ות	עָפָ֑ר	accent	tifha	2		2:19	into the caves	of the earth	14	15		clear	
+2:19	5	עָפָ֑ר	מִפְּנֵ֞י	accent	atnah	1		2:19	of the earth	for fear of	17	18		clear	
+2:19	6	מִפְּנֵ֞י	פַּ֤חַד	accent	gershayim	4		2:19	the earth for	fear of the	18	19		clear	
+2:19	8	יְהוָה֙	וּמֵהֲדַ֣ר	accent	pashta	3		2:19	of the LORD	and for the	22	23		clear	
+2:19	10	גְּאֹונֹ֔ו	בְּקוּמֹ֖ו	clause	clause WQt0: finite or imperative verb		no	2:19	of his majesty	when he ariseth	29	30		clear	
+2:19	10	גְּאֹונֹ֔ו	בְּקוּמֹ֖ו	accent	zaqef qatan	2		2:19	of his majesty	when he ariseth	29	30		clear	
+2:19	11	בְּקוּמֹ֖ו	לַעֲרֹ֥ץ	clause	clause InfC: infinitive construct, adjunct		no	2:19	when he ariseth	to shake terribly	32	33		clear	
+2:19	11	בְּקוּמֹ֖ו	לַעֲרֹ֥ץ	accent	tifha	2		2:19	when he ariseth	to shake terribly	32	33		clear	
+2:19	13	הָאָֽרֶץ		clause	clause InfC: infinitive construct, adjunct		yes	2:19	terribly the earth		37			verse end	
+2:19	13	הָאָֽרֶץ		accent	silluq	1		2:19	terribly the earth		37			verse end	
+2:20	2	הַהוּא֙	יַשְׁלִ֣יךְ	accent	pashta	3		2:20	In that day	a man shall	3	4		clear	
+2:20	4	הָאָדָ֔ם	אֵ֚ת	accent	zaqef qatan	2		2:20	man shall cast	his idols of	7	8		clear	
+2:20	5	אֵ֚ת	אֱלִילֵ֣י	accent	yetiv	3		2:20						unclear	the Hebrew word before the division has no English word
+2:20	7	כַסְפֹּ֔ו	וְאֵ֖ת	accent	zaqef qatan	2		2:20	idols of silver	and his idols	11	12		clear	
+2:20	8	וְאֵ֖ת	אֱלִילֵ֣י	accent	tifha	2		2:20	of silver and	his idols of	12	13		clear	
+2:20	10	זְהָבֹ֑ו	אֲשֶׁ֤ר	clause	clause xYqX: finite or imperative verb		no	2:20	idols of gold	which they made	16	17		clear	
+2:20	10	זְהָבֹ֑ו	אֲשֶׁ֤ר	accent	atnah	1		2:20	idols of gold	which they made	16	17		clear	
+2:20	13	לֹו֙	לְהִֽשְׁתַּחֲוֹ֔ת	clause	clause xQt0: finite or imperative verb, relative		no	2:20	one for himself	to worship to	23	24		clear	
+2:20	13	לֹו֙	לְהִֽשְׁתַּחֲוֹ֔ת	accent	pashta	3		2:20	one for himself	to worship to	23	24		clear	
+2:20	14	לְהִֽשְׁתַּחֲוֹ֔ת	לַחְפֹּ֥ר	clause	clause InfC: infinitive construct, adjunct		no	2:20	himself to worship	to the moles	25	26		clear	
+2:20	14	לְהִֽשְׁתַּחֲוֹ֔ת	לַחְפֹּ֥ר	accent	zaqef qatan	2		2:20	himself to worship	to the moles	25	26		clear	
+2:20	16	פֵּרֹ֖ות	וְלָעֲטַלֵּפִֽים	clause	clause InfC: infinitive construct, adjunct		no	2:20	to the moles	and to the	28	29		clear	
+2:20	16	פֵּרֹ֖ות	וְלָעֲטַלֵּפִֽים	accent	tifha	2		2:20	to the moles	and to the	28	29		clear	
+2:20	17	וְלָעֲטַלֵּפִֽים		clause	clause NmCl: no verb (nominal), coordinate with the one before		no	2:20	to the bats		32			verse end	
+2:20	17	וְלָעֲטַלֵּפִֽים		accent	silluq	1		2:20	to the bats		32			verse end	
+2:21	1	לָבֹוא֙	בְּנִקְרֹ֣ות	accent	pashta	3		2:21	To go	into the clefts	2	3		clear	
+2:21	3	הַצֻּרִ֔ים	וּבִסְעִפֵ֖י	accent	zaqef qatan	2		2:21	of the rocks	and into the	8	9		clear	
+2:21	4	וּבִסְעִפֵ֖י	הַסְּלָעִ֑ים	accent	tifha	2		2:21	into the tops	of the ragged	12	13		clear	
+2:21	5	הַסְּלָעִ֑ים	מִפְּנֵ֞י	accent	atnah	1		2:21	the ragged rocks	for fear of	16	17		clear	
+2:21	6	מִפְּנֵ֞י	פַּ֤חַד	accent	gershayim	4		2:21	ragged rocks for	fear of the	17	18		clear	
+2:21	8	יְהוָה֙	וּמֵהֲדַ֣ר	accent	pashta	3		2:21	of the LORD	and for the	21	22		clear	
+2:21	10	גְּאֹונֹ֔ו	בְּקוּמֹ֖ו	clause	clause InfC: infinitive construct, adjunct		no	2:21	of his majesty	when he ariseth	28	29		clear	
+2:21	10	גְּאֹונֹ֔ו	בְּקוּמֹ֖ו	accent	zaqef qatan	2		2:21	of his majesty	when he ariseth	28	29		clear	
+2:21	11	בְּקוּמֹ֖ו	לַעֲרֹ֥ץ	clause	clause InfC: infinitive construct, adjunct		no	2:21	when he ariseth	to shake terribly	31	32		clear	
+2:21	11	בְּקוּמֹ֖ו	לַעֲרֹ֥ץ	accent	tifha	2		2:21	when he ariseth	to shake terribly	31	32		clear	
+2:21	13	הָאָֽרֶץ		clause	clause InfC: infinitive construct, adjunct		yes	2:21	terribly the earth		36			verse end	
+2:21	13	הָאָֽרֶץ		accent	silluq	1		2:21	terribly the earth		36			verse end	
+2:22	2	לָכֶם֙	מִן	accent	pashta	3		2:22	Cease ye	from man whose	2	3		clear	
+2:22	4	הָ֣אָדָ֔ם	אֲשֶׁ֥ר	clause	clause ZIm0: finite or imperative verb		no	2:22	ye from man	whose breath is	4	5		clear	
+2:22	4	הָ֣אָדָ֔ם	אֲשֶׁ֥ר	accent	zaqef qatan	2		2:22	ye from man	whose breath is	4	5		clear	
+2:22	6	נְשָׁמָ֖ה	בְּאַפֹּ֑ו	accent	tifha	2		2:22	man whose breath	in his nostrils	6	8	is	clear, but for supplied words	
+2:22	7	בְּאַפֹּ֑ו	כִּֽי	clause	clause NmCl: no verb (nominal), relative		yes	2:22	in his nostrils	for wherein is	10	11		clear	
+2:22	7	בְּאַפֹּ֑ו	כִּֽי	accent	atnah	1		2:22	in his nostrils	for wherein is	10	11		clear	
+2:22	10	נֶחְשָׁ֖ב	הֽוּא	accent	tifha	2		2:22						unclear	in English "he" (after the division in Hebrew) comes before "to be accounted of" (before it)
+2:22	11	הֽוּא		clause	clause Ptcp: participle		yes	2:22	be accounted of		18			verse end	
+2:22	11	הֽוּא		accent	silluq	1		2:22	be accounted of		18			verse end	
