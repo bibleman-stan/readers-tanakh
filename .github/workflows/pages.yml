@@ -28,6 +28,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # A failure here stops the publishing; the site then stays as it is.
+      - name: Test the reader and its pages
+        run: |
+          node 5-machinery/tests/reader-behavior.cjs
+          node 5-machinery/tests/audit-reader.cjs
+
       - name: Assemble the site from the guest list
         run: |
           set -euo pipefail

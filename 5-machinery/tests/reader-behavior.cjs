@@ -1,4 +1,4 @@
-﻿const fs = require('node:fs');
+const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const test = require('node:test');
@@ -60,7 +60,8 @@ test('older request cannot dismiss the current loading indicator', async () => {
 for (const [query,expected] of [
   ['"in the beginning"',[1]], ['created OR darkness',[1,2]], ['God NEAR1 created',[1]],
   ['NOT darkness',[1]], ['NOT ברא',[2]], ['בראשית',[1]], ['"בראשית ? אלהים"',[1]],
-  ['"beginning ? created"',[1]], ['created darkness',[]]
+  ['"beginning ? created"',[1]], ['created darkness',[]],
+  ['ברא AND created',[1]], ['אלהים NOT created',[2]], ['ברא OR darkness',[1,2]], ['הארץ NEAR3 in',[]]
 ]) {
   test('Genesis 1:1–2 search '+query, () => {
     const {ctx} = reader();

@@ -3117,6 +3117,12 @@ function termWordPositions(term, verseTextStripped) {
 // last term parsed on each side.
 function nearMatchSets(leftTerms, rightTerms, distance, verseTextStripped) {
   if (!leftTerms.length || !rightTerms.length) return false;
+  // Nearness is counted inside one language only.
+  const isHebrew = t => /[\u0590-\u05ff]/.test(t);
+  if (new Set(leftTerms.concat(rightTerms).map(isHebrew)).size > 1) {
+    return [true, false].some(h => nearMatchSets(leftTerms.filter(t => isHebrew(t) === h),
+      rightTerms.filter(t => isHebrew(t) === h), distance, verseTextStripped));
+  }
   // Flatten all word positions on each side via the shared term matcher
   const leftPositions = [];
   for (const t of leftTerms) {
@@ -3393,6 +3399,9 @@ function performSearch(query) {
   // matches every verse through the unrelated translation.
   const searchHebrew = !boolMatcher || /[\u0590-\u05ff]/.test(query);
   const searchEnglish = !boolMatcher || !searchHebrew;
+  // A query in both languages is tested on both texts of the verse together:
+  // each word can only be found in the text of its own language.
+  const isMixed = !!boolMatcher && searchHebrew && lastSearchTerms.some(t => /[a-z]/.test(t));
   const exactPhrase = isExact ? stripDiacritics(query.trim().slice(1, -1)) : '';
   const enQueryWords = query.trim().toLowerCase().split(/\s+/).filter(w => w.length > 0);
 
@@ -3405,7 +3414,7 @@ function performSearch(query) {
     if (wildcardData) {
       matchedHe = wildcardData.regex.test(getWords(entry.textStripped).join(' '));
     } else if (boolMatcher) {
-      matchedHe = searchHebrew && boolMatcher(entry.textStripped);
+      matchedHe = searchHebrew && boolMatcher(isMixed ? entry.textStripped + ' ' + entry.enTextLower : entry.textStripped);
     } else if (isExact) {
       matchedHe = !!exactPhrase && entry.textStripped.includes(exactPhrase);
     } else {
