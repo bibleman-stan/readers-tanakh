@@ -3060,8 +3060,9 @@ function buildWildcardRegex(query) {
     } else if (words[i] === '*') {
       parts.push('\\S+(?:\\s+\\S+)*');
     } else {
-      parts.push(words[i].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-      literalTerms.push(words[i]);
+      // The same word rule as for the verse, so no sign needs escaping.
+      parts.push(...getWords(words[i]));
+      literalTerms.push(...words[i].split('\u05be').filter(t => getWords(t).length));
     }
   }
   return {
@@ -3259,14 +3260,18 @@ function performSearch(query) {
     return;
   }
 
+  // Phones type curly quotation marks and apostrophes; the text has straight ones.
+  query = query.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
+
   statusEl.textContent = 'Searching...';
   resultsEl.innerHTML = '';
   const lemmaInfoEl = document.getElementById('lemma-info');
   lemmaInfoEl.textContent = '';
 
   const isWildcard = hasWildcards(query);
-  const isBoolean = !isWildcard && hasBooleanOps(query);
+  // A quoted phrase follows the same rules alone as inside a Boolean query.
   const isExact = !isWildcard && /^".*"$/.test(query.trim());
+  const isBoolean = !isWildcard && (isExact || hasBooleanOps(query));
   let boolPositions = null;
   let wildcardData = null;
   const lemmaExpansions = []; // track expansions for UI indicator
@@ -3294,9 +3299,6 @@ function performSearch(query) {
       }
     }
     lastSearchTerms = [...new Set(expandedTerms)];
-  } else if (isExact) {
-    const exact = stripDiacritics(query.trim().replace(/^"|"$/g, ''));
-    lastSearchTerms = [exact];
   } else {
     // Simple search: split into words, each must match (implicit AND)
     const words = query.trim().split(/\s+/).filter(w => w.length > 0);
@@ -3334,7 +3336,7 @@ function performSearch(query) {
   // A Boolean query is tested on both texts of the verse together: each word
   // can only be found in the text of its own language.
   const queryHasHebrew = /[\u0590-\u05ff]/.test(query);
-  const exactPhrase = isExact ? stripDiacritics(query.trim().slice(1, -1)) : '';
+  const wordsOf = new Map(query.trim().split(/\s+/).map(w => [w, getWords(stripDiacritics(w))]).filter(([, parts]) => parts.length));
   const enQueryWords = query.trim().toLowerCase().split(/\s+/).filter(w => w.length > 0);
 
   for (const entry of searchIndex) {
@@ -3358,32 +3360,23 @@ function performSearch(query) {
         matchedHe = hitsHe.size > 0 || (!places.length && queryHasHebrew);
         matchedEn = hitsEn.size > 0 || (!places.length && !queryHasHebrew);
       }
-    } else if (isExact) {
-      matchedHe = !!exactPhrase && entry.textStripped.includes(exactPhrase);
     } else {
       // All terms must appear (implicit AND for multi-word)
       // Each original term must have at least one form match
-      matchedHe = true;
+      matchedHe = wordsOf.size > 0;
       hitsHe = new Set();
       const verseWords = getWords(entry.textStripped);
-      const rawWords = query.trim().split(/\s+/).filter(w => w.length > 0);
-      for (const w of rawWords) {
-        const stripped = stripDiacritics(w);
-        const exp = expandLemma(stripped);
-        const formsToMatch = exp ? exp.forms : [stripped];
-        let found = false;
-        verseWords.forEach((vw, i) => {
-          if (formsToMatch.includes(vw)) { found = true; hitsHe.add(i); }
-        });
-        if (!found) { matchedHe = false; break; }
+      for (const [word, parts] of wordsOf) {
+        const places = termWordPositions(word, verseWords, parts);
+        if (!places.length) { matchedHe = false; break; }
+        for (const i of places) hitsHe.add(i);
       }
     }
 
     // Plain English searches retain their substring behavior.
-    if (!boolPositions && entry.enText && enQueryWords.length > 0) {
+    if (!boolPositions && entry.enText && wordsOf.size > 0) {
       const english = entry.enTextLower.replace(/(?:^| )\u2014(?= |$)/g, '').trim();
       if (wildcardData) matchedEn = wildcardData.regex.test(getWords(english).join(' '));
-      else if (isExact) matchedEn = !!exactPhrase && english.includes(exactPhrase);
       else matchedEn = enQueryWords.every(w => english.includes(w));
     }
 

@@ -137,6 +137,27 @@ test('invalid Boolean queries cannot silently broaden a search', () => {
   }
 });
 
+test('every kind of search uses the same word rules', () => {
+  const {ctx} = reader();
+  const verses = query => {
+    ctx.performSearch(query);
+    return Array.from(ctx.lastHits, h => h.verse);
+  };
+  for (const query of ['על־פני','על־ פני','על פני','עַל־פְּנֵי','"על־פני"','"על־ פני"','"על פני"',
+    '"על־פני תהום"','"על־פני ?"','"על ? תהום"','תהום׃']) assert.deepEqual(verses(query), [2], query);
+  assert.deepEqual(verses('פני־על'), []);
+  assert.deepEqual(verses('הארץ׃'), [1]);
+  for (const query of ['""','"','"׃"']) assert.deepEqual(verses(query), [], query);
+  assert.deepEqual(verses('"in the beginning" "the earth"'), [1]);
+  // As typed by a phone, and across the punctuation of the verse.
+  assert.deepEqual(verses('\u201cin the beginning\u201d'), [1]);
+  assert.deepEqual(verses('"form, and void; and"'), [2]);
+  assert.deepEqual(verses('"form and void and"'), [2]);
+  assert.deepEqual(verses(', ,'), []);
+  // A quoted phrase is whole words; an ordinary English search is not.
+  assert.deepEqual(verses('"he beginning"'), []);
+  assert.deepEqual(verses('beginn'), [1]);
+});
 test('only the words that matched are marked', () => {
   const {ctx} = reader();
   const marks = (query, side) => {
