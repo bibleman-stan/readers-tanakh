@@ -1680,14 +1680,14 @@
     <h2>Reading Mode</h2>
     <div class="help-card">
       <div class="help-card-name">Hebrew (default)</div>
-      <div class="help-card-desc">The Masoretic Hebrew text formatted in sense-lines &mdash; each line a self-contained atomic thought-unit, shaped by editorial judgment against the evidence of the te'amim (Masoretic cantillation accents), Hebrew syntax, and single image.</div>
+      <div class="help-card-desc">The Masoretic Hebrew text formatted in sense-lines &mdash; each line a self-contained atomic thought-unit, shaped by editorial judgment of the sense, Hebrew syntax, and single image.</div>
     </div>
-    <p>A structural English gloss layer is planned and will activate the English and Both display modes once it ships.</p>
+    <p>Use Heb for Hebrew, Trans for transliteration, Inter for the word-by-word gloss and Gloss for the King James English. Modern changes selected English words. A dash marks a line without separate English wording.</p>
 
     <h2>What Are Sense-Lines?</h2>
     <p>Each line in this edition carries one atomic thought &mdash; a self-contained proposition designed for oral delivery and comprehension. The Hebrew Bible was composed to be heard, not silently scanned.</p>
-    <p>Modern paragraph formatting obscures the compositional structure. This edition recovers it through editorial judgment operating on three forces: generative (one proposition per line, governed by five structural patterns), subtractive (Hebrew syntax integrity and formula integrity trigger merges), and diagnostic (single image as tiebreaker). The te'amim &mdash; the Tiberian cantillation accents preserved by the Masoretes, encoding a hierarchical sense-unit system roughly a thousand years old &mdash; are the most important piece of evidence, forming the starting draft that editorial judgment revises from. They are evidence, not authority.</p>
-    <p>Two accent systems are in use: the prose accents (in 21 books) and the <em>Sifrei Emet</em> accents (in Psalms, Proverbs, and the poetic body of Job). Each book is rendered with the appropriate parser.</p>
+    <p>Modern paragraph formatting obscures the compositional structure. This edition recovers it through editorial judgment operating on three forces: generative (one proposition per line, governed by five structural patterns), subtractive (Hebrew syntax integrity and formula integrity trigger merges), and diagnostic (single image as tiebreaker). The te'amim &mdash; the Tiberian cantillation accents preserved by the Masoretes, encoding a hierarchical sense-unit system roughly a thousand years old &mdash; supplied the first draft of the line breaks. The lines have since been revised by sense and syntax, and the accents no longer decide where a line ends.</p>
+    <p>The Hebrew text has two accent systems: the prose accents (in 21 books) and the <em>Sifrei Emet</em> accents (in Psalms, Proverbs, and the poetic body of Job).</p>
 
     <h2>Navigation</h2>
     <ul>
@@ -1709,7 +1709,7 @@
 
     <h2>About</h2>
     <p><strong>Base text:</strong> STEPBible TAHOT, derived from the Westminster Leningrad Codex, licensed CC-BY-4.0.</p>
-    <p><strong>Method:</strong> Each line is an atomic thought-unit determined by editorial judgment. The te'amim (Masoretic cantillation accents) are the starting draft; Hebrew syntax integrity and single-image coherence govern where the accents are overridden. The project is a colometric reading edition based on a single textual tradition (Tiberian Masoretic Text, Leningrad recension); it is not a critical or eclectic edition.</p>
+    <p><strong>Method:</strong> Each line is an atomic thought-unit determined by editorial judgment. The te'amim (Masoretic cantillation accents) supplied the first draft of the line breaks. The lines have since been revised by sense and syntax, and the accents no longer decide where a line ends. The project is a colometric reading edition based on a single textual tradition (Tiberian Masoretic Text, Leningrad recension); it is not a critical or eclectic edition.</p>
     <p>For more information, see the <a href="https://github.com/bibleman-stan/readers-tanakh" target="_blank">project on GitHub</a>.</p>
 
     <p><a class="help-back-link" href="#" onclick="closeHelp(); return false;">&larr; Back to reading</a></p>
@@ -1752,7 +1752,7 @@
 <div class="landing" id="landing">
   <div class="landing-title">Hebrew Bible<br><span class="landing-title-sub">Colometric Reading Edition</span></div>
   <p class="landing-tagline">The text as it was meant to be heard.</p>
-  <p class="landing-desc">A colometric reading edition of the Hebrew Bible. Each line is a self-contained atomic thought-unit &mdash; shaped by editorial judgment on three forces: generative (one proposition, five structural patterns), subtractive (Hebrew syntax and formula integrity), and diagnostic (single image as tiebreaker). The te'amim &mdash; the Masoretic cantillation accents, roughly a thousand years old &mdash; provide the starting draft. They are evidence, not authority.</p>
+  <p class="landing-desc">A colometric reading edition of the Hebrew Bible. Each line is a self-contained atomic thought-unit &mdash; shaped by editorial judgment on three forces: generative (one proposition, five structural patterns), subtractive (Hebrew syntax and formula integrity), and diagnostic (single image as tiebreaker). The te'amim &mdash; the Masoretic cantillation accents, roughly a thousand years old &mdash; supplied the first draft of the line breaks. The lines have since been revised by sense and syntax, and the accents no longer decide where a line ends.</p>
   <div class="landing-books-label">Select a book</div>
   <div class="landing-books" id="landing-books"></div>
 </div>
@@ -2137,7 +2137,10 @@ function updateProgress() {
 
 // --- Navigation ---
 
+let navigationId = 0;
 async function navigate(book, chapter, verse) {
+  const id = ++navigationId;
+  const isCurrent = () => id === navigationId && currentView === 'reader';
   // Defensive: if we're asked to navigate to a book that's not in BOOKS
   // (e.g., a stale hash from a sibling-project URL), fall back to TOC.
   if (!BOOKS[book]) {
@@ -2159,7 +2162,8 @@ async function navigate(book, chapter, verse) {
   updateTopbarForView('reader', null);
   updateNavButtons();
   updateFloatNav();
-  await loadChapter(book, chapter);
+  await loadChapter(book, chapter, isCurrent);
+  if (!isCurrent()) return;
   if (verse) {
     scrollToVerse(chapter, verse);
   } else {
@@ -2209,7 +2213,7 @@ function applyAidStateToNewChapter(containerEl) {
   });
 }
 
-async function loadChapter(slug, chapter) {
+async function loadChapter(slug, chapter, isCurrent) {
   const container = document.getElementById('text-container');
   const loading = document.getElementById('loading');
   const key = chapterCacheKey(slug, chapter);
@@ -2227,12 +2231,14 @@ async function loadChapter(slug, chapter) {
   try {
     const html = await fetchChapterHtml(slug, chapter);
     bookCache[key] = html;
+    if (!isCurrent()) return;
     container.innerHTML = html;
     applyAidStateToNewChapter(container);
   } catch (e) {
+    if (!isCurrent()) return;
     container.innerHTML = '<p style="color:var(--text-faint);text-align:center;padding:60px 0;">Could not load ' + BOOKS[slug].name + ' ' + chapter + '.</p>';
   } finally {
-    loading.style.display = 'none';
+    if (isCurrent()) loading.style.display = 'none';
   }
 }
 
@@ -2797,7 +2803,9 @@ async function buildSearchIndex() {
           const clone = heSpan.cloneNode(true);
           const puncts = clone.querySelectorAll('.punct');
           for (const p of puncts) p.remove();
-          gkText += (gkText ? ' ' : '') + clone.textContent.trim();
+          // The prebuilt index separates words even across a maqqef.
+          const words = Array.from(clone.children, el => el.textContent.trim());
+          gkText += (gkText ? ' ' : '') + words.join(' ');
         }
         if (enSpan) {
           const t = enSpan.textContent.trim();
@@ -3057,7 +3065,7 @@ function buildWildcardRegex(query) {
     }
   }
   return {
-    regex: new RegExp('\\b' + parts.join('\\s+') + '\\b', 'gi'),
+    regex: new RegExp('(?:^|\\s)' + parts.join('\\s+') + '(?=\\s|$)', 'iu'),
     literalTerms: literalTerms,
   };
 }
@@ -3293,10 +3301,11 @@ function performSearch(query) {
 
   if (!searchIndex) {
     statusEl.innerHTML = '<div class="search-loading">Building search index...</div>';
-    // Poll for the index, but bail with a clear error after 30 seconds
+    // Poll for the index, but bail with a clear error after 90 seconds
     // so a buildSearchIndex failure can't deadlock the UI forever.
     const startedAt = Date.now();
     const checkInterval = setInterval(() => {
+      if (query !== lastSearchQuery) { clearInterval(checkInterval); return; }
       if (searchIndex) {
         clearInterval(checkInterval);
         performSearch(query);
@@ -3380,7 +3389,11 @@ function performSearch(query) {
   // side that actually hit. (Supersedes the prior script-detect single-layer
   // gate — Stan 2026-05-16; additive, no behavior removed.)
   const corpusAllowed = getCorpusAllowedBooks();
-  // Precompute the English query words once (case-insensitive substring AND).
+  // Restrict Boolean evaluation to the requested script. Otherwise NOT
+  // matches every verse through the unrelated translation.
+  const searchHebrew = !boolMatcher || /[\u0590-\u05ff]/.test(query);
+  const searchEnglish = !boolMatcher || !searchHebrew;
+  const exactPhrase = isExact ? stripDiacritics(query.trim().slice(1, -1)) : '';
   const enQueryWords = query.trim().toLowerCase().split(/\s+/).filter(w => w.length > 0);
 
   for (const entry of searchIndex) {
@@ -3390,14 +3403,11 @@ function performSearch(query) {
     let matchedHe = false;
 
     if (wildcardData) {
-      // Wildcard phrase-template: regex test against niqqud-stripped text.
-      wildcardData.regex.lastIndex = 0;
-      matchedHe = wildcardData.regex.test(entry.textStripped);
+      matchedHe = wildcardData.regex.test(getWords(entry.textStripped).join(' '));
     } else if (boolMatcher) {
-      matchedHe = boolMatcher(entry.textStripped);
+      matchedHe = searchHebrew && boolMatcher(entry.textStripped);
     } else if (isExact) {
-      const phrase = stripDiacritics(query.trim().replace(/^"|"$/g, ''));
-      matchedHe = entry.textStripped.indexOf(phrase) !== -1;
+      matchedHe = !!exactPhrase && entry.textStripped.includes(exactPhrase);
     } else {
       // All terms must appear (implicit AND for multi-word)
       // Each original term must have at least one form match
@@ -3419,11 +3429,14 @@ function performSearch(query) {
       }
     }
 
-    // English layer: case-insensitive substring match, every word required.
-    // Skipped in wildcard mode (the wildcard template is Hebrew-phrase-shaped).
+    // Plain English searches retain their substring behavior.
     let matchedEn = false;
-    if (!wildcardData && entry.enText && enQueryWords.length > 0) {
-      matchedEn = enQueryWords.every(w => entry.enTextLower.indexOf(w) !== -1);
+    if (searchEnglish && entry.enText && enQueryWords.length > 0) {
+      const english = entry.enTextLower.replace(/(?:^| )\u2014(?= |$)/g, '').trim();
+      if (wildcardData) matchedEn = wildcardData.regex.test(getWords(english).join(' '));
+      else if (boolMatcher) matchedEn = boolMatcher(english);
+      else if (isExact) matchedEn = !!exactPhrase && english.includes(exactPhrase);
+      else matchedEn = enQueryWords.every(w => english.includes(w));
     }
 
     if (matchedHe || matchedEn) {
@@ -3627,8 +3640,7 @@ function renderFilteredResults() {
     if (entry._matchHe) {
       textDiv.innerHTML = highlightSearchResult(entry.text, lastSearchTerms);
     } else {
-      const qw = lastSearchQuery.trim().toLowerCase().split(/\s+/).filter(w => w.length > 0);
-      textDiv.innerHTML = highlightSearchResult(entry.enText, qw);
+      textDiv.innerHTML = highlightSearchResult(entry.enText, lastSearchTerms);
     }
 
     card.appendChild(refDiv);
@@ -3664,8 +3676,7 @@ function highlightSearchResult(originalText, terms) {
   const origIndices = [];
 
   for (let i = 0; i < nfd.length; i++) {
-    const code = nfd.charCodeAt(i);
-    if (code >= 0x0300 && code <= 0x036f) continue;
+    if (!stripDiacritics(nfd[i])) continue;
     strippedChars.push(nfd[i].toLowerCase());
     origIndices.push(i);
   }
@@ -3675,6 +3686,7 @@ function highlightSearchResult(originalText, terms) {
   // Find all match ranges in the stripped string
   const ranges = [];
   for (const term of terms) {
+    if (!term) continue;
     let idx = 0;
     while (idx <= strippedStr.length - term.length) {
       const found = strippedStr.indexOf(term, idx);

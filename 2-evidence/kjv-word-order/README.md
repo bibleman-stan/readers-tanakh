@@ -21,4 +21,10 @@
 - A second program for the repair, written apart from the first by ClTanakh, changes the same 1,012 verses. It weighs the moves differently, so it places some words on other lines.
 - ClTanakh read all 105 newly empty lines.
 
-**Not repaired here.** In many Psalms the English of the title stands at Hebrew verse 2, and verse 1 has none (Psalm 3).
+## Psalm titles, a later repair
+
+**The fault.** The King James prints a Psalm's title before verse 1 and gives it no number. In 63 Psalms the Hebrew counts the title as one verse, or as two (51, 52, 54, 60). There the title's English stood at the first verse after it, and the title verse had none: 67 verses, 187 lines. CodTanakh reported it (`../reader-audit/`).
+
+**The repair.** The King James data marks which words belong to the title. `render_psalm_title` in `regenerate_english.py` now gives those words to the title's Hebrew verses, and the rest to the verse after them. Which line a word goes to is decided by the same shared program as before.
+
+**The result.** 130 verses on 63 pages change, in the English rows and the search index only. In each Psalm the English words are the same and in the same order. No line is without an English row now; nine of the filled title and opening lines show a dash. ClTanakh read all 130 verses. A few cuts are ugly, as in Psalm 21:2, where "The" stands alone.

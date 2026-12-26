@@ -12,10 +12,8 @@ A colometric reading edition of the Hebrew Bible. The Masoretic Text is reformat
 
 - **Four conforming layers per cola.** Hebrew (RTL, pointed) / transliteration / interlinear morphological gloss / KJV English — all line-aligned to the same atomic-thought break.
 - **Modern-mode pill** toggles the English row between the KJV verbatim and a modernized rendering; the underlying anchor remains the KJV.
-- **Toggleable niqqud and te'amim** on the Hebrew row (preserved for textual fidelity; do not drive editorial decisions — see *Method*).
-- **Ketiv / Qere** display with hover for the alternate reading.
-- **Petucha / Setuma** divisions preserved as structural cues.
-- **TaNaK book order** (Torah / Nevi'im / Ketuvim) with Hebrew-primary versification and a Christian-numbering crosswalk.
+- **Vowels and accents** (niqqud and te'amim) on the Hebrew row, as in the source. They do not decide where a line ends — see *Textual evidence*.
+- **TaNaK book order** (Torah / Nevi'im / Ketuvim) or Christian Old Testament order, with Hebrew verse numbers throughout.
 
 ## Edition and rebuild
 
@@ -31,7 +29,7 @@ Git tag `before-clean-slate-2026-12-19`.
 
 ## Textual evidence
 
-**The te'amim are textual evidence, not editorial authority.** Niqqud, te'amim, sof pasuq, paseq, and versification are preserved as part of the Masoretic textual tradition but carry no force in editorial decisions (this was an explicit canon revision; the project does not implement a te'amim-prior or te'amim-derivative segmentation). The Westminster Leningrad Codex (transmitted via STEPBible TAHOT) is the textual base; OSHB and UXLC serve as transcription cross-checks; Miqra `al pi ha-Mesorah is vendored as Aleppo-tradition reference. The project does not adjudicate the Masoretic Text against ancient versions.
+**The te'amim are textual evidence, not editorial authority.** Niqqud, te'amim, sof pasuq, paseq, and versification are preserved as part of the Masoretic textual tradition but carry no force in editorial decisions. The te'amim supplied a one-time first draft of the line breaks, which has since been revised without them (this was an explicit canon revision; the project does not implement a te'amim-prior or te'amim-derivative segmentation). The Westminster Leningrad Codex (transmitted via STEPBible TAHOT) is the textual base; OSHB and UXLC serve as transcription cross-checks; Miqra `al pi ha-Mesorah is vendored as Aleppo-tradition reference. The project does not adjudicate the Masoretic Text against ancient versions.
 
 The methodology's grammatical grounding follows standard reference grammars — **Waltke & O'Connor**, *An Introduction to Biblical Hebrew Syntax* (1990), and **Arnold & Choi**, *A Guide to Biblical Hebrew Syntax* (2003) — supplemented by Joüon-Muraoka and GKC.
 

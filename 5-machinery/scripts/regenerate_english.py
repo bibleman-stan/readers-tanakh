@@ -92,6 +92,7 @@ METAV_DIR = ATU_METHOD_ROOT / "data" / "kjv-strongs"
 # Make the universal kjv_alignment module importable.
 sys.path.insert(0, str(ATU_METHOD_ROOT))
 
+from atu_method.kjv_alignment.distribute import distribute_kjv_to_atu_lines  # noqa: E402
 from atu_method.kjv_alignment import (  # noqa: E402
     SourceToken,
     align_verse,
@@ -390,6 +391,43 @@ def render_verse(
     return [line if line else EMPTY_COLA_PLACEHOLDER for line in out]
 
 
+def render_psalm_title(book_id, he_verses, chapter_tahot, metav_index):
+    """English for a Psalm title that is one or two Hebrew verses of its own.
+
+    The KJV prints the title before verse 1 and does not number it. TAHOT calls
+    it English verse 0; MetaV keeps it in verse 1, at negative positions. So the
+    title words go to the title's Hebrew verses, and the rest of KJV verse 1 to
+    the Hebrew verse after them. Returns {hebrew_verse: lines}, empty where the
+    title is not a verse of its own.
+    """
+    groups = {0: [], 1: []}
+    for verse in he_verses:
+        vs = int(verse["ref"].split(":")[1])
+        refs = chapter_tahot.get(vs, {}).get("english_refs", [])
+        if len(refs) == 1 and refs[0][1] in groups:
+            groups[refs[0][1]].append((vs, verse["cola_lines"], refs[0][0]))
+    if not groups[0] or not groups[1]:
+        return {}
+    words = metav_index[(book_id, groups[1][0][2], 1)]
+    out = {}
+    for number, part in ((0, [w for w in words if w.vpos < 0]),
+                         (1, [w for w in words if w.vpos >= 0])):
+        if not part:
+            raise ValueError(f"Psalm {groups[0][0][2]}: no English for the title or for verse 1")
+        source, places = [], []
+        for vs, cola_lines, _ in groups[number]:
+            rows, cursor = chapter_tahot[vs]["tokens"], 0
+            for cola in cola_lines:
+                n = count_tahot_tokens_in_cola(cola)
+                source.append([SourceToken(text=t, strongs_list=tuple(extract_strongs_from_tahot_col(s)))
+                               for t, s in rows[cursor:cursor + n]])
+                places.append(vs)
+                cursor += n
+        for vs, line in zip(places, distribute_kjv_to_atu_lines(source, part, keep_order=True), strict=True):
+            out.setdefault(vs, []).append(line or EMPTY_COLA_PLACEHOLDER)
+    return out
+
+
 # ─── core generator ─────────────────────────────────────────────────────────
 
 def generate_chapter(
@@ -415,6 +453,7 @@ def generate_chapter(
     he_verses = parse_chapter_hebrew(chapter_filepath)
     out_lines: list[str] = []
     cola_total = 0
+    titled = render_psalm_title(book_id, he_verses, chapter_tahot, metav_index) if book_key == "psalms" else {}
 
     for verse in he_verses:
         ref = verse["ref"]
@@ -432,6 +471,8 @@ def generate_chapter(
             diagnostics.setdefault("tahot_misses", []).append(
                 f"{book_key} {ref}: no TAHOT rows"
             )
+        elif vs_num in titled:
+            cola_english_lines = titled[vs_num]
         else:
             cola_english_lines = render_verse(
                 book_osis=book_osis,

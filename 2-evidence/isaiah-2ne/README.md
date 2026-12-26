@@ -111,7 +111,7 @@ The Hebrew of Isaiah 2:16 has **two** members, not three. Each begins "and upon 
 
 - **Checked by program:** the hand matches have all 8,647 King James words in order, and "no Hebrew word" is given to exactly the 323 words in italics.
 - **Checked against the Strong's numbers:** 3,013 of the 3,055 tagged words agree. We read the other 42. They are matters of tagging: a variant number of the same or a related word, or the number of a neighboring word. One is a real choice: at 7:11 the King James reads *ask it*, but the Hebrew word can also mean *to Sheol*, and TAHOT takes it so.
-- **Resting on the hand match alone:** the other 5,592 words. Most are small (*the*, *of*, *shall*) or supplied. My rule was that a small word goes with the word it introduces, so *of Amoz* stays together. **No second person has checked this.**
+- **Resting on the hand match alone:** the other 5,592 words. Most are small (*the*, *of*, *shall*) or supplied. My rule was that a small word goes with the word it introduces, so *of Amoz* stays together. **A small part has had a second reader:** ClAM, also a Claude model and seeing my answers, read 142 of them, drawn at random, and would change none. It named three words where another choice is as good (3:24 *well*, 10:25 *a*, 11:8 *the*); none is at a clause end. No reader of another model family has checked any.
 - **Not used:** the lines on tanakh-reader.com.
 
 ## Credits and license
