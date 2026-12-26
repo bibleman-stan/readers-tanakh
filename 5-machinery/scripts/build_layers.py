@@ -4,7 +4,8 @@
 
 A word is one <span> of the page's Hebrew, counted from 1 in its verse. The words of a joined pair (maqqef) are two.
 A layer gives, for each verse, the words that open a line. The program never moves a break and never changes a
-letter: a verse is left out of a layer if its words cannot be matched, or if a break falls inside a word.
+letter: a verse is left out of a layer if its words cannot be matched, if a break falls inside a word, or if the verse
+can be matched in two ways that divide it differently.
 Source: BHSA 2021, ETCBC, Vrije Universiteit Amsterdam, https://doi.org/10.17026/dans-z6y-skyh, CC BY-NC 4.0.
 """
 import argparse, html, json, re, sys
@@ -39,19 +40,19 @@ def page_verses(book):
 
 
 def match(words, slots):
-    """Letter offset where each slot starts, or None. Each slot may be read as written or as read (qere)."""
+    """Every way to place the slots: a sorted list of the letter offsets where each slot starts.
+
+    Each slot may be taken as written or as read (qere), so a few verses can be placed in two ways."""
     text = "".join(map(letters, words))
-    ways = {0: []}
+    ways = {0: {()}}
     for choices in slots:
         after = {}
-        for at, starts in ways.items():
+        for at, paths in ways.items():
             for form in choices:
                 if text.startswith(form, at):
-                    after.setdefault(at + len(form), starts + [at])
+                    after.setdefault(at + len(form), set()).update(p + (at,) for p in paths)
         ways = after
-        if not ways:
-            return None
-    return ways.get(len(text))
+    return sorted(ways.get(len(text), ()))
 
 
 def main():
@@ -85,13 +86,15 @@ def main():
             count["no such verse on the page"] += 1; rows.append((b, c, v, "no verse", "", "")); continue
         seen.add((b, c, v))
         forms = [[letters(written.get(s, ""))] + ([letters(read[s])] if s in read else []) for s in slots]
-        starts = match(words, forms)
-        if starts is None:
+        placings = match(words, forms)
+        if not placings:
             count["letters differ"] += 1
             rows.append((b, c, v, "letters differ", " ".join(map(letters, words)), " ".join(x[0] for x in forms)))
             continue
         count["matched"] += 1
-        if match(words, [x[:1] for x in forms]) is None:
+        if len(placings) > 1:
+            count["matched in more than one way"] += 1
+        if not match(words, [x[:1] for x in forms]):
             count["matched only with the read form"] += 1
         at, first = 0, {}
         for i, w in enumerate(words, 1):
@@ -99,15 +102,21 @@ def main():
                 first[at] = i
             at += len(letters(w))
         for layer, begin in opens.items():
-            here, bad = {1}, []
-            for s, start in zip(slots, starts):
-                if s in begin:
-                    (here.add(first[start]) if start in first else bad.append(s))
+            found = set()
+            for starts in placings:
+                at = [(s, start) for s, start in zip(slots, starts) if s in begin]
+                bad = tuple(s for s, start in at if start not in first)
+                found.add((bad, () if bad else tuple(sorted({1} | {first[start] for _, start in at}))))
+            if len(found) > 1:  # the ways to place this verse disagree, so it has no safe division
+                count[f"{layer}: placings disagree"] += 1
+                rows.append((b, c, v, f"{layer}: placings disagree", " ".join(words), ""))
+                continue
+            bad, here = found.pop()
             if bad:
                 count[f"{layer}: break inside a word"] += 1
                 rows.append((b, c, v, f"{layer}: inside a word", " ".join(words), " ".join(written.get(s, "") for s in bad)))
             else:
-                data[b][layer][f"{c}:{v}"] = sorted(here)
+                data[b][layer][f"{c}:{v}"] = list(here)
                 count[f"{layer}: verses"] += 1; count[f"{layer}: lines"] += len(here)
                 if any(words[i - 2].endswith("\u05be") for i in here if i > 1):
                     count[f"{layer}: verses with a break after maqqef"] += 1
