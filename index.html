@@ -65,7 +65,7 @@
     padding: 1em;
     /* topbar (44px) + layer-bar (~46px on a single row) + breathing room.
        The mobile media query overrides this; both must clear the layer-bar. */
-    padding-top: 100px;
+    padding-top: var(--reader-top, 140px);
     /* In TOC and chapter-grid views the layer-bar is hidden so only the
        topbar (44px) + breathing needs clearing. */
     letter-spacing: var(--letter-spacing);
@@ -553,6 +553,24 @@
     scrollbar-width: none;              /* Firefox */
   }
   .layer-bar-inner::-webkit-scrollbar { display: none; }
+  .division-bar {
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px; padding: 0 8px 7px;
+    font: 13px/1.3 system-ui, sans-serif; color: var(--text-dim);
+  }
+  #division {
+    font: inherit; color: var(--text); background: var(--bg-raised);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 6px; max-width: 42vw;
+  }
+  .division-bar a { color: var(--accent); }
+  #division-note, .division-fallback {
+    display: block; font: 13px/1.45 system-ui, sans-serif;
+    color: var(--layer-inter); margin-bottom: 6px;
+  }
+  #division-note { text-align: center; padding: 0 8px; }
+  #division-note:empty, .division-bar [hidden] { display: none; }
+  .verse-aids { margin-top: 6px; }
   .pill {
     background: rgba(124, 175, 194, 0.08);
     color: var(--text);
@@ -673,9 +691,7 @@
   /* === SETTINGS PANEL === */
   .settings-panel {
     position: fixed;
-    /* Sits below the layer-bar so opening settings doesn't cover the
-       pill toolbar. topbar(44) + layer-bar(~46) + 4px breathing = 94. */
-    top: 94px;
+    top: var(--reader-top, 94px);
     right: max(calc((100% - 36em) / 2), 14px);
     width: 240px;
     background: var(--bg-raised);
@@ -1453,10 +1469,10 @@
     /* topbar (44) + layer-bar (~44 with mobile pill padding) + breathing.
        Was 50px which only cleared the topbar — first verse hid under
        the layer-bar on phones. */
-    body { padding: 0.5em; padding-top: 96px; }
+    body { padding: 0.5em; padding-top: var(--reader-top, 140px); }
     #content { padding: 16px; padding-top: 8px; }
     .nav-book-row { padding: 10px 8px; font-size: 0.82em; }
-    .settings-panel { right: 8px; top: 94px; }
+    .settings-panel { right: 8px; }
     /* Slightly tighter pill padding on phones so all four fit without
        triggering horizontal scroll on common widths (375px / 390px). */
     .layer-bar { padding: 6px 8px; gap: 5px; }
@@ -1557,6 +1573,22 @@
          header spec. Sits beside the layer pills as a mode toggle. -->
     <button id="aid-pill" class="pill" onclick="toggleAid()" aria-label="Modern words" title="Toggle modern words">Modern</button>
   </div>
+  <div class="division-bar">
+    <label for="division">Lines</label>
+    <select id="division">
+      <option value="reader">Reader</option>
+      <option value="verse">Verses</option>
+      <option value="half_verse">Half-verses</option>
+      <option value="clause_atom">Clauses</option>
+      <option value="sentence">Sentences</option>
+      <option value="atnah">Atnah</option>
+    </select>
+    <span id="division-source" hidden><a href="https://github.com/ETCBC/bhsa" target="_blank" rel="noopener">ETCBC BHSA</a>
+      · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></span>
+    <span id="division-accent" hidden><a href="https://github.com/STEPBible/STEPBible-Data" target="_blank" rel="noopener">TAHOT</a>
+      · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span>
+  </div>
+  <div id="division-note" role="status"></div>
 </div>
 
 <!-- Top bar — outer spans viewport, inner constrains content to 36em. -->
@@ -1684,8 +1716,13 @@
     </div>
     <p>Use Heb for Hebrew, Trans for transliteration, Inter for the word-by-word gloss and Gloss for the King James English. Modern changes selected English words. A dash marks a line without separate English wording.</p>
 
+    <h2>Choosing lines</h2>
+    <p>Choose Reader for the original lines and their interlinear rows. Choose Verses to keep each Hebrew verse together. In every view except Reader, the selected reading aids appear together below each verse. Turn on Heb to see the line breaks.</p>
+    <p>Half-verses, Clauses and Sentences follow the <a href="https://github.com/ETCBC/bhsa">ETCBC Hebrew Bible database (BHSA 2021)</a>, adapted to this text under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Verses always start on a new line, even when a sentence continues.</p>
+    <p>In the Clauses view, each uninterrupted part of a clause gets its own line. The ETCBC calls these parts clause atoms. In Genesis 2:22, “into a woman” resumes the Hebrew clause that began with “built” after the words “which he took from the man.” A line can end with the Hebrew joining mark (maqqef).</p>
+    <p>Atnah divides the verse after the word carrying that accent. A verse without it stays together. Where a division is unavailable, the verse retains the Reader lines. This browser remembers your choice of lines.</p>
     <h2>What Are Sense-Lines?</h2>
-    <p>Each line in this edition carries one atomic thought &mdash; a self-contained proposition designed for oral delivery and comprehension. The Hebrew Bible was composed to be heard, not silently scanned.</p>
+    <p>In the Reader view, each line aims to carry one thought that can be read aloud and understood as a unit.</p>
     <p>Modern paragraph formatting obscures the compositional structure. This edition recovers it through editorial judgment operating on three forces: generative (one proposition per line, governed by five structural patterns), subtractive (Hebrew syntax integrity and formula integrity trigger merges), and diagnostic (single image as tiebreaker). The te'amim &mdash; the Tiberian cantillation accents preserved by the Masoretes, encoding a hierarchical sense-unit system roughly a thousand years old &mdash; supplied the first draft of the line breaks. The lines have since been revised by sense and syntax, and the accents no longer decide where a line ends.</p>
     <p>The Hebrew text has two accent systems: the prose accents (in 21 books) and the <em>Sifrei Emet</em> accents (in Psalms, Proverbs, and the poetic body of Job).</p>
 
@@ -1708,8 +1745,7 @@
     </ul>
 
     <h2>About</h2>
-    <p><strong>Base text:</strong> STEPBible TAHOT, derived from the Westminster Leningrad Codex, licensed CC-BY-4.0.</p>
-    <p><strong>Method:</strong> Each line is an atomic thought-unit determined by editorial judgment. The te'amim (Masoretic cantillation accents) supplied the first draft of the line breaks. The lines have since been revised by sense and syntax, and the accents no longer decide where a line ends. The project is a colometric reading edition based on a single textual tradition (Tiberian Masoretic Text, Leningrad recension); it is not a critical or eclectic edition.</p>
+    <p><strong>Base text</strong> &mdash; <a href="https://github.com/STEPBible/STEPBible-Data">STEPBible TAHOT</a>, derived from the Westminster Leningrad Codex and licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. TAHOT follows traditional readings in many places. It also includes restored passages and some words reconstructed in Hebrew from the Greek Septuagint. The reader displays these in the running text.</p>
     <p>For more information, see the <a href="https://github.com/bibleman-stan/readers-tanakh" target="_blank">project on GitHub</a>.</p>
 
     <p><a class="help-back-link" href="#" onclick="closeHelp(); return false;">&larr; Back to reading</a></p>
@@ -2171,7 +2207,149 @@ async function navigate(book, chapter, verse) {
   }
   // After rendering, prefetch adjacent chapters in the background
   prefetchAdjacentChapters(book, chapter);
+  refreshDivision();
 }
+
+// build_layers.py numbers .he > span elements from one, including both
+// members of a maqqef pair. Whitespace indices describe a different text.
+function divideHebrew(words, starts) {
+  if (!words.length || !Array.isArray(starts) || starts[0] !== 1 ||
+      !starts.every((n, i) => Number.isInteger(n) && n <= words.length &&
+        (!i || n > starts[i - 1]))) return null;
+  return starts.map((n, i) =>
+    words.slice(n - 1, (starts[i + 1] ?? words.length + 1) - 1));
+}
+
+function divideVerse(verse, starts) {
+  const words = [...verse.querySelectorAll('.he > span')];
+  const lines = divideHebrew(words, starts);
+  if (!lines) {
+    const label = document.createElement('span');
+    label.className = 'division-fallback';
+    label.textContent = 'Reader lines · selected division unavailable';
+    verse.querySelector('.verse-num').after(label);
+    return false;
+  }
+  const content = document.createDocumentFragment();
+  for (const group of lines) {
+    const line = document.createElement('span');
+    line.className = 'line';
+    const hebrew = document.createElement('span');
+    hebrew.className = 'he';
+    hebrew.lang = 'he';
+    for (const word of group) {
+      if (hebrew.lastChild && !hebrew.lastChild.textContent.endsWith('־')) hebrew.append(' ');
+      hebrew.append(word);
+    }
+    line.append(hebrew);
+    content.append(line);
+  }
+  // Keep each aid in source order at verse level. Move the original nodes
+  // so gloss word boundaries, joins and reversible Modern swaps survive.
+  const aids = document.createElement('span');
+  aids.className = 'line verse-aids';
+  for (const cls of ['translit', 'en-inter', 'en-gloss']) {
+    const group = document.createElement('span');
+    group.className = cls;
+    for (const row of verse.querySelectorAll('.' + cls)) {
+      if (cls === 'en-gloss') {
+        if (row.textContent.trim() === '—') continue;
+        if (group.hasChildNodes()) group.append(' ');
+      }
+      group.append(...row.childNodes);
+    }
+    if (group.hasChildNodes()) aids.append(group);
+  }
+  verse.replaceChildren(verse.querySelector('.verse-num'), content, aids);
+  return true;
+}
+
+const divisionSelect = document.getElementById('division');
+const divisionCache = new Map();
+let divisionRequest = 0;
+
+function readerTop() {
+  return Math.ceil(document.getElementById('layer-bar').getBoundingClientRect().bottom) + 8;
+}
+
+function sizeReaderBar() {
+  if (currentView === 'reader') document.body.style.setProperty('--reader-top', readerTop() + 'px');
+}
+
+async function refreshDivision() {
+  const request = ++divisionRequest;
+  const nav = navigationId;
+  const mode = divisionSelect.value;
+  const book = currentBook;
+  const source = bookCache[chapterCacheKey(book, currentChapter)];
+  const container = document.getElementById('text-container');
+  const note = document.getElementById('division-note');
+  const needsData = mode !== 'reader' && mode !== 'verse';
+  document.getElementById('division-source').hidden = !needsData || mode === 'atnah';
+  document.getElementById('division-accent').hidden = mode !== 'atnah';
+  sizeReaderBar();
+  if (!source || !container.querySelector('.chapter')) return;
+  let table;
+  if (needsData) {
+    if (!divisionCache.has(book)) {
+      note.textContent = 'Loading line divisions…';
+      try {
+        const response = await fetch('data/layers/' + book + '.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error('No divisions');
+        const data = await response.json();
+        if (request !== divisionRequest || nav !== navigationId) return;
+        divisionCache.set(book, data);
+      } catch {
+        // Leave the book uncached so a later selection can retry.
+      }
+    }
+    table = divisionCache.get(book)?.[mode];
+  }
+  if (request !== divisionRequest || nav !== navigationId || currentView !== 'reader') return;
+  const top = readerTop();
+  const anchor = [...container.querySelectorAll('.verse')].find(v => v.getBoundingClientRect().bottom > top);
+  const offset = anchor && Math.max(0, anchor.getBoundingClientRect().top - top);
+  const atStart = window.scrollY < 2;
+  note.textContent = '';
+  if (mode !== 'reader' || container.dataset.divided) {
+    // Always rebuild from the unmodified chapter, never a previous projection.
+    const template = document.createElement('template');
+    template.innerHTML = source;
+    if (mode !== 'reader') {
+      let shown = 0;
+      const verses = template.content.querySelectorAll('.verse');
+      for (const verse of verses) {
+        const ref = verse.id.slice(2).replace('-', ':');
+        if (divideVerse(verse, mode === 'verse' ? [1] : table?.[ref])) shown++;
+      }
+      if (!shown) {
+        note.textContent = 'This division is unavailable here. Showing Reader lines.';
+        template.innerHTML = source;
+      }
+      container.dataset.divided = mode;
+    } else {
+      delete container.dataset.divided;
+    }
+    container.replaceChildren(template.content);
+    applyAidStateToNewChapter(container);
+  }
+  sizeReaderBar();
+  if (atStart) window.scrollTo(0, 0);
+  else if (anchor) {
+    const next = document.getElementById(anchor.id);
+    if (next) window.scrollBy(0, next.getBoundingClientRect().top - readerTop() - offset);
+  }
+}
+
+divisionSelect.addEventListener('change', () => {
+  try {
+    localStorage.setItem('tanakh-division', divisionSelect.value);
+  } catch {
+    // A browser that blocks saving preferences can still switch views.
+  }
+  refreshDivision();
+});
+new ResizeObserver(sizeReaderBar).observe(document.getElementById('layer-bar'));
 
 // Chapter URL: books/<slug>/<slug>-<NN>.html (zero-padded to 2 digits).
 // Wave 6-OT: there is a single books/ output tree (KJV-anchored English);
@@ -2215,6 +2393,7 @@ function applyAidStateToNewChapter(containerEl) {
 
 async function loadChapter(slug, chapter, isCurrent) {
   const container = document.getElementById('text-container');
+  document.getElementById('division-note').textContent = '';
   const loading = document.getElementById('loading');
   const key = chapterCacheKey(slug, chapter);
 
@@ -2285,7 +2464,7 @@ function prefetchAdjacentChapters(slug, chapter) {
 function scrollToChapter(ch) {
   const el = document.getElementById('ch-' + ch);
   if (el) {
-    const y = el.getBoundingClientRect().top + window.scrollY - 56;
+    const y = el.getBoundingClientRect().top + window.scrollY - readerTop();
     window.scrollTo({ top: y, behavior: 'auto' });
   } else {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -2295,7 +2474,7 @@ function scrollToChapter(ch) {
 function scrollToVerse(ch, verse) {
   const el = document.getElementById('v-' + ch + '-' + verse);
   if (el) {
-    const y = el.getBoundingClientRect().top + window.scrollY - 56;
+    const y = el.getBoundingClientRect().top + window.scrollY - readerTop();
     window.scrollTo({ top: y, behavior: 'auto' });
   } else {
     scrollToChapter(ch);
@@ -2596,6 +2775,9 @@ function toggleLayer(btn) {
 }
 
 function loadSettings() {
+  const division = localStorage.getItem('tanakh-division');
+  divisionSelect.value = [...divisionSelect.options].some(option => option.value === division)
+    ? division : 'reader';
   const verses = localStorage.getItem('tanakh-show-verses') !== '0';
   const versesEl = document.getElementById('setting-verses');
   if (versesEl) versesEl.checked = verses;

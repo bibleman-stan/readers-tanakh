@@ -5,6 +5,55 @@ const test = require('node:test');
 const html = fs.readFileSync(process.argv[2] || 'index.html', 'utf8');
 const chapter = require('../../data/search_index.json').v.slice(0, 2);
 
+test('line views count Hebrew spans and reject unsafe starts without repairing them', () => {
+  const ctx = vm.createContext({});
+  vm.runInContext(html.match(/^function divideHebrew\([^]*?^}/m)[0], ctx);
+  const page = fs.readFileSync('books/genesis/genesis-02.html', 'utf8');
+  const verse = page.split('id="v-2-22"')[1].split('</div>')[0];
+  const words = [...verse.matchAll(/<span class="he">(.*)<\/span>/g)]
+    .flatMap(row => [...row[1].matchAll(/<span>(.*?)<\/span>/g)].map(m => m[1]));
+  assert.equal(words.length, 13);
+  const layers = require('../../data/layers/genesis.json');
+  assert.match(html, /<option value="clause_atom">Clauses<\/option>/);
+  assert.doesNotMatch(html, /<option value="clause">/);
+  for (const [name, lengths] of [['clause', [5,5,3]], ['half_verse', [10,3]],
+    ['clause_atom', [5,4,1,3]], ['sentence', [10,3]], ['atnah', [10,3]]]) {
+    const lines = ctx.divideHebrew(words, layers[name]['2:22']);
+    assert.deepEqual(lines.map(line => line.length), lengths, name);
+    assert.deepEqual(lines.flat(), words);
+  }
+  for (const bad of [undefined, [], [0], [2], [1,14], [1,5,4], [1,2,2], [1,1.5], [1,'2']]) {
+    assert.equal(ctx.divideHebrew(words, bad), null);
+  }
+});
+
+test('a saved line view survives reload and an obsolete value defaults to Reader', () => {
+  const storage = new Map();
+  const noop = () => {};
+  let change;
+  const divisionSelect = {
+    options: [{value:'reader'}, {value:'clause_atom'}],
+    addEventListener: (type, fn) => { if (type === 'change') change = fn; }
+  };
+  const ctx = vm.createContext({
+    divisionSelect, refreshDivision: noop, setTextSize: noop, LAYER_DEFAULTS: {},
+    document: {getElementById: noop, body: {classList: {toggle: noop}}},
+    localStorage: {setItem: (k,v) => storage.set(k,v), getItem: k => storage.get(k)}
+  });
+  vm.runInContext(html.match(/^function loadSettings\([^]*?^}/m)[0], ctx);
+  vm.runInContext(html.match(/^divisionSelect.addEventListener\('change'[^]*?^}\);/m)[0], ctx);
+  ctx.loadSettings();
+  assert.equal(divisionSelect.value, 'reader');
+  divisionSelect.value = 'clause_atom';
+  change();
+  divisionSelect.value = 'reader';
+  ctx.loadSettings();
+  assert.equal(divisionSelect.value, 'clause_atom');
+  storage.set('tanakh-division', 'obsolete');
+  ctx.loadSettings();
+  assert.equal(divisionSelect.value, 'reader');
+});
+
 function reader() {
   const pending = [], container = {}, loading = {}, scrolls = [];
   const noop = () => {};
@@ -12,7 +61,7 @@ function reader() {
     document: {getElementById: id => id === 'text-container' ? container : {style: loading}},
     navigationId: 0, currentView: 'reader', BOOKS: {genesis: {name: 'Genesis'}}, bookCache: {}, aidOn: false,
     setHash: noop, updateTopbarForView: noop, updateNavButtons: noop, updateFloatNav: noop,
-    prefetchAdjacentChapters: noop, scrollToChapter: c => scrolls.push(c),
+    prefetchAdjacentChapters: noop, refreshDivision: noop, scrollToChapter: c => scrolls.push(c),
     fetch: () => new Promise((resolve, reject) => pending.push({
       finish: text => resolve({ok: true, text: () => text}), reject
     })),

@@ -9,5 +9,46 @@ index.html
 books/
 data/search_index.json
 
+# Only the 39 public line tables. Source notes and diagnostics stay local.
+data/layers/1chronicles.json
+data/layers/1kings.json
+data/layers/1samuel.json
+data/layers/2chronicles.json
+data/layers/2kings.json
+data/layers/2samuel.json
+data/layers/amos.json
+data/layers/daniel.json
+data/layers/deuteronomy.json
+data/layers/ecclesiastes.json
+data/layers/esther.json
+data/layers/exodus.json
+data/layers/ezekiel.json
+data/layers/ezra.json
+data/layers/genesis.json
+data/layers/habakkuk.json
+data/layers/haggai.json
+data/layers/hosea.json
+data/layers/isaiah.json
+data/layers/jeremiah.json
+data/layers/job.json
+data/layers/joel.json
+data/layers/jonah.json
+data/layers/joshua.json
+data/layers/judges.json
+data/layers/lamentations.json
+data/layers/leviticus.json
+data/layers/malachi.json
+data/layers/micah.json
+data/layers/nahum.json
+data/layers/nehemiah.json
+data/layers/numbers.json
+data/layers/obadiah.json
+data/layers/proverbs.json
+data/layers/psalms.json
+data/layers/ruth.json
+data/layers/songofsongs.json
+data/layers/zechariah.json
+data/layers/zephaniah.json
+
 # Not CNAME: under Actions publishing the custom domain lives in the repo's
 # Pages settings, and Pages never served the CNAME file anyway.
