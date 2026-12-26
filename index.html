@@ -3079,199 +3079,126 @@ function getWords(text) {
 
 // --- Term matching helpers (diacritic-stripped) ---
 
-function termWordPositions(term, verseTextStripped) {
-  const words = getWords(verseTextStripped);
-
-  if (term.charAt(0) === '"' && term.charAt(term.length - 1) === '"') {
-    // Exact phrase
-    const phrase = stripDiacritics(term.slice(1, -1)).split(/\s+/).filter(w => w);
-    const positions = [];
+function termWordPositions(term, words) {
+  const positions = [];
+  if (term.startsWith('"')) {
+    const phrase = getWords(stripDiacritics(term.slice(1, -1)));
+    if (!phrase.length) return positions;
     for (let i = 0; i <= words.length - phrase.length; i++) {
-      let match = true;
-      for (let p = 0; p < phrase.length; p++) {
-        if (words[i + p] !== phrase[p]) { match = false; break; }
-      }
-      if (match) positions.push(i);
-    }
-    return positions;
-  } else {
-    // Single word — expand via lemma index
-    const stripped = stripDiacritics(term);
-    const expansion = expandLemma(stripped);
-    const formsToMatch = expansion ? expansion.forms : [stripped];
-    const positions = [];
-    for (let i = 0; i < words.length; i++) {
-      for (const form of formsToMatch) {
-        if (words[i] === form) { positions.push(i); break; }
+      if (phrase.every((word, j) => words[i + j] === word)) {
+        // Either end of a phrase may be next to the other operand.
+        for (let j = 0; j < phrase.length; j++) positions.push(i + j);
       }
     }
     return positions;
   }
+
+  const stripped = stripDiacritics(term);
+  const expansion = expandLemma(stripped);
+  const forms = expansion ? expansion.forms : [stripped];
+  for (let i = 0; i < words.length; i++) {
+    if (forms.includes(words[i])) positions.push(i);
+  }
+  return positions;
 }
 
-// Set-based NEAR: takes two lists of terms (not single strings) and
-// returns true if any term from the left set is within `distance` words
-// of any term from the right set. This is the correct semantics for
-// parenthesized sub-expressions like `(might OR mighty) NEAR5 God` —
-// the old single-string version was buggy because it only kept the
-// last term parsed on each side.
-function nearMatchSets(leftTerms, rightTerms, distance, verseTextStripped) {
-  if (!leftTerms.length || !rightTerms.length) return false;
-  // Nearness is counted inside one language only.
-  const isHebrew = t => /[\u0590-\u05ff]/.test(t);
-  if (new Set(leftTerms.concat(rightTerms).map(isHebrew)).size > 1) {
-    return [true, false].some(h => nearMatchSets(leftTerms.filter(t => isHebrew(t) === h),
-      rightTerms.filter(t => isHebrew(t) === h), distance, verseTextStripped));
-  }
-  // Flatten all word positions on each side via the shared term matcher
-  const leftPositions = [];
-  for (const t of leftTerms) {
-    const ps = termWordPositions(t, verseTextStripped);
-    for (const p of ps) leftPositions.push(p);
-  }
-  if (leftPositions.length === 0) return false;
-  const rightPositions = [];
-  for (const t of rightTerms) {
-    const ps = termWordPositions(t, verseTextStripped);
-    for (const p of ps) rightPositions.push(p);
-  }
-  if (rightPositions.length === 0) return false;
-  for (let i = 0; i < leftPositions.length; i++) {
-    for (let j = 0; j < rightPositions.length; j++) {
-      if (Math.abs(leftPositions[i] - rightPositions[j]) <= distance) return true;
+// Keep only positions participating in a pair. An outer NEAR must not
+// reuse a distant occurrence of a word from a successful inner NEAR.
+function nearMatchSets(left, right, distance, words) {
+  const hits = new Set();
+  const hebrew = i => /[\u0590-\u05ff]/.test(words[i]);
+  for (const a of left) {
+    for (const b of right) {
+      if (Math.abs(a - b) <= distance && hebrew(a) === hebrew(b)) {
+        hits.add(a);
+        hits.add(b);
+      }
     }
   }
-  return false;
+  return hits.size ? Array.from(hits) : null;
 }
 
 function termMatchesVerse(term, verseTextStripped) {
-  if (term.charAt(0) === '"' && term.charAt(term.length - 1) === '"') {
-    const phrase = stripDiacritics(term.slice(1, -1));
-    return verseTextStripped.indexOf(phrase) !== -1;
-  }
-  // Single word: strip diacritics and match as substring bounded by non-letter
-  const stripped = stripDiacritics(term);
-  // Expand via lemma index
-  const expansion = expandLemma(stripped);
-  const formsToMatch = expansion ? expansion.forms : [stripped];
-  // Use word-boundary-like matching for Greek (match whole words)
-  const words = getWords(verseTextStripped);
-  for (let i = 0; i < words.length; i++) {
-    for (const form of formsToMatch) {
-      if (words[i] === form) return true;
-    }
-  }
-  return false;
+  return termWordPositions(term, getWords(verseTextStripped)).length > 0;
 }
 
 // --- Recursive descent Boolean query parser ---
 
 function parseBooleanQuery(query) {
-  const tokens = [];
-  const re = /"[^"]*"|\bAND\b|\bOR\b|\bNOT\b|\bNEAR\d+\b|[()]|[^\s()]+/g;
-  let m;
-  while ((m = re.exec(query)) !== null) {
-    tokens.push(m[0]);
-  }
-
-  // Collect all non-operator terms for highlighting
+  const tokens = query.match(/"[^"]*"|"|[()]|[^\s()"]+/g) || [];
   const highlightTerms = [];
-  for (let i = 0; i < tokens.length; i++) {
-    const tok = tokens[i];
-    if (tok !== 'AND' && tok !== 'OR' && tok !== 'NOT' && tok !== '(' && tok !== ')' && !/^NEAR\d+$/.test(tok)) {
-      if (tok.charAt(0) === '"' && tok.charAt(tok.length - 1) === '"') {
-        highlightTerms.push(stripDiacritics(tok.slice(1, -1)));
-      } else {
-        highlightTerms.push(stripDiacritics(tok));
-      }
-    }
-  }
-
+  const isNear = token => /^NEAR\d+$/.test(token);
   let pos = 0;
+  let valid = true;
 
-  // Each parse* function returns { matcher, terms } where:
-  //   matcher : (verseText) => boolean
-  //   terms   : string[] — the list of atomic terms this sub-expression
-  //             covers, used by NEAR for set-based proximity matching.
-  //
-  // Parenthesized groups, OR, AND, and implicit-AND all UNION their
-  // operand term lists so that `(might OR mighty) NEAR5 God` correctly
-  // checks both "might" and "mighty" against "God" — an earlier version
-  // only kept the last single term parsed and would silently drop
-  // "might" from the NEAR check. NOT nodes return an empty term list
-  // since you can't reasonably be "near" what's absent.
-  function wrap(matcher, terms) { return { matcher, terms }; }
-
+  // Each evaluator returns null for failure, [] for a successful negation,
+  // or the positive word positions contributed by successful branches.
   function parseOr() {
     let left = parseAnd();
-    while (pos < tokens.length && tokens[pos] === 'OR') {
+    while (tokens[pos] === 'OR') {
       pos++;
-      const right = parseAnd();
-      const lm = left.matcher, rm = right.matcher;
-      left = wrap(v => lm(v) || rm(v), left.terms.concat(right.terms));
+      const previous = left, right = parseAnd();
+      left = words => {
+        const a = previous(words), b = right(words);
+        return a === null ? b : b === null ? a : a.concat(b);
+      };
     }
     return left;
   }
 
   function parseAnd() {
     let left = parseNot();
-    while (pos < tokens.length && (tokens[pos] === 'AND' || /^NEAR\d+$/.test(tokens[pos]))) {
+    // Explicit AND, adjacency and NEAR have equal precedence, left to right.
+    while (pos < tokens.length && tokens[pos] !== 'OR' && tokens[pos] !== ')') {
       const op = tokens[pos];
-      pos++;
-      if (/^NEAR\d+$/.test(op)) {
-        const dist = parseInt(op.replace('NEAR', ''), 10);
-        const right = parseNot();
-        const lts = left.terms;
-        const rts = right.terms;
-        left = wrap(
-          v => nearMatchSets(lts, rts, dist, v),
-          lts.concat(rts)
-        );
-      } else {
-        const right = parseNot();
-        const lm = left.matcher, rm = right.matcher;
-        left = wrap(v => lm(v) && rm(v), left.terms.concat(right.terms));
-      }
-    }
-    // Implicit AND: adjacent terms with no operator
-    while (pos < tokens.length && tokens[pos] !== 'OR' && tokens[pos] !== 'AND' && tokens[pos] !== ')' && !/^NEAR\d+$/.test(tokens[pos])) {
-      const right = parseNot();
-      const lm = left.matcher, rm = right.matcher;
-      left = wrap(v => lm(v) && rm(v), left.terms.concat(right.terms));
+      const distance = isNear(op) ? Number(op.slice(4)) : null;
+      if (op === 'AND' || distance !== null) pos++;
+      const previous = left, right = parseNot();
+      left = words => {
+        const a = previous(words);
+        if (a === null) return null;
+        const b = right(words);
+        if (b === null) return null;
+        return distance === null ? a.concat(b) : nearMatchSets(a, b, distance, words);
+      };
     }
     return left;
   }
 
   function parseNot() {
-    if (pos < tokens.length && tokens[pos] === 'NOT') {
+    let negate = false;
+    while (tokens[pos] === 'NOT') {
+      negate = !negate;
       pos++;
-      const inner = parseTerm();
-      const im = inner.matcher;
-      // NOT's term list is empty for NEAR purposes — a negated operand
-      // doesn't contribute atomic terms to proximity matching.
-      return wrap(v => !im(v), []);
     }
-    return parseTerm();
+    const inner = parseTerm();
+    return negate ? words => inner(words) === null ? [] : null : inner;
   }
 
   function parseTerm() {
-    if (pos >= tokens.length) return wrap(() => false, []);
-    const tok = tokens[pos];
-    if (tok === '(') {
-      pos++;
+    const token = tokens[pos++];
+    if (token === '(') {
       const inner = parseOr();
-      if (pos < tokens.length && tokens[pos] === ')') pos++;
-      return inner; // parentheses don't change terms or matcher
+      if (tokens[pos++] !== ')') valid = false;
+      return inner;
     }
-    pos++;
-    return wrap(
-      verseText => termMatchesVerse(tok, verseText),
-      [tok]
-    );
+    if (!token || token === ')' || token === 'AND' || token === 'OR' ||
+        isNear(token) || token === '"' || /^"\s*"$/.test(token)) {
+      valid = false;
+      return () => null;
+    }
+    const text = token.startsWith('"') ? token.slice(1, -1) : token;
+    highlightTerms.push(stripDiacritics(text));
+    return words => {
+      const positions = termWordPositions(token, words);
+      return positions.length ? positions : null;
+    };
   }
 
-  const result = parseOr();
-  return { matcher: result.matcher, highlightTerms };
+  const evaluate = parseOr();
+  // An unfinished expression, even under NOT, cannot match a verse.
+  if (!valid || pos !== tokens.length) return { matcher: () => false, highlightTerms: [] };
+  return { matcher: text => evaluate(getWords(text)) !== null, highlightTerms };
 }
 
 // --- Main search function ---
@@ -3446,6 +3373,14 @@ function performSearch(query) {
       else if (boolMatcher) matchedEn = boolMatcher(english);
       else if (isExact) matchedEn = !!exactPhrase && english.includes(exactPhrase);
       else matchedEn = enQueryWords.every(w => english.includes(w));
+    }
+
+    // A verse found by a query in both languages shows each text that has a
+    // searched word, and the Hebrew if neither has one (only NOT was asked).
+    if (isMixed && matchedHe) {
+      const has = (text, term) => term.includes(' ') ? text.includes(term) : termMatchesVerse(term, text);
+      matchedEn = lastSearchTerms.some(t => has(entry.enTextLower, t));
+      matchedHe = !matchedEn || lastSearchTerms.some(t => has(entry.textStripped, t));
     }
 
     if (matchedHe || matchedEn) {
@@ -3641,19 +3576,16 @@ function renderFilteredResults() {
     refDiv.className = 'search-result-ref';
     refDiv.textContent = ref;
 
-    const textDiv = document.createElement('div');
-    textDiv.className = 'search-result-text';
-    // Render the layer that actually matched. Hebrew is shown when it hit;
-    // otherwise the English layer is shown (English-only match). When both
-    // hit, Hebrew is the primary display layer.
-    if (entry._matchHe) {
-      textDiv.innerHTML = highlightSearchResult(entry.text, lastSearchTerms);
-    } else {
-      textDiv.innerHTML = highlightSearchResult(entry.enText, lastSearchTerms);
-    }
-
     card.appendChild(refDiv);
-    card.appendChild(textDiv);
+    // Show each text that matched, the Hebrew first.
+    for (const text of [entry._matchHe && entry.text, entry._matchEn && entry.enText]) {
+      if (!text) continue;
+      const textDiv = document.createElement('div');
+      textDiv.className = 'search-result-text';
+      textDiv.dir = 'auto';                  // Hebrew runs from the right edge
+      textDiv.innerHTML = highlightSearchResult(text, lastSearchTerms);
+      card.appendChild(textDiv);
+    }
 
     ((book, ch, v) => {
       card.onclick = () => {

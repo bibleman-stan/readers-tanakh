@@ -64,3 +64,4 @@ assert.equal(totals.verses, index.v.length);
 console.log(totals);
 console.log(missing.length, 'verses without English in', new Set(missing.map(ref => ref.split(':')[0])).size, 'chapters');
 console.log(missing.join(', '));
+assert.equal(totals.missingEnglishLines, 0, 'Every line needs an English row, including explicit dashes');

@@ -69,6 +69,50 @@ for (const [query,expected] of [
     assert.deepEqual(Array.from(ctx.lastHits, h => h.verse),expected);
   });
 }
+test('a search in both languages shows the text that has the word', () => {
+  const {ctx} = reader();
+  const sides = query => {
+    ctx.performSearch(query);
+    return Array.from(ctx.lastHits, h => [h.verse, h._matchHe, h._matchEn]);
+  };
+  assert.deepEqual(sides('ברא OR darkness'), [[1,true,false],[2,false,true]]);
+  assert.deepEqual(sides('ברא AND created'), [[1,true,true]]);
+  assert.deepEqual(sides('"ברא אלהים" AND "god created"'), [[1,true,true]]);
+  assert.deepEqual(sides('NOT ברא AND NOT created'), [[2,true,false]]);
+});
+test('implicit and explicit AND consume the entire expression', () => {
+  const {ctx} = reader();
+  const matches = q => ctx.parseBooleanQuery(q).matcher('god created light');
+  assert.equal(matches('created NOT darkness AND absentword'), false);
+  assert.equal(matches('created NOT darkness AND light'), true);
+  assert.equal(matches('created light NEAR1 absentword'), false);
+  assert.equal(matches('absentword OR created light AND god'), true);
+  assert.equal(matches('created NOT (light OR darkness)'), false);
+});
+
+test('NEAR uses only positive positions from successful operands', () => {
+  const {ctx} = reader();
+  const matches = q => ctx.parseBooleanQuery(q).matcher('ברא אלהים god created the heaven and the earth');
+  assert.equal(matches('(created AND absentword) NEAR1 God'), false);
+  assert.equal(matches('God NEAR1 (created AND absentword)'), false);
+  assert.equal(matches('((created AND absentword) OR earth) NEAR1 God'), false);
+  assert.equal(matches('(created NOT darkness) NEAR1 God'), true);
+  assert.equal(matches('NOT darkness NEAR3 God'), false);
+  assert.equal(matches('God NEAR3 NOT darkness'), false);
+  assert.equal(matches('(אלהים OR created) NEAR1 God'), true);
+  assert.equal(matches('אלהים NEAR100 God'), false);
+  assert.equal(matches('"god created" NEAR1 the'), true);
+  assert.equal(matches('(god NEAR1 created) NEAR1 earth'), false);
+});
+
+test('invalid Boolean queries cannot silently broaden a search', () => {
+  const {ctx} = reader();
+  for (const query of ['god ) AND missing','(god','god OR','god AND','NOT','NOT ()',
+    'god OR NOT','god NEAR2','god OR "unfinished','god OR ""','god AND OR light']) {
+    assert.equal(ctx.parseBooleanQuery(query).matcher('god created light'), false, query);
+  }
+});
+
 test('unpointed query marks the full pointed word', () => {
   const {ctx} = reader();
   const word = chapter[0][3].split(' ')[0];
