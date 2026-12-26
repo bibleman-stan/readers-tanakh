@@ -47,6 +47,21 @@ for (const outcome of ['finish','reject']) {
     assert.deepEqual(scrolls,[2]);
   });
 }
+test('Forward from the chapter grid opens the chapter again', () => {
+  const listener = html.match(/^window[.]addEventListener[(]'hashchange'[^]*?^}[)];/m);
+  assert.ok(listener);
+  for (const [view, expected] of [['chapters', 1], ['toc', 1], ['reader', 0]]) {
+    let run, opened = 0;
+    vm.runInNewContext(listener[0], {
+      window: {addEventListener: (_, f) => { run = f; }},
+      parseHash: () => ({view: 'reader', book: 'genesis', chapter: 1, verse: null}),
+      currentView: view, currentBook: 'genesis', currentChapter: 1,
+      hideLanding: () => {}, navigate: () => { opened++; }
+    });
+    run();
+    assert.equal(opened, expected, view);
+  }
+});
 test('older request cannot dismiss the current loading indicator', async () => {
   const {ctx,pending,loading} = reader();
   const first = ctx.navigate('genesis',1);

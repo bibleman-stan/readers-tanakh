@@ -1738,6 +1738,7 @@
     <span id="toc-title-main">Hebrew Bible</span><br>
     <span class="toc-title-sub" id="toc-title-sub">Colometric Reading Edition</span>
   </div>
+  <p class="landing-desc">The Hebrew Bible in short lines, one thought to a line, with transliteration, a word-by-word gloss and the King James English. The first draft followed the Masoretic accents. The breaks were then revised for sense and syntax. Help describes how the lines are made.</p>
   <div id="toc-sections"></div>
 </div>
 
@@ -1752,7 +1753,6 @@
 <div class="landing" id="landing">
   <div class="landing-title">Hebrew Bible<br><span class="landing-title-sub">Colometric Reading Edition</span></div>
   <p class="landing-tagline">The text as it was meant to be heard.</p>
-  <p class="landing-desc">The Hebrew Bible in short lines, one thought to a line, with transliteration, a word-by-word gloss and the King James English. The first draft followed the Masoretic accents. The breaks were then revised for sense and syntax. Help describes how the lines are made.</p>
   <div class="landing-books-label">Select a book</div>
   <div class="landing-books" id="landing-books"></div>
 </div>
@@ -4246,7 +4246,7 @@ window.addEventListener('hashchange', () => {
     return;
   }
   // view === 'reader'
-  if (book !== currentBook || chapter !== currentChapter || verse) {
+  if (currentView !== 'reader' || book !== currentBook || chapter !== currentChapter || verse) {
     hideLanding();
     navigate(book, chapter, verse);
   }
