@@ -35,7 +35,7 @@ The pipeline:
   4. Pass ``source_atu_lines_with_tokens`` (list-of-lists) +
      book_osis + chapter + ENGLISH verse number to
      ``align_verse(...)``. Receive ``list[str]`` — one KJV verbatim line
-     per Hebrew cola.
+     per Hebrew cola. ``keep_order=True`` keeps the KJV word order from line to line.
   5. Write to ``data/text-files/v2/eng-kjv/<NN-book>/<book>-<NN>.txt``
      (verse marker, one English line per Hebrew cola, blank line separator).
 
@@ -375,7 +375,7 @@ def render_verse(
         )
 
     try:
-        out = align_verse(book_osis, eng_ch, eng_vs, source_lines, METAV_DIR)
+        out = align_verse(book_osis, eng_ch, eng_vs, source_lines, METAV_DIR, keep_order=True)
     except KeyError as e:
         diagnostics.setdefault("align_errors", []).append(str(e))
         return [EMPTY_COLA_PLACEHOLDER for _ in cola_lines]
