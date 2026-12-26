@@ -1752,7 +1752,7 @@
 <div class="landing" id="landing">
   <div class="landing-title">Hebrew Bible<br><span class="landing-title-sub">Colometric Reading Edition</span></div>
   <p class="landing-tagline">The text as it was meant to be heard.</p>
-  <p class="landing-desc">A colometric reading edition of the Hebrew Bible. Each line is a self-contained atomic thought-unit &mdash; shaped by editorial judgment on three forces: generative (one proposition, five structural patterns), subtractive (Hebrew syntax and formula integrity), and diagnostic (single image as tiebreaker). The te'amim &mdash; the Masoretic cantillation accents, roughly a thousand years old &mdash; supplied the first draft of the line breaks. The lines have since been revised by sense and syntax, and the accents no longer decide where a line ends.</p>
+  <p class="landing-desc">The Hebrew Bible in short lines, one thought to a line, with transliteration, a word-by-word gloss and the King James English. The first draft followed the Masoretic accents. The breaks were then revised for sense and syntax. Help describes how the lines are made.</p>
   <div class="landing-books-label">Select a book</div>
   <div class="landing-books" id="landing-books"></div>
 </div>
@@ -3070,30 +3070,31 @@ function buildWildcardRegex(query) {
   };
 }
 
-// --- Word splitting (strips Greek punctuation for word-position matching) ---
+// --- Word splitting for search and proximity matching ---
 
 function getWords(text) {
-  // Strip punctuation but keep Greek letters and spaces
-  return text.replace(/[^\p{L}\p{N}\s]/gu, '').split(/\s+/).filter(w => w.length > 0);
+  // The index puts a space after maqqef. Readers often type the pair
+  // without that space. English hyphens and apostrophes stay within a word.
+  return text.replace(/\u05be/g, ' ').replace(/[^\p{L}\p{N}\s]/gu, '')
+    .split(/\s+/).filter(Boolean);
 }
 
 // --- Term matching helpers (diacritic-stripped) ---
 
-function termWordPositions(term, words) {
+function termWordPositions(term, words, parts = getWords(stripDiacritics(term))) {
   const positions = [];
-  if (term.startsWith('"')) {
-    const phrase = getWords(stripDiacritics(term.slice(1, -1)));
-    if (!phrase.length) return positions;
-    for (let i = 0; i <= words.length - phrase.length; i++) {
-      if (phrase.every((word, j) => words[i + j] === word)) {
+  if (!parts.length) return positions;
+  if (term.startsWith('"') || parts.length > 1) {
+    for (let i = 0; i <= words.length - parts.length; i++) {
+      if (parts.every((word, j) => words[i + j] === word)) {
         // Either end of a phrase may be next to the other operand.
-        for (let j = 0; j < phrase.length; j++) positions.push(i + j);
+        for (let j = 0; j < parts.length; j++) positions.push(i + j);
       }
     }
     return positions;
   }
 
-  const stripped = stripDiacritics(term);
+  const stripped = parts[0];
   const expansion = expandLemma(stripped);
   const forms = expansion ? expansion.forms : [stripped];
   for (let i = 0; i < words.length; i++) {
@@ -3116,10 +3117,6 @@ function nearMatchSets(left, right, distance, words) {
     }
   }
   return hits.size ? Array.from(hits) : null;
-}
-
-function termMatchesVerse(term, verseTextStripped) {
-  return termWordPositions(term, getWords(verseTextStripped)).length > 0;
 }
 
 // --- Recursive descent Boolean query parser ---
@@ -3172,7 +3169,8 @@ function parseBooleanQuery(query) {
       pos++;
     }
     const inner = parseTerm();
-    return negate ? words => inner(words) === null ? [] : null : inner;
+    if (!negate) return inner;
+    return words => inner(words) === null ? [] : null;
   }
 
   function parseTerm() {
@@ -3187,18 +3185,29 @@ function parseBooleanQuery(query) {
       valid = false;
       return () => null;
     }
-    const text = token.startsWith('"') ? token.slice(1, -1) : token;
-    highlightTerms.push(stripDiacritics(text));
+    const text = stripDiacritics(token.startsWith('"') ? token.slice(1, -1) : token);
+    const parts = getWords(text);
+    // A quoted phrase cannot straddle the join between the two versions.
+    if (!parts.length || (/[\u0590-\u05ff]/.test(text) && /[a-z]/.test(text))) {
+      valid = false;
+      return () => null;
+    }
+    highlightTerms.push(text);
     return words => {
-      const positions = termWordPositions(token, words);
+      const positions = termWordPositions(token, words, parts);
       return positions.length ? positions : null;
     };
   }
 
   const evaluate = parseOr();
   // An unfinished expression, even under NOT, cannot match a verse.
-  if (!valid || pos !== tokens.length) return { matcher: () => false, highlightTerms: [] };
-  return { matcher: text => evaluate(getWords(text)) !== null, highlightTerms };
+  if (!valid || pos !== tokens.length) {
+    return { matcher: () => false, positions: () => null, highlightTerms: [] };
+  }
+  // positions(text): null if the text fails, otherwise the places (among
+  // getWords(text)) of the words that made it match; none for a bare NOT.
+  const positions = text => evaluate(getWords(text));
+  return { matcher: text => positions(text) !== null, positions, highlightTerms };
 }
 
 // --- Main search function ---
@@ -3258,7 +3267,7 @@ function performSearch(query) {
   const isWildcard = hasWildcards(query);
   const isBoolean = !isWildcard && hasBooleanOps(query);
   const isExact = !isWildcard && /^".*"$/.test(query.trim());
-  let boolMatcher = null;
+  let boolPositions = null;
   let wildcardData = null;
   const lemmaExpansions = []; // track expansions for UI indicator
 
@@ -3271,7 +3280,7 @@ function performSearch(query) {
     lastSearchTerms = wildcardData.literalTerms;
   } else if (isBoolean) {
     const parsed = parseBooleanQuery(query);
-    boolMatcher = parsed.matcher;
+    boolPositions = parsed.positions;
     lastSearchTerms = parsed.highlightTerms;
     // Expand highlight terms via lemma index
     const expandedTerms = [];
@@ -3322,13 +3331,9 @@ function performSearch(query) {
   // side that actually hit. (Supersedes the prior script-detect single-layer
   // gate — Stan 2026-05-16; additive, no behavior removed.)
   const corpusAllowed = getCorpusAllowedBooks();
-  // Restrict Boolean evaluation to the requested script. Otherwise NOT
-  // matches every verse through the unrelated translation.
-  const searchHebrew = !boolMatcher || /[\u0590-\u05ff]/.test(query);
-  const searchEnglish = !boolMatcher || !searchHebrew;
-  // A query in both languages is tested on both texts of the verse together:
-  // each word can only be found in the text of its own language.
-  const isMixed = !!boolMatcher && searchHebrew && lastSearchTerms.some(t => /[a-z]/.test(t));
+  // A Boolean query is tested on both texts of the verse together: each word
+  // can only be found in the text of its own language.
+  const queryHasHebrew = /[\u0590-\u05ff]/.test(query);
   const exactPhrase = isExact ? stripDiacritics(query.trim().slice(1, -1)) : '';
   const enQueryWords = query.trim().toLowerCase().split(/\s+/).filter(w => w.length > 0);
 
@@ -3336,18 +3341,30 @@ function performSearch(query) {
     // Corpus filter: skip books not in any active filter group
     if (corpusAllowed && !corpusAllowed.has(entry.book)) continue;
 
-    let matchedHe = false;
+    let matchedHe = false, matchedEn = false;
+    // Places of the words that matched, where the search is by whole words.
+    let hitsHe = null, hitsEn = null;
 
     if (wildcardData) {
       matchedHe = wildcardData.regex.test(getWords(entry.textStripped).join(' '));
-    } else if (boolMatcher) {
-      matchedHe = searchHebrew && boolMatcher(isMixed ? entry.textStripped + ' ' + entry.enTextLower : entry.textStripped);
+    } else if (boolPositions) {
+      const places = boolPositions(entry.textStripped + ' ' + entry.enTextLower);
+      if (places) {
+        const count = getWords(entry.textStripped).length;
+        hitsHe = new Set(places.filter(i => i < count));
+        hitsEn = new Set(places.filter(i => i >= count).map(i => i - count));
+        // Show each text that has a word that matched. If only NOT was asked,
+        // there is none: show the text of the language of the query.
+        matchedHe = hitsHe.size > 0 || (!places.length && queryHasHebrew);
+        matchedEn = hitsEn.size > 0 || (!places.length && !queryHasHebrew);
+      }
     } else if (isExact) {
       matchedHe = !!exactPhrase && entry.textStripped.includes(exactPhrase);
     } else {
       // All terms must appear (implicit AND for multi-word)
       // Each original term must have at least one form match
       matchedHe = true;
+      hitsHe = new Set();
       const verseWords = getWords(entry.textStripped);
       const rawWords = query.trim().split(/\s+/).filter(w => w.length > 0);
       for (const w of rawWords) {
@@ -3355,32 +3372,19 @@ function performSearch(query) {
         const exp = expandLemma(stripped);
         const formsToMatch = exp ? exp.forms : [stripped];
         let found = false;
-        for (const vw of verseWords) {
-          for (const form of formsToMatch) {
-            if (vw === form) { found = true; break; }
-          }
-          if (found) break;
-        }
+        verseWords.forEach((vw, i) => {
+          if (formsToMatch.includes(vw)) { found = true; hitsHe.add(i); }
+        });
         if (!found) { matchedHe = false; break; }
       }
     }
 
     // Plain English searches retain their substring behavior.
-    let matchedEn = false;
-    if (searchEnglish && entry.enText && enQueryWords.length > 0) {
+    if (!boolPositions && entry.enText && enQueryWords.length > 0) {
       const english = entry.enTextLower.replace(/(?:^| )\u2014(?= |$)/g, '').trim();
       if (wildcardData) matchedEn = wildcardData.regex.test(getWords(english).join(' '));
-      else if (boolMatcher) matchedEn = boolMatcher(english);
       else if (isExact) matchedEn = !!exactPhrase && english.includes(exactPhrase);
       else matchedEn = enQueryWords.every(w => english.includes(w));
-    }
-
-    // A verse found by a query in both languages shows each text that has a
-    // searched word, and the Hebrew if neither has one (only NOT was asked).
-    if (isMixed && matchedHe) {
-      const has = (text, term) => term.includes(' ') ? text.includes(term) : termMatchesVerse(term, text);
-      matchedEn = lastSearchTerms.some(t => has(entry.enTextLower, t));
-      matchedHe = !matchedEn || lastSearchTerms.some(t => has(entry.textStripped, t));
     }
 
     if (matchedHe || matchedEn) {
@@ -3388,6 +3392,8 @@ function performSearch(query) {
       // hitting side. Hebrew is the primary layer when both match.
       entry._matchHe = matchedHe;
       entry._matchEn = matchedEn;
+      entry._hitsHe = hitsHe;
+      entry._hitsEn = hitsEn;
       hits.push(entry);
     }
   }
@@ -3578,12 +3584,13 @@ function renderFilteredResults() {
 
     card.appendChild(refDiv);
     // Show each text that matched, the Hebrew first.
-    for (const text of [entry._matchHe && entry.text, entry._matchEn && entry.enText]) {
+    for (const [text, hits] of [[entry._matchHe && entry.text, entry._hitsHe],
+                                [entry._matchEn && entry.enText, entry._hitsEn]]) {
       if (!text) continue;
       const textDiv = document.createElement('div');
       textDiv.className = 'search-result-text';
       textDiv.dir = 'auto';                  // Hebrew runs from the right edge
-      textDiv.innerHTML = highlightSearchResult(text, lastSearchTerms);
+      textDiv.innerHTML = hits ? highlightWords(text, hits) : highlightSearchResult(text, lastSearchTerms);
       card.appendChild(textDiv);
     }
 
@@ -3607,6 +3614,16 @@ function renderFilteredResults() {
 }
 
 // --- Highlight matching terms in verse text ---
+
+// Marks whole words by their place among getWords(text).
+function highlightWords(originalText, hits) {
+  let place = 0;
+  return originalText.split(/(\s+)/).map(part => {
+    let hit = false;
+    for (const word of getWords(stripDiacritics(part))) hit = hits.has(place++) || hit;
+    return hit ? '<mark>' + escapeHtml(part) + '</mark>' : escapeHtml(part);
+  }).join('');
+}
 
 function highlightSearchResult(originalText, terms) {
   if (!terms || terms.length === 0) return escapeHtml(originalText);

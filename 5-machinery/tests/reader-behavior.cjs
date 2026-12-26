@@ -23,7 +23,7 @@ function reader() {
   for (const name of ['navigate','chapterUrl','chapterCacheKey','fetchChapterHtml',
     'applyAidStateToNewChapter','loadChapter','stripDiacritics','escapeHtml','hasBooleanOps',
     'hasWildcards','buildWildcardRegex','getWords','termWordPositions','nearMatchSets',
-    'termMatchesVerse','parseBooleanQuery','performSearch','highlightSearchResult']) {
+    'parseBooleanQuery','performSearch','highlightWords','highlightSearchResult']) {
     const match = html.match(new RegExp('^(?:async )?function '+name+'[(][^]*?^}', 'm'));
     assert.ok(match, name);
     vm.runInContext(match[0], ctx);
@@ -79,7 +79,28 @@ test('a search in both languages shows the text that has the word', () => {
   assert.deepEqual(sides('ברא AND created'), [[1,true,true]]);
   assert.deepEqual(sides('"ברא אלהים" AND "god created"'), [[1,true,true]]);
   assert.deepEqual(sides('NOT ברא AND NOT created'), [[2,true,false]]);
+  // A word under NOT, or in a branch that failed, earns no place on the card.
+  assert.deepEqual(sides('ברא OR NOT created'), [[1,true,false],[2,true,false]]);
+  assert.deepEqual(sides('NOT ברא OR created'), [[1,false,true],[2,true,false]]);
+  assert.deepEqual(sides('(ברא AND absentword) OR created'), [[1,false,true]]);
 });
+test('Boolean terms and verse words use the same punctuation rules', () => {
+  const {ctx} = reader();
+  const matches = q => ctx.parseBooleanQuery(q).matcher("lord, god tubal-cain father's house");
+  assert.equal(matches("father's AND house"), true);
+  assert.equal(matches("father’s NEAR1 house"), true);
+  assert.equal(matches('Tubal-cain AND house'), true);
+  assert.equal(matches('lord, AND god'), true);
+  assert.equal(matches('cain AND house'), false);
+  assert.equal(matches('NOT ,'), false);
+  ctx.performSearch('על־פני AND תהום');
+  assert.deepEqual(Array.from(ctx.lastHits, h => h.verse), [2]);
+  const pair = ctx.parseBooleanQuery('על־פני NEAR1 תהום').matcher;
+  assert.equal(pair('על־פני תהום'), true);
+  assert.equal(pair('על־ פני תהום'), true);
+  assert.equal(pair('על דבר פני תהום'), false);
+});
+
 test('implicit and explicit AND consume the entire expression', () => {
   const {ctx} = reader();
   const matches = q => ctx.parseBooleanQuery(q).matcher('god created light');
@@ -101,8 +122,11 @@ test('NEAR uses only positive positions from successful operands', () => {
   assert.equal(matches('God NEAR3 NOT darkness'), false);
   assert.equal(matches('(אלהים OR created) NEAR1 God'), true);
   assert.equal(matches('אלהים NEAR100 God'), false);
+  assert.equal(matches('"אלהים god" AND created'), false);
   assert.equal(matches('"god created" NEAR1 the'), true);
   assert.equal(matches('(god NEAR1 created) NEAR1 earth'), false);
+  assert.equal(ctx.parseBooleanQuery('(god NEAR1 created) NEAR1 earth')
+    .matcher('god created the heaven and god earth'), false);
 });
 
 test('invalid Boolean queries cannot silently broaden a search', () => {
@@ -113,6 +137,22 @@ test('invalid Boolean queries cannot silently broaden a search', () => {
   }
 });
 
+test('only the words that matched are marked', () => {
+  const {ctx} = reader();
+  const marks = (query, side) => {
+    ctx.performSearch(query);
+    const hit = ctx.lastHits[0], text = side === 'he' ? hit.text : hit.enText;
+    const html = ctx.highlightWords(text, side === 'he' ? hit._hitsHe : hit._hitsEn);
+    assert.equal(html.replace(/<\/?mark>/g, ''), text);
+    return Array.from(html.matchAll(/<mark>(.*?)<\/mark>/g), m => ctx.getWords(ctx.stripDiacritics(m[1]))[0]);
+  };
+  assert.deepEqual(marks('ברא', 'he'), ['ברא']);
+  assert.deepEqual(marks('ברא AND created', 'he'), ['ברא']);
+  assert.deepEqual(marks('ברא AND created', 'en'), ['created']);
+  assert.deepEqual(marks('NOT darkness', 'en'), []);
+  assert.deepEqual(marks('"god created" NEAR2 heaven', 'en'), ['created','heaven']);
+  assert.deepEqual(marks('"god created" NEAR2 the', 'en'), ['the','god','created','the']);
+});
 test('unpointed query marks the full pointed word', () => {
   const {ctx} = reader();
   const word = chapter[0][3].split(' ')[0];
