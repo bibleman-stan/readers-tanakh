@@ -19,8 +19,12 @@ clause membership equals the set of all 90,704 clause-atom starts.
 In the mapped verses, showing resumptions adds 2,191 lines across 2,016
 verses. The first-opening table remains available for analysis.
 
-The Hebrew words keep their original text and order. Where a supplied
-division falls after a maqqef, it stays there. Every verse starts on a
+The Hebrew words keep their original text and order. After a maqqef, a
+gold rule marks a supplied division at its exact position within the
+joined group. Count Hebrew rows plus `.division-mark` elements to verify
+the source openings. Select `.he span` to count words, including the
+ones inside a `bdi` wrapper. There are 483 such clause boundaries in
+466 verses and 58 sentence boundaries in 57 verses. Every verse starts on a
 new line even when the underlying sentence continues. The other languages
 are shown as verse-level aids. The KJV keeps its word order and Modern
 markup. Dash-only placeholders for empty individual rows disappear in

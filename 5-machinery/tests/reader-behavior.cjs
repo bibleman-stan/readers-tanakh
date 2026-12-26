@@ -27,6 +27,34 @@ test('line views count Hebrew spans and reject unsafe starts without repairing t
   }
 });
 
+test('every opening is a line or a marker at the same word after maqqef', () => {
+  const ctx = vm.createContext({});
+  for (const name of ['divideHebrew', 'layoutHebrew']) {
+    vm.runInContext(html.match(new RegExp('^function '+name+'[(][^]*?^}', 'm'))[0], ctx);
+  }
+  const index = require('../../data/search_index.json');
+  const tables = index.bookIds.map(book => require('../../data/layers/'+book+'.json'));
+  const totals = {clause_atom: 0, sentence: 0, half_verse: 0, atnah: 0};
+  for (const [book, c, v, text] of index.v) {
+    const words = text.split(' ').map((textContent, i) => ({textContent, n:i+1}));
+    for (const name of Object.keys(totals)) {
+      const ref = c+':'+v;
+      const starts = tables[book][name][ref];
+      if (!starts) continue;
+      const {lines, marks} = ctx.layoutHebrew(words, starts);
+      const actual = Array.from(lines, line => line[0].n);
+      for (const word of marks) {
+        assert.ok(words[word.n-2].textContent.endsWith('־'));
+        actual.push(word.n);
+      }
+      assert.deepEqual(actual.sort((a,b) => a-b), starts, index.bookIds[book]+' '+ref+' '+name);
+      assert.deepEqual(Array.from(lines.flat()), words);
+      totals[name] += marks.size;
+    }
+  }
+  assert.deepEqual(totals, {clause_atom:483, sentence:58, half_verse:0, atnah:0});
+});
+
 test('a saved line view survives reload and an obsolete value defaults to Reader', () => {
   const storage = new Map();
   const noop = () => {};

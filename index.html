@@ -571,6 +571,12 @@
   #division-note { text-align: center; padding: 0 8px; }
   #division-note:empty, .division-bar [hidden] { display: none; }
   .verse-aids { margin-top: 6px; }
+  .maqqef-group { white-space: nowrap; }
+  .division-mark {
+    border-inline-start: 2px solid var(--layer-inter);
+    margin-inline-start: 0.09em;
+    padding-inline-start: 0.09em;
+  }
   .pill {
     background: rgba(124, 175, 194, 0.08);
     color: var(--text);
@@ -1719,7 +1725,8 @@
     <h2>Choosing lines</h2>
     <p>Choose Reader for the original lines and their interlinear rows. Choose Verses to keep each Hebrew verse together. In every view except Reader, the selected reading aids appear together below each verse. Turn on Heb to see the line breaks.</p>
     <p>Half-verses, Clauses and Sentences follow the <a href="https://github.com/ETCBC/bhsa">ETCBC Hebrew Bible database (BHSA 2021)</a>, adapted to this text under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Verses always start on a new line, even when a sentence continues.</p>
-    <p>In the Clauses view, each uninterrupted part of a clause gets its own line. The ETCBC calls these parts clause atoms. In Genesis 2:22, “into a woman” resumes the Hebrew clause that began with “built” after the words “which he took from the man.” A line can end with the Hebrew joining mark (maqqef).</p>
+    <p>In the Clauses view, a new line begins where a clause starts or resumes after an interruption. The ETCBC calls these parts clause atoms. In Genesis 2:22, “into a woman” resumes the Hebrew clause that began with “built” after the words “which he took from the man.”</p>
+    <p>When a clause or sentence begins between words joined by a maqqef (־), a short gold vertical line marks the division. The joined words stay together.</p>
     <p>Atnah divides the verse after the word carrying that accent. A verse without it stays together. Where a division is unavailable, the verse retains the Reader lines. This browser remembers your choice of lines.</p>
     <h2>What Are Sense-Lines?</h2>
     <p>In the Reader view, each line aims to carry one thought that can be read aloud and understood as a unit.</p>
@@ -2220,10 +2227,28 @@ function divideHebrew(words, starts) {
     words.slice(n - 1, (starts[i + 1] ?? words.length + 1) - 1));
 }
 
+// Keep the source boundary at the exact word even when it cannot be
+// displayed as a new line. The visual marker adds no characters to copies.
+function layoutHebrew(words, starts) {
+  const groups = divideHebrew(words, starts);
+  if (!groups) return null;
+  const lines = [], marks = new Set();
+  for (const group of groups) {
+    const previous = lines.at(-1);
+    if (previous && previous.at(-1).textContent.endsWith('־')) {
+      marks.add(group[0]);
+      previous.push(...group);
+    } else {
+      lines.push(group);
+    }
+  }
+  return {lines, marks};
+}
+
 function divideVerse(verse, starts) {
   const words = [...verse.querySelectorAll('.he > span')];
-  const lines = divideHebrew(words, starts);
-  if (!lines) {
+  const layout = layoutHebrew(words, starts);
+  if (!layout) {
     const label = document.createElement('span');
     label.className = 'division-fallback';
     label.textContent = 'Reader lines · selected division unavailable';
@@ -2231,15 +2256,32 @@ function divideVerse(verse, starts) {
     return false;
   }
   const content = document.createDocumentFragment();
-  for (const group of lines) {
+  for (const group of layout.lines) {
     const line = document.createElement('span');
     line.className = 'line';
     const hebrew = document.createElement('span');
     hebrew.className = 'he';
     hebrew.lang = 'he';
-    for (const word of group) {
-      if (hebrew.lastChild && !hebrew.lastChild.textContent.endsWith('־')) hebrew.append(' ');
-      hebrew.append(word);
+    for (let i = 0; i < group.length;) {
+      const start = i++;
+      while (i < group.length && group[i - 1].textContent.endsWith('־')) i++;
+      if (start) hebrew.append(' ');
+      const run = group.slice(start, i);
+      if (run.some(word => layout.marks.has(word))) {
+        const joined = document.createElement('bdi');
+        joined.dir = 'rtl';
+        joined.className = 'maqqef-group';
+        for (const word of run) {
+          if (layout.marks.has(word)) {
+            word.classList.add('division-mark');
+            word.title = 'Division within words joined by maqqef';
+          }
+          joined.append(word);
+        }
+        hebrew.append(joined);
+      } else {
+        hebrew.append(...run);
+      }
     }
     line.append(hebrew);
     content.append(line);
