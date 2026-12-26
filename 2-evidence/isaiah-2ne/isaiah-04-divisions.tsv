@@ -1,0 +1,78 @@
+hebrew_verse	hebrew_word_no	hebrew_word_before	hebrew_word_after	witness	kind	accent_grade	bhsa_sentence_ends	kjv_verse	kjv_before	kjv_after	kjv_n_before	kjv_n_after	supplied_between	english_position	why_unclear
+4:1	3	נָשִׁ֜ים	בְּאִ֣ישׁ	accent	geresh	4		4:1						unclear	in English "in that day" (after the division in Hebrew) comes before "seven women shall take hold" (before it)
+4:1	5	אֶחָ֗ד	בַּיֹּ֤ום	accent	revia	3		4:1						unclear	in English "in that day" (after the division in Hebrew) comes before "seven women shall take hold of one man" (before it)
+4:1	7	הַהוּא֙	לֵאמֹ֔ר	clause	clause WQtX: finite or imperative verb		no	4:1	of one man	saying We will	12	13		clear	
+4:1	7	הַהוּא֙	לֵאמֹ֔ר	accent	pashta	3		4:1	of one man	saying We will	12	13		clear	
+4:1	8	לֵאמֹ֔ר	לַחְמֵ֣נוּ	clause	clause InfC: infinitive construct, adjunct		yes	4:1	one man saying	We will eat	13	14		clear	
+4:1	8	לֵאמֹ֔ר	לַחְמֵ֣נוּ	accent	zaqef qatan	2		4:1	one man saying	We will eat	13	14		clear	
+4:1	10	נֹאכֵ֔ל	וְשִׂמְלָתֵ֖נוּ	clause	clause xYq0: finite or imperative verb		yes	4:1	our own bread	and wear our	19	20		clear	
+4:1	10	נֹאכֵ֔ל	וְשִׂמְלָתֵ֖נוּ	accent	zaqef qatan	2		4:1	our own bread	and wear our	19	20		clear	
+4:1	11	וְשִׂמְלָתֵ֖נוּ	נִלְבָּ֑שׁ	accent	tifha	2		4:1						unclear	in English "wear" (after the division in Hebrew) comes before "our own apparel" (before it)
+4:1	12	נִלְבָּ֑שׁ	רַ֗ק	clause	clause WxY0: finite or imperative verb		yes	4:1	our own apparel	only let us	24	25		clear	
+4:1	12	נִלְבָּ֑שׁ	רַ֗ק	accent	atnah	1		4:1	our own apparel	only let us	24	25		clear	
+4:1	13	רַ֗ק	יִקָּרֵ֤א	accent	revia	3		4:1	own apparel only	let us be	25	26		clear	
+4:1	15	שִׁמְךָ֙	עָלֵ֔ינוּ	accent	pashta	3		4:1						unclear	in English "us" (after the division in Hebrew) comes before "be called by thy name" (before it)
+4:1	16	עָלֵ֔ינוּ	אֱסֹ֖ף	clause	clause xYqX: finite or imperative verb		yes	4:1	by thy name	to take away	32	33		clear	
+4:1	16	עָלֵ֔ינוּ	אֱסֹ֖ף	accent	zaqef qatan	2		4:1	by thy name	to take away	32	33		clear	
+4:1	17	אֱסֹ֖ף	חֶרְפָּתֵֽנוּ	accent	tifha	2		4:1	to take away	our reproach	35	36		clear	
+4:1	18	חֶרְפָּתֵֽנוּ		clause	clause ZIm0: finite or imperative verb		yes	4:1	away our reproach		37			verse end	
+4:1	18	חֶרְפָּתֵֽנוּ		accent	silluq	1		4:1	away our reproach		37			verse end	
+4:2	2	הַה֗וּא	יִֽהְיֶה֙	accent	revia	3		4:2	In that day	shall the branch	3	4		clear	
+4:2	3	יִֽהְיֶה֙	צֶ֣מַח	accent	pashta	3		4:2						unclear	in English "the branch of the LORD" (after the division in Hebrew) comes before "be" (before it)
+4:2	5	יְהוָ֔ה	לִצְבִ֖י	accent	zaqef qatan	2		4:2	the LORD be	beautiful and glorious	10	11		clear	
+4:2	6	לִצְבִ֖י	וּלְכָבֹ֑וד	accent	tifha	2		4:2	LORD be beautiful	and glorious and	11	12		clear	
+4:2	7	וּלְכָבֹ֑וד	וּפְרִ֤י	clause	clause xYqX: finite or imperative verb		no	4:2	beautiful and glorious	and the fruit	13	14		clear	
+4:2	7	וּלְכָבֹ֑וד	וּפְרִ֤י	accent	atnah	1		4:2	beautiful and glorious	and the fruit	13	14		clear	
+4:2	9	הָאָ֨רֶץ֙	לְגָאֹ֣ון	accent	pashta	3		4:2	of the earth	excellent and comely	19	22	shall be	clear, but for supplied words	
+4:2	11	וּלְתִפְאֶ֔רֶת	לִפְלֵיטַ֖ת	accent	zaqef qatan	2		4:2	excellent and comely	for them that	24	25		clear	
+4:2	12	לִפְלֵיטַ֖ת	יִשְׂרָאֵֽל	accent	tifha	2		4:2	that are escaped	of Israel	29	30		clear	
+4:2	13	יִשְׂרָאֵֽל		clause	clause Ellp: verb left out (ellipsis)		yes	4:2	escaped of Israel		31			verse end	
+4:2	13	יִשְׂרָאֵֽל		accent	silluq	1		4:2	escaped of Israel		31			verse end	
+4:3	1	וְהָיָ֣ה	הַנִּשְׁאָ֣ר	clause	clause WQt0: finite or imperative verb		yes	4:3	come to pass	left in Zion	6	11	that he that is	clear, but for supplied words	
+4:3	1	וְהָיָ֣ה	הַנִּשְׁאָ֣ר	accent	munah with a stroke (legarmeh, or munah and paseq)	4		4:3	come to pass	left in Zion	6	11	that he that is	clear, but for supplied words	
+4:3	3	בְּצִיֹּ֗ון	וְהַנֹּותָר֙	clause	clause CPen: casus pendens		no	4:3	left in Zion	and he that	13	14		clear	
+4:3	3	בְּצִיֹּ֗ון	וְהַנֹּותָר֙	accent	revia	3		4:3	left in Zion	and he that	13	14		clear	
+4:3	4	וְהַנֹּותָר֙	בִּיר֣וּשָׁלִַ֔ם	accent	pashta	3		4:3	he that remaineth	in Jerusalem shall	17	18		clear	
+4:3	5	בִּיר֣וּשָׁלִַ֔ם	קָדֹ֖ושׁ	clause	clause Ptcp: participle, coordinate with the one before		no	4:3	remaineth in Jerusalem	shall be called	19	20		clear	
+4:3	5	בִּיר֣וּשָׁלִַ֔ם	קָדֹ֖ושׁ	accent	zaqef qatan	2		4:3	remaineth in Jerusalem	shall be called	19	20		clear	
+4:3	6	קָדֹ֖ושׁ	יֵאָ֣מֶר	clause	clause AjCl: adjective, subject		no	4:3						unclear	in English "shall be called" (after the division in Hebrew) comes before "holy" (before it)
+4:3	6	קָדֹ֖ושׁ	יֵאָ֣מֶר	accent	tifha	2		4:3						unclear	in English "shall be called" (after the division in Hebrew) comes before "holy" (before it)
+4:3	8	לֹ֑ו	כָּל	accent	atnah	1		4:3						unclear	the Hebrew word before the division has no English word
+4:3	9	כָּל	הַכָּת֥וּב	clause	clause XYqt: finite or imperative verb, resumes an earlier word		no	4:3	even every one	that is written	26	27		clear	
+4:3	11	לַחַיִּ֖ים	בִּירוּשָׁלִָֽם	accent	tifha	2		4:3	among the living	in Jerusalem	32	33		clear	
+4:3	12	בִּירוּשָׁלִָֽם		clause	clause Ptcp: participle, governed by the noun before		yes	4:3	living in Jerusalem		34			verse end	
+4:3	12	בִּירוּשָׁלִָֽם		accent	silluq	1		4:3	living in Jerusalem		34			verse end	
+4:4	1	אִ֣ם	רָחַ֣ץ	accent	munah with a stroke (legarmeh, or munah and paseq)	4		4:4	When	the Lord shall	1	2		clear	
+4:4	3	אֲדֹנָ֗י	אֵ֚ת	accent	revia	3		4:4	have washed away	the filth of	7	8		clear	
+4:4	4	אֵ֚ת	צֹאַ֣ת	accent	yetiv	3		4:4						unclear	the Hebrew word before the division has no English word
+4:4	7	צִיֹּ֔ון	וְאֶת	clause	clause xQtX: finite or imperative verb		yes	4:4	daughters of Zion	and shall have	14	15		clear	
+4:4	7	צִיֹּ֔ון	וְאֶת	accent	zaqef qatan	2		4:4	daughters of Zion	and shall have	14	15		clear	
+4:4	10	יְרוּשָׁלִַ֖ם	יָדִ֣יחַ	accent	tifha	2		4:4						unclear	in English "shall have purged" (after the division in Hebrew) comes before "the blood of Jerusalem" (before it)
+4:4	12	מִקִּרְבָּ֑הּ	בְּר֥וּחַ	accent	atnah	1		4:4	the midst thereof	by the spirit	26	27		clear	
+4:4	14	מִשְׁפָּ֖ט	וּבְר֥וּחַ	accent	tifha	2		4:4	spirit of judgment	and by the	31	32		clear	
+4:4	15	וּבְר֥וּחַ	בָּעֵֽר	clause	clause WxY0: finite or imperative verb		no	4:4	by the spirit	of burning	35	36		clear	
+4:4	16	בָּעֵֽר		clause	clause InfA: infinitive absolute, governed by the noun before		yes	4:4	spirit of burning		37			verse end	
+4:4	16	בָּעֵֽר		accent	silluq	1		4:4	spirit of burning		37			verse end	
+4:5	2	יְהוָ֡ה	עַל֩	accent	pazer	4		4:5	LORD will create	upon every dwelling	5	6		clear	
+4:5	7	צִיֹּ֜ון	וְעַל	accent	geresh	4		4:5	of mount Zion	and upon her	12	13		clear	
+4:5	9	מִקְרָאֶ֗הָ	עָנָ֤ן	accent	revia	3		4:5	upon her assemblies	a cloud and	16	17		clear	
+4:5	10	עָנָ֤ן	יֹומָם֙	accent	paseq, a separating stroke after a joining accent			4:5	assemblies a cloud	and smoke by	18	19		clear	
+4:5	11	יֹומָם֙	וְעָשָׁ֔ן	clause	clause WQtX: finite or imperative verb		no	4:5						unclear	in English "and smoke" (after the division in Hebrew) comes before "by day" (before it)
+4:5	11	יֹומָם֙	וְעָשָׁ֔ן	accent	pashta	3		4:5						unclear	in English "and smoke" (after the division in Hebrew) comes before "by day" (before it)
+4:5	12	וְעָשָׁ֔ן	וְנֹ֛גַהּ	accent	zaqef qatan	2		4:5	smoke by day	and the shining	22	23		clear	
+4:5	13	וְנֹ֛גַהּ	אֵ֥שׁ	accent	tevir	3		4:5	and the shining	of a flaming	25	26		clear	
+4:5	15	לֶהָבָ֖ה	לָ֑יְלָה	accent	tifha	2		4:5	a flaming fire	by night for	29	30		clear	
+4:5	16	לָ֑יְלָה	כִּ֥י	clause	clause Ellp: verb left out (ellipsis)		yes	4:5	fire by night	for upon all	31	32		clear	
+4:5	16	לָ֑יְלָה	כִּ֥י	accent	atnah	1		4:5	fire by night	for upon all	31	32		clear	
+4:5	20	כָּבֹ֖וד	חֻפָּֽה	accent	tifha	2		4:5	all the glory	a defence	36	39	shall be	clear, but for supplied words	
+4:5	21	חֻפָּֽה		clause	clause NmCl: no verb (nominal)		yes	4:5	be a defence		40			verse end	
+4:5	21	חֻפָּֽה		accent	silluq	1		4:5	be a defence		40			verse end	
+4:6	1	וְסֻכָּ֛ה	תִּהְיֶ֥ה	accent	tevir	3		4:6						unclear	in English "there shall be" (after the division in Hebrew) comes before "a tabernacle" (before it)
+4:6	4	יֹומָ֖ם	מֵחֹ֑רֶב	accent	tifha	2		4:6	in the daytime	from the heat	12	13		clear	
+4:6	5	מֵחֹ֑רֶב	וּלְמַחְסֶה֙	clause	clause WXYq: finite or imperative verb		no	4:6	from the heat	and for a	15	16		clear	
+4:6	5	מֵחֹ֑רֶב	וּלְמַחְסֶה֙	accent	atnah	1		4:6	from the heat	and for a	15	16		clear	
+4:6	6	וּלְמַחְסֶה֙	וּלְמִסְתֹּ֔ור	accent	pashta	3		4:6	place of refuge	and for a	21	22		clear	
+4:6	7	וּלְמִסְתֹּ֔ור	מִזֶּ֖רֶם	accent	zaqef qatan	2		4:6	for a covert	from storm and	25	26		clear	
+4:6	8	מִזֶּ֖רֶם	וּמִמָּטָֽר	accent	tifha	2		4:6	covert from storm	and from rain	27	28		clear	
+4:6	9	וּמִמָּטָֽר		clause	clause Ellp: verb left out (ellipsis)		yes	4:6	and from rain		30			verse end	
+4:6	9	וּמִמָּטָֽר		accent	silluq	1		4:6	and from rain		30			verse end	

@@ -1,0 +1,28 @@
+# Isaiah 3: each King James word with the number of the Hebrew word it renders.
+# Made by hand (Claude, ClTanakh, 2026-12-26). The rules are at the head of isaiah-02-match.txt.
+1 For/1 behold/2 the/3 Lord/3 the/4 LORD/4 of/5 hosts/5 doth/6 take/6 away/6 from/7 Jerusalem/7 and/8 from/8 Judah/8 the/9 stay/9 and/10 the/10 staff/10 the/11 whole/11 stay/12 of/13 bread/13 and/14 the/14 whole/14 stay/15 of/16 water/16
+2 The/1 mighty/1 man/1 and/2 the/2 man/2 of/3 war/3 the/4 judge/4 and/5 the/5 prophet/5 and/6 the/6 prudent/6 and/7 the/7 ancient/7
+3 The/1 captain/1 of/2 fifty/2 and/3 the/3 honourable/3 man/4 and/5 the/5 counsellor/5 and/6 the/6 cunning/6 artificer/7 and/8 the/8 eloquent/8 orator/9
+4 And/1 I/1 will/1 give/1 children/2 to/0 be/0 their/3 princes/3 and/4 babes/4 shall/5 rule/5 over/6 them/6
+5 And/1 the/2 people/2 shall/1 be/1 oppressed/1 every/3 one/3 by/4 another/4 and/5 every/5 one/5 by/6 his/6 neighbour/6 the/8 child/8 shall/7 behave/7 himself/7 proudly/7 against/9 the/9 ancient/9 and/10 the/10 base/10 against/11 the/11 honourable/11
+6 When/1 a/3 man/3 shall/2 take/2 hold/2 of/4 his/4 brother/4 of/5 the/5 house/5 of/6 his/6 father/6 saying/0 Thou/8 hast/8 clothing/7 be/10 thou/10 our/11 ruler/9 and/12 let/0 this/13 ruin/12 be/0 under/14 thy/15 hand/15
+7 In/2 that/3 day/2 shall/1 he/1 swear/1 saying/4 I/6 will/6 not/5 be/6 an/7 healer/7 for/8 in/8 my/8 house/8 is/0 neither/9 bread/10 nor/11 clothing/12 make/14 me/14 not/13 a/15 ruler/15 of/16 the/16 people/16
+8 For/1 Jerusalem/3 is/2 ruined/2 and/4 Judah/4 is/5 fallen/5 because/6 their/7 tongue/7 and/8 their/8 doings/8 are/0 against/9 the/10 LORD/10 to/11 provoke/11 the/12 eyes/12 of/13 his/13 glory/13
+9 The/1 shew/1 of/2 their/2 countenance/2 doth/3 witness/3 against/4 them/4 and/5 they/7 declare/7 their/5 sin/5 as/6 Sodom/6 they/9 hide/9 it/0 not/8 Woe/10 unto/11 their/11 soul/11 for/12 they/13 have/13 rewarded/13 evil/15 unto/14 themselves/14
+10 Say/1 ye/1 to/2 the/2 righteous/2 that/3 it/0 shall/0 be/0 well/4 with/0 him/0 for/5 they/8 shall/8 eat/8 the/6 fruit/6 of/7 their/7 doings/7
+11 Woe/1 unto/2 the/2 wicked/2 it/0 shall/0 be/0 ill/3 with/0 him/0 for/4 the/5 reward/5 of/6 his/6 hands/6 shall/7 be/7 given/7 him/8
+12 As/0 for/0 my/1 people/1 children/3 are/0 their/2 oppressors/2 and/4 women/4 rule/5 over/6 them/6 O/7 my/7 people/7 they/8 which/8 lead/8 thee/8 cause/9 thee/0 to/9 err/9 and/10 destroy/12 the/10 way/10 of/11 thy/11 paths/11
+13 The/3 LORD/3 standeth/1 up/1 to/2 plead/2 and/4 standeth/4 to/5 judge/5 the/6 people/6
+14 The/1 LORD/1 will/3 enter/3 into/2 judgment/2 with/4 the/5 ancients/5 of/6 his/6 people/6 and/7 the/7 princes/7 thereof/7 for/8 ye/8 have/9 eaten/9 up/9 the/10 vineyard/10 the/11 spoil/11 of/12 the/12 poor/12 is/0 in/13 your/13 houses/13
+15 What/1 mean/1 ye/1 that/0 ye/2 beat/2 my/3 people/3 to/2 pieces/2 and/4 grind/6 the/4 faces/4 of/5 the/5 poor/5 saith/7 the/8 Lord/8 GOD/9 of/10 hosts/10
+16 Moreover/1 the/2 LORD/2 saith/1 Because/3+4 the/6 daughters/6 of/7 Zion/7 are/5 haughty/5 and/8 walk/8 with/9 stretched/9 forth/9 necks/10 and/11 wanton/11 eyes/12 walking/13 and/14 mincing/14 as/0 they/15 go/15 and/16 making/17 a/17 tinkling/17 with/16 their/16 feet/16
+17 Therefore/1 the/2 Lord/2 will/1 smite/1 with/1 a/1 scab/1 the/3 crown/3 of/3 the/3 head/3 of/4 the/4 daughters/4 of/5 Zion/5 and/6 the/6 LORD/6 will/8 discover/8 their/7 secret/7 parts/7
+18 In/1 that/2 day/1 the/4 Lord/4 will/3 take/3 away/3 the/6 bravery/6 of/7 their/0 tinkling/7 ornaments/7 about/0 their/0 feet/0 and/8 their/0 cauls/8 and/9 their/0 round/9 tires/9 like/9 the/9 moon/9
+19 The/1 chains/1 and/2 the/2 bracelets/2 and/3 the/3 mufflers/3
+20 The/1 bonnets/1 and/2 the/2 ornaments/2 of/2 the/2 legs/2 and/3 the/3 headbands/3 and/4 the/4 tablets/4+5 and/6 the/6 earrings/6
+21 The/1 rings/1 and/2 nose/3 jewels/2
+22 The/1 changeable/1 suits/1 of/1 apparel/1 and/2 the/2 mantles/2 and/3 the/3 wimples/3 and/4 the/4 crisping/4 pins/4
+23 The/1 glasses/1 and/2 the/2 fine/2 linen/2 and/3 the/3 hoods/3 and/4 the/4 vails/4
+24 And/1 it/1 shall/1 come/1 to/1 pass/1 that/0 instead/2 of/2 sweet/3 smell/3 there/5 shall/5 be/5 stink/4 and/6 instead/6 of/6 a/7 girdle/7 a/8 rent/8 and/9 instead/9 of/9 well/10 set/10 hair/11 baldness/12 and/13 instead/13 of/13 a/14 stomacher/14 a/15 girding/15 of/16 sackcloth/16 and/0 burning/17 instead/18 of/18 beauty/19
+25 Thy/1 men/1 shall/3 fall/3 by/2 the/2 sword/2 and/4 thy/4 mighty/4 in/5 the/5 war/5
+26 And/1 her/3 gates/3 shall/1 lament/1 and/2 mourn/2 and/4 she/4 being/0 desolate/4 shall/6 sit/6 upon/5 the/5 ground/5

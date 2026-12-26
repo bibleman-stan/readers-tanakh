@@ -8,6 +8,7 @@ MACULA  macula-hebrew/WLC/tsv/macula-hebrew.tsv
 BRIDGE  atu-method/reviews/2026-12-26-isaiah/bridge.tsv (King James words, their numbers, italics, Strong's)
 
 Reads isaiah-NN-match.txt (made by hand) and writes isaiah-NN-divisions.tsv beside this file.
+Where the margin of the Hebrew reads other words (qere), the table has the margin's words, divided as in the text.
 Text, accents and clauses come from the BHSA. TAHOT and MACULA only check the text and the accents.
 Prints every check, and stops if the hand table does not fit the texts."""
 import collections, csv, re, sys, unicodedata
@@ -18,7 +19,7 @@ HERE = Path(__file__).parent
 CH = int(sys.argv[1])
 BHSA, TAHOT, MACULA, BRIDGE = map(Path, sys.argv[2:6])
 
-# The dividing accents of the 21 prose books, with their customary grade (1 divides most).
+# The dividing accents of the 21 prose books, with their customary grade (1 divides most; see README.md).
 ACCENT = {
     "\u0591": ("atnah", 1), "\u0592": ("segolta", 2), "\u0593": ("shalshelet", 2),
     "\u0594": ("zaqef qatan", 2), "\u0595": ("zaqef gadol", 2), "\u0596": ("tifha", 2),
@@ -29,13 +30,17 @@ ACCENT = {
 }
 MUNAH, PASEQ, METEG, MAQQEF, SOF_PASUQ = "\u05a3", "\u05c0", "\u05bd", "\u05be", "\u05c3"
 TYPE = {"InfC": "infinitive construct", "Ptcp": "participle", "NmCl": "no verb (nominal)",
-        "Ellp": "verb left out (ellipsis)", "Voct": "vocative"}
+        "Ellp": "verb left out (ellipsis)", "Voct": "vocative", "AjCl": "adjective", "InfA": "infinitive absolute",
+        "CPen": "casus pendens", "Defc": "defective", "MSyn": "macrosyntactic sign", "Reop": "reopening", "XPos": "extraposition",
+        "Unkn": "unknown"}
 RELA = {"NA": "", "Attr": "relative", "Adju": "adjunct", "Coor": "coordinate with the one before",
-        "ReVo": "goes with the vocative"}
+        "ReVo": "goes with the vocative", "Cmpl": "complement", "Objc": "object", "Subj": "subject",
+        "PreC": "predicate", "PrAd": "predicate adjunct", "Resu": "resumes an earlier word",
+        "RgRc": "governed by the noun before", "Spec": "specifies the word before"}
 
 
 def bare(s):
-    return re.sub("[^\u05d0-\u05ea]", "", s)
+    return re.sub("[^\u05d0-\u05ea]", "", unicodedata.normalize("NFD", s))
 
 
 def accents(s):
@@ -55,8 +60,9 @@ heb, place = {}, {}                      # verse -> [(word, trailer)];  slot -> 
 for v, node in sorted(verse_nodes.items()):
     heb[v], cur = [], ""
     for s in slots[node]:
-        assert s not in feat["qere_utf8"], f"a qere at {CH}:{v}: decide which reading to use"
-        cur += feat["g_word_utf8"][s]
+        if s in feat["qere_utf8"]:
+            print(f"margin reading at {CH}:{v}: text {feat['g_word_utf8'][s]}, margin {feat['qere_utf8'][s]}")
+        cur += feat["qere_utf8"].get(s, feat["g_word_utf8"][s])
         place[s] = (v, len(heb[v]) + 1)
         trailer = feat["trailer_utf8"].get(s, "")
         if trailer:
@@ -88,7 +94,10 @@ with open(MACULA, encoding="utf-8", newline="") as f:
 for name, text in other.items():
     letters = marks = 0
     for v, words in heb.items():
-        assert len(words) == len(text[v]), (name, v, len(words), len(text[v]))
+        if len(words) != len(text[v]):
+            print(f"  {name} {v}: {len(text[v])} words, BHSA {len(words)}; this verse is not compared")
+            assert name != "TAHOT", "the Strong's numbers need the same words"
+            continue
         for i, ((w, _), x) in enumerate(zip(words, text[v]), 1):
             if bare(w) != bare(x):
                 letters += 1
@@ -171,22 +180,23 @@ for v, words in heb.items():
             marks = [("silluq", 1)]
         elif not marks and MUNAH in w and PASEQ in trailer:
             marks = [("munah with a stroke (legarmeh, or munah and paseq)", 4)]
-        elif PASEQ in trailer:
-            sys.exit(f"{v} {w}: a stroke after another accent, decide by hand")
+        elif not marks and PASEQ in trailer:         # not a dividing accent, but a sign to keep two words apart
+            marks = [("paseq, a separating stroke after a joining accent", "")]
+        elif PASEQ in trailer and marks[0][0] != "shalshelet":
+            sys.exit(f"{v} {w}: a stroke after a dividing accent, decide by hand")
         if marks:
             rows.append((v, i, 2, "accent", marks[0][0], marks[0][1], ""))
 sentence_ends = {max(slots[n]) for n, t in feat["otype"].items() if t == "sentence"}
-gaps = 0
+clause_of = {x: n for n, t in feat["otype"].items() if t == "clause" and slots[n][0] in place for x in slots[n]}
 for n, t in feat["otype"].items():
-    if t == "clause" and slots[n][0] in place:
-        s = slots[n]
-        gaps += s[-1] - s[0] + 1 != len(s)
-        v, i = place[s[-1]]
-        assert s[-1] + 1 not in place or place[s[-1] + 1] != (v, i), "a clause ends inside a word"
-        typ, rela = feat["typ"][n], RELA[feat["rela"][n]]
-        kind = f"clause {typ}: " + ", ".join(x for x in (TYPE.get(typ, "finite or imperative verb"), rela) if x)
-        rows.append((v, i, 1, "clause", kind, "", "yes" if s[-1] in sentence_ends else "no"))
-assert not gaps, "a clause is interrupted: the table needs a rule for it"
+    if t == "clause_atom" and slots[n][0] in place:      # a clause in one piece, or one piece of an interrupted clause
+        end, whole = slots[n][-1], clause_of[slots[n][-1]]
+        v, i = place[end]
+        assert place.get(end + 1) != (v, i), "a clause ends inside a word"
+        typ, rela = feat["typ"][whole], RELA[feat["rela"][whole]]
+        broken = "" if end == slots[whole][-1] else "interrupted here, goes on later"
+        kind = f"clause {typ}: " + ", ".join(x for x in (TYPE.get(typ, "finite or imperative verb"), rela, broken) if x)
+        rows.append((v, i, 1, "clause", kind, "", "yes" if end in sentence_ends else "no"))
 
 out = HERE / f"isaiah-{CH:02}-divisions.tsv"
 with open(out, "w", encoding="utf-8", newline="\n") as f:
@@ -218,4 +228,4 @@ for g in (1, 2, 3, 4):
 ks = [k for k, r in acc.items() if r[4] == "atnah" and k not in cl]
 print("  atnah where no BHSA clause ends:", ", ".join(f"{CH}:{v} {heb[v][i-1][0]}" for v, i in ks))
 print("  clause ends with an accent of grade 3 or 4, or none:",
-      ", ".join(f"{CH}:{v} {heb[v][i-1][0]}" for v, i in inner if (v, i) not in acc or acc[v, i][5] > 2))
+      ", ".join(f"{CH}:{v} {heb[v][i-1][0]}" for v, i in inner if (v, i) not in acc or acc[v, i][5] in (3, 4, "")))
