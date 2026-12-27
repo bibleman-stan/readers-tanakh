@@ -67,6 +67,11 @@ rows in 527 verses, listed before and after in
 [reader-phrases.tsv](reader-phrases.tsv). Dash rows in Reader fall from
 1,648 to 1,113.
 
+Four more phrases followed (atu-method `35a38e2`): Genesis 24:14, Judges 6:3,
+Psalm 33:9 and 2 Kings 15:12. They fill four rows in Reader, leaving 1,109
+dash rows, and nine in the other views, leaving 3,351. In Ruth 1:12 the
+letters לכן mean “go”, and a test keeps that line out of the rule.
+
 `data/line-aids/<book>.json` stores KJV word counts by view and reference
 only for verses with two or more visible lines. A single line takes all
 the words. The browser reuses the original Modern markup. An invalid
