@@ -46,8 +46,20 @@ The generator matches the printed English to MetaV within the verse,
 including the part of a Psalm title printed in that Hebrew verse. It uses
 the Strong’s alignment with `keep_order=True` and checks the resulting
 word sequence against the printed KJV. English word order can put a phrase
-on an adjacent line. A zero count displays a dash. Across all four table
-views there are 4,730 such rows, counting repeated layouts separately.
+on an adjacent line. A zero count displays a dash.
+
+When an entire Hebrew line is a short formula with no assigned English,
+`phrase_counts` checks the start of the following KJV line for an exact
+phrase from `OPENINGS`. It ignores case and edge punctuation when comparing
+words. For ויהי כן it also checks the preceding line for “and it was so”
+(Genesis 1:9). A phrase moves only if the donor keeps at least one word.
+The displayed spelling, punctuation and sequence stay intact. For example,
+Haggai 1:5 puts “Now therefore” under ועתה. At 1 Samuel 6:7 moving “Now”
+would leave the next line empty, so the original assignment stands.
+
+Compared with `ff94dce07`, this fills 790 rows in Clauses, 570 in Sentences,
+five in Half-verses and five in Atnah. The number of dash rows falls from
+4,730 to 3,360, counting repeated layouts separately. Reader is unchanged.
 
 `data/line-aids/<book>.json` stores KJV word counts by view and reference
 only for verses with two or more visible lines. A single line takes all

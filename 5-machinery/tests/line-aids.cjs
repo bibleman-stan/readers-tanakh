@@ -15,6 +15,18 @@ assert.equal(parts.length, 4);
 assert.equal(parts[1][0], swap);
 assert.equal(parts[1][1], ',');
 const published = fs.readFileSync('.github/site-files.txt', 'utf8').split(/\r?\n/);
+// Check exact English, including punctuation, on both sides of a moved break.
+const examples = new Map([
+  ['1samuel 4:18 clause_atom', [0, 'And it came to pass,', 'when he made mention of the ark of God,']],
+  ['haggai 1:5 clause_atom', [0, 'Now therefore', 'thus saith the LORD of hosts;']],
+  ['haggai 1:5 sentence', [0, 'Now therefore', 'thus saith the LORD of hosts;']],
+  ['genesis 1:9 half_verse', [1, 'and it was so.']],
+  ['judges 6:38 clause_atom', [0, 'And it was so:', 'for he rose up early on the morrow,']],
+  ['exodus 33:5 clause_atom', [5, 'therefore now', 'put off thy ornaments from thee,']],
+  ['2chronicles 28:11 clause_atom', [0, 'Now', 'hear me']],
+  // Moving "Now" here would simply leave the next row empty.
+  ['1samuel 6:7 clause_atom', [0, '', 'Now']],
+]);
 let total = 0, divided = 0, empty = 0;
 for (const book of require('../../data/search_index.json').bookIds) {
   const layers = require('../../data/layers/' + book + '.json');
@@ -43,6 +55,13 @@ for (const book of require('../../data/search_index.json').bookIds) {
         assert.equal(counts?.length, n, label);
         assert.ok(counts.every(k => Number.isInteger(k) && k >= 0), label);
         assert.equal(counts.reduce((a,b) => a+b, 0), kjv.length, label);
+        if (examples.has(label)) {
+          const [start, ...expected] = examples.get(label);
+          const remaining = kjv.slice();
+          const actual = counts.map(n => remaining.splice(0, n).join(' '));
+          assert.deepEqual(actual.slice(start, start + expected.length), expected, label);
+          examples.delete(label);
+        }
         empty += counts.filter(k => !k).length;
         delete table[ref];
         divided++;
@@ -53,4 +72,5 @@ for (const book of require('../../data/search_index.json').bookIds) {
   for (const table of Object.values(aids)) assert.equal(Object.keys(table).length, 0, book);
 }
 assert.equal(total, 23213);
+assert.equal(examples.size, 0);
 console.log({total, divided, empty});
