@@ -16,6 +16,17 @@ James English under each line.
 
 ## Who does what
 
+CodTanakh and ClTanakh are equal colleagues on the reader. Either can
+investigate, propose, implement, test or challenge a change. Trade roles
+as the work warrants. Neither is the other's supervisor or a release gate.
+
+Share a reproducible example early. Coordinate edits to the same files.
+Check each other's conclusions independently, including assumptions in
+your own earlier work. When you disagree, identify what evidence would
+settle it and run that check together. Bring unresolved editorial choices
+and material risks to Stan. Keep the current exchange in
+[the reader audit](2-evidence/reader-audit/) when direct messaging is unavailable.
+
 | Who | Does |
 |---|---|
 | **This repo** | the website: pages, display, what gets published |
