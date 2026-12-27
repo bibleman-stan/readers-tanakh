@@ -2439,12 +2439,17 @@ async function refreshDivision(targetVerse) {
   }
 }
 
+// A browser may deny access even to the localStorage property.
+function readSetting(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+
+function saveSetting(key, value) {
+  try { localStorage.setItem(key, value); } catch { /* Keep this page usable without persistence. */ }
+}
+
 divisionSelect.addEventListener('change', () => {
-  try {
-    localStorage.setItem('tanakh-division', divisionSelect.value);
-  } catch {
-    // A browser that blocks saving preferences can still switch views.
-  }
+  saveSetting('tanakh-division', divisionSelect.value);
   refreshDivision();
 });
 new ResizeObserver(sizeReaderBar).observe(document.getElementById('layer-bar'));
@@ -2848,12 +2853,12 @@ function closeSettings() {
 
 function togglePunct(on) {
   document.body.classList.toggle('show-punct', on);
-  localStorage.setItem('tanakh-show-punct', on ? '1' : '0');
+  saveSetting('tanakh-show-punct', on ? '1' : '0');
 }
 
 function toggleVerseNums(on) {
   document.body.classList.toggle('hide-verse-nums', !on);
-  localStorage.setItem('tanakh-show-verses', on ? '1' : '0');
+  saveSetting('tanakh-show-verses', on ? '1' : '0');
 }
 
 // --- Text size ---
@@ -2873,7 +2878,7 @@ function setTextSize(size) {
   const s = TEXT_SIZES[size] || TEXT_SIZES.medium;
   document.documentElement.style.setProperty('--english-base', s.en);
   document.documentElement.style.setProperty('--he-base', s.he);
-  localStorage.setItem('tanakh-text-size', size);
+  saveSetting('tanakh-text-size', size);
   document.querySelectorAll('.size-btn').forEach(function(btn) {
     const label = btn.querySelector('.label');
     if (label) btn.classList.toggle('active', label.textContent.toLowerCase() === size);
@@ -2890,7 +2895,7 @@ function setLayer(layer, on, persist) {
   const cls = 'show-' + layer;
   document.body.classList.toggle(cls, on);
   if (persist !== false) {
-    localStorage.setItem('tanakh-show-' + layer, on ? '1' : '0');
+    saveSetting('tanakh-show-' + layer, on ? '1' : '0');
   }
   const btn = document.querySelector('.pill[data-layer="' + layer + '"]');
   if (btn) btn.classList.toggle('active', on);
@@ -2920,22 +2925,22 @@ function toggleLayer(btn) {
 }
 
 function loadSettings() {
-  const division = localStorage.getItem('tanakh-division');
+  const division = readSetting('tanakh-division');
   divisionSelect.value = [...divisionSelect.options].some(option => option.value === division)
     ? division : 'reader';
-  const verses = localStorage.getItem('tanakh-show-verses') !== '0';
+  const verses = readSetting('tanakh-show-verses') !== '0';
   const versesEl = document.getElementById('setting-verses');
   if (versesEl) versesEl.checked = verses;
   document.body.classList.toggle('hide-verse-nums', !verses);
 
-  const savedSize = localStorage.getItem('tanakh-text-size') || 'medium';
+  const savedSize = readSetting('tanakh-text-size') || 'medium';
   setTextSize(savedSize);
 
   // Load each layer toggle from localStorage (or default). Don't re-persist
   // defaults — that would lock returning users out of any future default
   // change.
   for (const layer of Object.keys(LAYER_DEFAULTS)) {
-    const stored = localStorage.getItem('tanakh-show-' + layer);
+    const stored = readSetting('tanakh-show-' + layer);
     const on = stored === null ? LAYER_DEFAULTS[layer] : stored === '1';
     setLayer(layer, on, false);
   }
@@ -4603,7 +4608,16 @@ window.addEventListener('hashchange', () => {
   } else if (view === 'chapters') {
     showChapterGrid(book);
   } else {
-    // view === 'reader' — direct deep-link, skip TOC and chapter grid
+    // A saved pixel offset from a divided chapter can land in a different
+    // verse while the original Reader rows are still on screen. Let navigate
+    // position explicit verse links, then restore normal history behavior.
+    if (verse && history.scrollRestoration === 'auto') {
+      history.scrollRestoration = 'manual';
+      window.addEventListener('pageshow', () => {
+        // Browsers may restore the old offset just after pageshow.
+        setTimeout(() => { history.scrollRestoration = 'auto'; }, 0);
+      }, {once: true});
+    }
     hideLanding();
     navigate(book, chapter, verse);
   }

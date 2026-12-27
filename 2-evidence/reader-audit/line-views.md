@@ -82,6 +82,15 @@ the active source credit, Hebrew marks, supporting text and Modern both
 ways. Test a missing reference, a start beyond the last word and a missing
 book response. Check that Reader still works offline with a cached chapter.
 
+At 375 px, enable all four rows, select Clauses at `#genesis-2-22` and
+reload. To expose the timing issue, serve the chapter immediately, finish
+loading the document after 130 ms and return the two tables after 360 ms.
+The saved scroll position belongs to the taller Clauses layout. Applying
+it to Reader during loading can put 2:24 at the top. Explicit verse links
+temporarily disable browser scroll restoration through the pageshow task.
+Check that 2:22 stays at the top, that history returns to automatic scroll
+restoration and that an intentional scroll during loading still wins.
+
 ## Independent checks and open questions
 
 - In the first tables (`f20766de9`), each of 114,376 supplied verse divisions reconstructed the sequence of

@@ -68,6 +68,8 @@ test('a saved line view survives reload and an obsolete value defaults to Reader
     document: {getElementById: noop, body: {classList: {toggle: noop}}},
     localStorage: {setItem: (k,v) => storage.set(k,v), getItem: k => storage.get(k)}
   });
+  vm.runInContext(html.match(/^function readSetting\([^]*?^}/m)[0], ctx);
+  vm.runInContext(html.match(/^function saveSetting\([^]*?^}/m)[0], ctx);
   vm.runInContext(html.match(/^function loadSettings\([^]*?^}/m)[0], ctx);
   vm.runInContext(html.match(/^divisionSelect.addEventListener\('change'[^]*?^}\);/m)[0], ctx);
   ctx.loadSettings();
@@ -78,6 +80,11 @@ test('a saved line view survives reload and an obsolete value defaults to Reader
   ctx.loadSettings();
   assert.equal(divisionSelect.value, 'clause_atom');
   storage.set('tanakh-division', 'obsolete');
+  ctx.loadSettings();
+  assert.equal(divisionSelect.value, 'reader');
+  Object.defineProperty(ctx, 'localStorage', {get() { throw Error('Access denied'); }});
+  divisionSelect.value = 'clause_atom';
+  change();
   ctx.loadSettings();
   assert.equal(divisionSelect.value, 'reader');
 });
@@ -187,6 +194,34 @@ test('opening a verse from the home page measures the visible toolbar before scr
   pending[0].finish('Genesis 2');
   await open;
   assert.deepEqual(steps, ['visible','measure',[2,22],['anchor',22]]);
+});
+
+test('verse reload ignores saved pixels through pageshow and then restores browser history behavior', () => {
+  const init = html.match(/^\(function init\(\) \{[^]*?^\}\)\(\);/m)[0];
+  for (const verse of [22, null]) {
+    let show, later, atNavigation;
+    const noop = () => {};
+    const history = {scrollRestoration: 'auto'};
+    vm.runInNewContext(init, {
+      loadSettings: noop, loadTradition: noop, buildLandingBooks: noop, buildTocSections: noop,
+      applyTraditionToDom: noop, hideLanding: noop, document: {getElementById: () => null},
+      parseHash: () => ({view: 'reader', book: 'genesis', chapter: 2, verse}),
+      history, navigate: () => { atNavigation = history.scrollRestoration; },
+      window: {addEventListener(name, fn, options) {
+        assert.equal(name, 'pageshow');
+        assert.equal(options.once, true);
+        show = fn;
+      }},
+      setTimeout(fn) { later = fn; }
+    });
+    assert.equal(atNavigation, verse ? 'manual' : 'auto');
+    if (verse) {
+      show();
+      assert.equal(history.scrollRestoration, 'manual');
+      later();
+      assert.equal(history.scrollRestoration, 'auto');
+    } else assert.equal(show, undefined);
+  }
 });
 
 test('a verse link retries after reflow unless the reader scrolled during loading', async () => {
