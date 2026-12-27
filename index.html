@@ -3377,7 +3377,7 @@ function hasBooleanOps(query) {
 // Literal tokens are matched diacritic/niqqud-insensitively.
 function hasWildcards(query) {
   const q = query.trim();
-  if (q.charAt(0) !== '"' || q.charAt(q.length - 1) !== '"') return false;
+  if (!/^"[^"]*"$/.test(q)) return false;
   const inner = q.slice(1, -1);
   return /(?:^|\s)[?*](?:\s|$)/.test(inner);
 }
@@ -3534,7 +3534,10 @@ function parseBooleanQuery(query) {
     }
     const text = stripDiacritics(token.startsWith('"') ? token.slice(1, -1) : token);
     const parts = getWords(text);
-    if (!parts.length) return fail('There is no word to search for in ' + token + '.');
+    if (hasWildcards(token) || token === '*' || token === '?') {
+      return fail('Use * or ? in a single quoted phrase with a word.');
+    }
+    if (!parts.length) return fail('Enter a search word in place of the punctuation.');
     // A quoted phrase cannot straddle the join between the two versions.
     if (/[\u0590-\u05ff]/.test(text) && /[a-z]/.test(text)) {
       return fail('Search for Hebrew and English words separately, joined by AND.');
@@ -3565,8 +3568,11 @@ function performSearch(query) {
   const resultsEl = document.getElementById('search-results');
   const chartEl = document.getElementById('search-book-chart');
 
-  if (!query || query.trim().length < 2) {
-    statusEl.textContent = '';
+  // Reject wildcard-only patterns before loading the index or saving a search.
+  const needsWord = /[?*]/.test(query || '') && !getWords(stripDiacritics(query)).length;
+  searchHint = needsWord ? 'Include a word with * or ?.' : '';
+  if (!query || query.trim().length < 2 || needsWord) {
+    statusEl.textContent = searchHint;
     resultsEl.innerHTML = '';
     if (chartEl) chartEl.innerHTML = '';
     lastHits = [];
@@ -3618,12 +3624,10 @@ function performSearch(query) {
   lemmaInfoEl.textContent = '';
 
   const isWildcard = hasWildcards(query);
-  // A quoted phrase follows the same rules alone as inside a Boolean query.
-  const isExact = !isWildcard && /^".*"$/.test(query.trim());
-  const isBoolean = !isWildcard && (isExact || hasBooleanOps(query));
+  // Adjacency to a quoted phrase means AND, on either side.
+  const isBoolean = !isWildcard && (query.includes('"') || hasBooleanOps(query));
   let boolPositions = null;
   let wildcardData = null;
-  searchHint = (query.match(/"/g) || []).length % 2 ? 'Add a closing quotation mark.' : '';
   const lemmaExpansions = []; // track expansions for UI indicator
 
   if (isWildcard) {

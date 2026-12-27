@@ -392,11 +392,54 @@ test('an unfinished search says what to add, and a finished one does not', () =>
     ['""', 'Add a word between the quotation marks.'], ['god AND ""', 'Add a word between the quotation marks.'],
     ['"in the', 'Add a closing quotation mark.'], ['\u201cin the', 'Add a closing quotation mark.'],
     ['god AND "in the', 'Add a closing quotation mark.'],
-    ['god AND ...', 'There is no word to search for in ....'],
+    ['god AND ...', 'Enter a search word in place of the punctuation.'],
+    ['god AND *', 'Use * or ? in a single quoted phrase with a word.'],
+    ['"god ? the" OR "earth"', 'Use * or ? in a single quoted phrase with a word.'],
+    ['created "in the', 'Add a closing quotation mark.'],
     ['"ברא created"', 'Search for Hebrew and English words separately, joined by AND.'],
     ['absentword', 'No results found.'], ['god AND absentword', 'No results found.'],
     ['"absent phrase"', 'No results found.']
   ]) assert.equal(status(query), hint, query);
+});
+
+test('wildcards require a word before searching or saving history', () => {
+  const {ctx} = reader();
+  const elements = new Map();
+  ctx.document.getElementById = id => {
+    if (!elements.has(id)) elements.set(id, {});
+    return elements.get(id);
+  };
+  const saved = [];
+  ctx.saveRecentSearch = q => saved.push(q);
+  for (const q of ['"god ? the"', '"על־פני ?"', '"and * earth"']) {
+    ctx.performSearch(q);
+    assert.ok(ctx.lastHits.length, q);
+  }
+  const count = saved.length;
+  for (const q of ['"*"', '"?"', '“? *”', '"* , ?"', '"־ ?"', '*', '?']) {
+    ctx.performSearch(q);
+    assert.equal(ctx.lastHits.length, 0, q);
+    assert.equal(ctx.lastSearchTerms.length, 0, q);
+    assert.match(elements.get('search-status').textContent, /word/i, q);
+    assert.equal(saved.length, count, q);
+  }
+});
+
+test('a quoted phrase beside another term behaves like explicit AND', () => {
+  const {ctx} = reader();
+  const hits = q => {
+    ctx.performSearch(q);
+    return Array.from(ctx.lastHits, h => [h.verse, h._matchHe, h._matchEn]);
+  };
+  for (const [a,b] of [['created','"in the beginning"'], ['ברא','“in the beginning”'],
+    ['"the heaven"','"the earth"'], ['earth','"על־פני תהום"']]) {
+    const explicit = hits(a + ' AND ' + b);
+    assert.equal(explicit.length, 1, a);
+    assert.deepEqual(hits(a + ' ' + b), explicit);
+    assert.deepEqual(hits(b + ' ' + a), explicit);
+  }
+  assert.deepEqual(hits('created "beginning in the"'), []);
+  assert.deepEqual(hits('absentword "in the beginning"'), []);
 });
 
 test('every kind of search uses the same word rules', () => {
