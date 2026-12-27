@@ -571,6 +571,16 @@
   #division-note { text-align: center; padding: 0 8px; }
   #division-note:empty, .division-bar [hidden] { display: none; }
   .verse-aids { margin-top: 6px; }
+  /* Hebrew words based on the Greek (GREEK_WORDS). The note is drawn by CSS, so copied text stays clean. */
+  .from-greek {
+    text-decoration: underline dotted 2px var(--accent);
+    text-underline-offset: 0.42em; text-decoration-skip-ink: none;
+  }
+  body.show-he .verse:has(.from-greek)::after {
+    content: "Dotted underline: Hebrew words based on the Greek, not in the Leningrad Codex";
+    display: block; margin-top: 4px;
+    font: 12px/1.45 system-ui, sans-serif; color: var(--text-dim);
+  }
   .maqqef-group { white-space: nowrap; }
   .division-mark {
     border-inline-start: 2px solid var(--layer-inter);
@@ -1752,7 +1762,7 @@
     </ul>
 
     <h2>About</h2>
-    <p><strong>Base text</strong> &mdash; <a href="https://github.com/STEPBible/STEPBible-Data">STEPBible TAHOT</a>, derived from the Westminster Leningrad Codex and licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. TAHOT follows traditional readings in many places. It also includes restored passages and some words reconstructed in Hebrew from the Greek Septuagint. The reader displays these in the running text.</p>
+    <p><strong>Base text</strong> &mdash; <a href="https://github.com/STEPBible/STEPBible-Data">STEPBible TAHOT</a>, derived from the Westminster Leningrad Codex and licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. TAHOT follows traditional readings in many places. It also includes restored passages, and 152 words in 36 verses that scholars reconstructed in Hebrew from the Greek Septuagint. A dotted underline marks each of these Hebrew words, for example in Genesis 4:8 and 1 Samuel 14:41. Their transliteration and word glosses are not marked.</p>
     <p>For more information, see the <a href="https://github.com/bibleman-stan/readers-tanakh" target="_blank">project on GitHub</a>.</p>
 
     <p><a class="help-back-link" href="#" onclick="closeHelp(); return false;">&larr; Back to reading</a></p>
@@ -2427,7 +2437,46 @@ async function fetchChapterHtml(slug, chapter) {
   // hard-refreshes. 'no-store' is simpler and more reliable than 'no-cache'.
   const resp = await fetch(url, { cache: 'no-store' });
   if (!resp.ok) throw new Error('HTTP ' + resp.status + ' for ' + url);
-  return await resp.text();
+  return markGreekWords(await resp.text(), slug, chapter);
+}
+
+// Words TAHOT marks X, "based on Greek sources": [first, last] of each run, counting the Hebrew words of the verse
+// from one as the line tables do. Made by 5-machinery/scripts/greek_words.py.
+const GREEK_WORDS = {
+  "genesis": {"4:8":[[6,7]]},
+  "numbers": {"26:40":[[6,6]]},
+  "deuteronomy": {"30:16":[[1,6]]},
+  "daniel": {"3:7":[[16,16]]},
+  "psalms": {"25:21":[[6,6]],"56:8":[[3,3]],"145:13":[[9,15]]},
+  "ecclesiastes": {"9:2":[[9,9]]},
+  "judges": {"16:13":[[26,33]],"16:14":[[1,8]]},
+  "1samuel": {"10:1":[[15,33]],"13:1":[[2,2],[6,6]],"13:15":[[6,18]],"14:41":[[7,31]]},
+  "2samuel": {"12:16":[[13,13]],"13:34":[[15,25]],"15:8":[[17,17]],"23:33":[[1,1]],"24:17":[[13,13]]},
+  "2kings": {"25:3":[[1,2]]},
+  "1chronicles": {"4:13":[[8,8]],"6:12":[[6,7]],"6:13":[[4,4]],"6:44":[[5,8]],"6:45":[[3,6]],"6:62":[[6,13]],"7:25":[[4,4]],"8:29":[[3,3]],"8:30":[[7,7]],"9:41":[[6,6]],"21:17":[[12,12]],"25:9":[[6,9]]},
+  "2chronicles": {"15:8":[[6,7]]},
+  "ezra": {"8:5":[[2,2]],"8:10":[[2,2]]},
+  "esther": {"3:7":[[21,27]]}
+};
+
+// Add a class to those words before the chapter is stored, so every line view keeps it. No letter changes.
+function markGreekWords(html, slug, chapter) {
+  for (const [ref, runs] of Object.entries(GREEK_WORDS[slug] || {})) {
+    const [c, v] = ref.split(':');
+    if (+c !== +chapter) continue;
+    const start = html.indexOf('id="v-' + c + '-' + v + '"');
+    if (start < 0) continue;
+    const next = html.indexOf('<div class="verse"', start);
+    const end = next < 0 ? html.length : next;
+    let word = 0;
+    const verse = html.slice(start, end).replace(/<span class="he">.*/g, row => row.replace(/<span>/g, open => {
+      word++;
+      return runs.some(([first, last]) => word >= first && word <= last)
+        ? '<span class="from-greek" title="Based on the Greek, not in the Leningrad Codex">' : open;
+    }));
+    html = html.slice(0, start) + verse + html.slice(end);
+  }
+  return html;
 }
 
 // In KJV preview mode with the Modern pill on, freshly-injected chapter HTML

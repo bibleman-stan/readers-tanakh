@@ -82,6 +82,32 @@ test('a saved line view survives reload and an obsolete value defaults to Reader
   assert.equal(divisionSelect.value, 'reader');
 });
 
+test('every Hebrew word based on the Greek is marked, and nothing else changes', () => {
+  const ctx = vm.createContext({});
+  vm.runInContext(html.match(/^const GREEK_WORDS = [^]*?^};/m)[0].replace('const ', 'var ') +
+    html.match(/^function markGreekWords\([^]*?^}/m)[0], ctx);
+  const letters = text => text.normalize('NFD').replace(/[^\u05d0-\u05ea ]/g, '');
+  const found = {};
+  let words = 0, chapters = 0;
+  for (const book of fs.readdirSync('books')) for (const file of fs.readdirSync('books/' + book)) {
+    if (!file.endsWith('.html')) continue;
+    const page = fs.readFileSync('books/' + book + '/' + file, 'utf8');
+    const marked = ctx.markGreekWords(page, book, +file.match(/(\d+)\.html$/)[1]);
+    assert.equal(marked.replace(/<span class="from-greek"[^>]*>/g, '<span>'), page, file);
+    chapters++;
+    for (const verse of marked.split('<div class="verse" id="').slice(1)) {
+      const here = [...verse.matchAll(/<span class="from-greek"[^>]*>(.*?)<\/span>/g)].map(m => letters(m[1]));
+      if (here.length) found[book + verse.match(/^v(-\d+-\d+)/)[1]] = here.join(' ');
+      words += here.length;
+    }
+  }
+  assert.deepEqual([chapters, Object.keys(found).length, words], [929, 36, 152]);
+  assert.equal(found['genesis-4-8'], 'נלכה השדה');
+  assert.equal(found['1samuel-13-1'], 'שלשים וארבעים');
+  assert.equal(found['daniel-3-7'], 'וסופניה');
+  assert.equal(found['psalms-145-13'], 'נאמן יהוה בכל דבריו וחסיד בכל מעשיו');
+});
+
 function reader() {
   const pending = [], container = {}, loading = {}, scrolls = [];
   const noop = () => {};
@@ -89,7 +115,7 @@ function reader() {
     document: {getElementById: id => id === 'text-container' ? container : {style: loading}},
     navigationId: 0, currentView: 'reader', BOOKS: {genesis: {name: 'Genesis'}}, bookCache: {}, aidOn: false,
     setHash: noop, updateTopbarForView: noop, updateNavButtons: noop, updateFloatNav: noop,
-    prefetchAdjacentChapters: noop, refreshDivision: noop, sizeReaderBar: noop,
+    prefetchAdjacentChapters: noop, refreshDivision: noop, sizeReaderBar: noop, markGreekWords: text => text,
     scrollToChapter: c => scrolls.push(c),
     fetch: () => new Promise((resolve, reject) => pending.push({
       finish: text => resolve({ok: true, text: () => text}),
