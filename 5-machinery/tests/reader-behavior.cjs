@@ -82,7 +82,7 @@ test('a saved line view survives reload and an obsolete value defaults to Reader
   assert.equal(divisionSelect.value, 'reader');
 });
 
-test('every Hebrew word based on the Greek is marked, and nothing else changes', () => {
+test('every TAHOT X word is marked, and nothing else changes', () => {
   const ctx = vm.createContext({});
   vm.runInContext(html.match(/^const GREEK_WORDS = [^]*?^};/m)[0].replace('const ', 'var ') +
     html.match(/^function markGreekWords\([^]*?^}/m)[0], ctx);

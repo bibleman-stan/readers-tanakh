@@ -570,13 +570,13 @@
   }
   #division-note { text-align: center; padding: 0 8px; }
   #division-note:empty, .division-bar [hidden] { display: none; }
-  /* Hebrew words based on the Greek (GREEK_WORDS). The note is drawn by CSS, so copied text stays clean. */
+  /* TAHOT X words (GREEK_WORDS). The note is drawn by CSS, so copied text stays clean. */
   .from-greek {
     text-decoration: underline dotted 2px var(--accent);
     text-underline-offset: 0.42em; text-decoration-skip-ink: none;
   }
   body.show-he .verse:has(.from-greek)::after {
-    content: "Dotted underline: Hebrew words based on the Greek, not in the Leningrad Codex";
+    content: "A dotted underline marks words supplied by TAHOT that are absent from the Leningrad Codex.";
     display: block; margin-top: 4px;
     font: 12px/1.45 system-ui, sans-serif; color: var(--text-dim);
   }
@@ -1761,7 +1761,8 @@
     </ul>
 
     <h2>About</h2>
-    <p><strong>Base text</strong> &mdash; <a href="https://github.com/STEPBible/STEPBible-Data">STEPBible TAHOT</a>, derived from the Westminster Leningrad Codex and licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. TAHOT follows traditional readings in many places. It also includes restored passages, and 152 words in 36 verses that scholars reconstructed in Hebrew from the Greek Septuagint. A dotted underline marks each of these Hebrew words, for example in Genesis 4:8 and 1 Samuel 14:41. Their transliteration and word glosses are not marked.</p>
+    <p><strong>Base text</strong> &mdash; <a href="https://github.com/STEPBible/STEPBible-Data">STEPBible TAHOT</a>, derived from the Westminster Leningrad Codex and licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. TAHOT follows traditional readings in many places and includes restored passages.</p>
+    <p>A dotted underline marks the 152 Hebrew words in 36 verses that TAHOT labels X. These additions include Hebrew reconstructions from the Greek Septuagint, as in Genesis 4:8, and conjectural readings such as “forty” in 1 Samuel 13:1. The underline appears only on the Hebrew words.</p>
     <p>For more information, see the <a href="https://github.com/bibleman-stan/readers-tanakh" target="_blank">project on GitHub</a>.</p>
 
     <p><a class="help-back-link" href="#" onclick="closeHelp(); return false;">&larr; Back to reading</a></p>
@@ -2503,7 +2504,7 @@ function markGreekWords(html, slug, chapter) {
     const verse = html.slice(start, end).replace(/<span class="he">.*/g, row => row.replace(/<span>/g, open => {
       word++;
       return runs.some(([first, last]) => word >= first && word <= last)
-        ? '<span class="from-greek" title="Based on the Greek, not in the Leningrad Codex">' : open;
+        ? '<span class="from-greek" title="Supplied by TAHOT and absent from the Leningrad Codex">' : open;
     }));
     html = html.slice(0, start) + verse + html.slice(end);
   }

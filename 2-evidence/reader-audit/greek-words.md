@@ -1,10 +1,11 @@
-# Hebrew words based on the Greek
+# Hebrew words marked X by TAHOT
 
 **Decision (Stan, 2026-12-26):** keep these words in the text and mark each one.
 
-STEPBible TAHOT, the reader's Hebrew text, adds words "based on Greek sources" where translators use them, put back into
-Hebrew as in the apparatus of BHS or BHK. It marks them X. There are 152 in 36 verses. TAHOT's own summary list leaves
-out Daniel 3:7, which has one.
+STEPBible TAHOT marks 152 additions in 36 verses with X. Its summary list omits Daniel 3:7, which has one.
+Omitting these words gives a letter match in all 36 verses against BHSA 2021, allowing written and read forms.
+TAHOT groups them under Greek sources, but manuscript support varies. In 1 Samuel 13:1 some Greek witnesses
+support “thirty”. The supplied “forty” is conjectural. See the [NET and NIV textual notes](https://www.biblegateway.com/passage/?search=1Sam.13.1&version=NET%3BNIV).
 
 - `5-machinery/scripts/greek_words.py` reads the X rows and finds each word's place on the page. It stops if a verse's
   letters differ from the page. Its output is `GREEK_WORDS` in `index.html`.
