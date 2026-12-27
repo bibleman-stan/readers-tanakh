@@ -27,6 +27,18 @@ test('line views count Hebrew spans and reject unsafe starts without repairing t
   }
 });
 
+test('an internal break leaves the other starts intact, but ambiguity still withholds the verse', () => {
+  const gen = require('../../data/layers/genesis.json');
+  const ex = require('../../data/layers/exodus.json');
+  const sam = require('../../data/layers/2samuel.json');
+  assert.deepEqual(gen.clause_atom['7:16'], [1,2,7,11]);
+  assert.equal(gen.omitted.clause_atom['7:16'], 1);
+  assert.deepEqual(ex.sentence['30:8'], [1,8]);
+  assert.equal(ex.omitted.sentence['30:8'], 1);
+  assert.equal(sam.clause_atom['5:2'], undefined);
+  assert.equal(gen.clause_atom['4:8'], undefined);
+});
+
 test('every opening is a line or a marker at the same word after maqqef', () => {
   const ctx = vm.createContext({});
   for (const name of ['divideHebrew', 'layoutHebrew']) {
@@ -52,7 +64,7 @@ test('every opening is a line or a marker at the same word after maqqef', () => 
       totals[name] += marks.size;
     }
   }
-  assert.deepEqual(totals, {clause_atom:483, sentence:58, half_verse:0, atnah:0});
+  assert.deepEqual(totals, {clause_atom:492, sentence:59, half_verse:0, atnah:0});
 });
 
 test('a saved line view survives reload and an obsolete value defaults to Reader', () => {

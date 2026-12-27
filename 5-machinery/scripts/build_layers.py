@@ -3,9 +3,8 @@
     py -3 build_layers.py <folder of the BHSA 2021 .tf files> [--report FILE] [--out FOLDER]
 
 A word is one <span> of the page's Hebrew, counted from 1 in its verse. The words of a joined pair (maqqef) are two.
-A layer gives, for each verse, the words that open a line. The program never moves a break and never changes a
-letter: a verse is left out of a layer if its words cannot be matched, if a break falls inside a word, or if the verse
-can be matched in two ways that divide it differently.
+A layer gives the words that open a line. Sentence and clause-atom views count omitted internal boundaries
+in "omitted" without moving them. Unmatched text and ambiguous placements still get no division.
 Source: BHSA 2021, ETCBC, Vrije Universiteit Amsterdam, https://doi.org/10.17026/dans-z6y-skyh, CC BY-NC 4.0.
 """
 import argparse, html, json, re, sys, unicodedata
@@ -78,6 +77,8 @@ def main():
 
     pages = {p.name: page_verses(p.name) for p in sorted((ROOT / "books").iterdir()) if p.is_dir()}
     data = {b: {k: {} for k in [*LAYERS, "atnah"]} for b in pages}
+    for table in data.values():
+        table["omitted"] = {"clause_atom": {}, "sentence": {}}
     count, rows, seen = Counter(), [], set()
     for n in kinds["verse"]:
         slots = sorted(oslots[n])
@@ -107,7 +108,8 @@ def main():
             for starts in placings:
                 at = [(s, start) for s, start in zip(slots, starts) if s in begin]
                 bad = tuple(s for s, start in at if start not in first)
-                found.add((bad, () if bad else tuple(sorted({1} | {first[start] for _, start in at}))))
+                here = tuple(sorted({1} | {first[start] for _, start in at if start in first}))
+                found.add((bad, here))
             if len(found) > 1:  # the ways to place this verse disagree, so it has no safe division
                 count[f"{layer}: placings disagree"] += 1
                 rows.append((b, c, v, f"{layer}: placings disagree", " ".join(words), ""))
@@ -116,11 +118,13 @@ def main():
             if bad:
                 count[f"{layer}: break inside a word"] += 1
                 rows.append((b, c, v, f"{layer}: inside a word", " ".join(words), " ".join(written.get(s, "") for s in bad)))
-            else:
-                data[b][layer][f"{c}:{v}"] = list(here)
-                count[f"{layer}: verses"] += 1; count[f"{layer}: lines"] += len(here)
-                if any(words[i - 2].endswith("\u05be") for i in here if i > 1):
-                    count[f"{layer}: verses with a break after maqqef"] += 1
+                if layer not in data[b]["omitted"] or len(here) < 2:
+                    continue
+                data[b]["omitted"][layer][f"{c}:{v}"] = len(bad)
+            data[b][layer][f"{c}:{v}"] = list(here)
+            count[f"{layer}: verses"] += 1; count[f"{layer}: lines"] += len(here)
+            if any(words[i - 2].endswith("\u05be") for i in here if i > 1):
+                count[f"{layer}: verses with a break after maqqef"] += 1
     for b, verses in pages.items():
         for (c, v), words in verses.items():
             if (b, c, v) not in seen:

@@ -1,7 +1,7 @@
 # Tanakh line views · local review, 26 December 2026
 
-The selector uses the [book tables](../../data/layers/README.md) from
-`b82d6e7ea`. It defaults to Reader and remembers the selected view in
+The selector uses the [book tables](../../data/layers/README.md).
+It defaults to Reader and remembers the selected view in
 this browser. Verses needs no table. The three ETCBC views and Atnah load a
 single book when first requested. Any missing or invalid division falls back
 to Reader with a notice. A failed download can be retried by switching views.
@@ -16,16 +16,32 @@ This places the resumed phrase on its own line. Reader has 1, 10, 11.
 
 Across BHSA 2021, the set of first slots of all contiguous ranges in
 clause membership equals the set of all 90,704 clause-atom starts.
-In the mapped verses, showing resumptions adds 2,191 lines across 2,016
+In the original tables at `b82d6e7ea`, showing resumptions adds 2,191 lines across 2,016
 verses. The first-opening table remains available for analysis.
 
 The Hebrew words keep their original text and order. After a maqqef, a
 gold rule marks a supplied division at its exact position within the
 joined group. Count Hebrew rows plus `.division-mark` elements to verify
 the source openings. Select `.he span` to count words, including the
-ones inside a `bdi` wrapper. There are 483 such clause boundaries in
-466 verses and 58 sentence boundaries in 57 verses. Every verse starts on a
+ones inside a `bdi` wrapper. There are 492 such clause boundaries in
+475 verses and 59 sentence boundaries in 58 verses. Every verse starts on a
 new line even when the underlying sentence continues.
+
+## Partial divisions, 27 December
+
+When the Hebrew letters agree, keep all openings at word starts. Report
+the number inside words under the verse without moving them or editing
+the word. Of 310 internal clause breaks, 304 follow ו, five follow ה
+and one follows ככל in Ezekiel 9:11. All 12 internal sentence breaks
+follow ו. Check Genesis 7:16 in Clauses and Exodus 30:8 in Sentences.
+Each should show a note for one omitted break. Switching back to Reader
+should remove the note. Genesis 4:8 and 2 Samuel 5:2 still fall back in
+Clauses because their mappings are missing or ambiguous.
+
+Compared with `ad74c937c`, this adds 291 Clauses and 10 Sentences entries
+with matching KJV counts. Their 1,293 visible breaks include 575 clause
+and nine sentence breaks absent from Reader. These layouts contain 63
+dash rows, bringing the total across the four division tables to 3,414.
 
 ## Reading aids
 

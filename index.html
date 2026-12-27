@@ -571,6 +571,11 @@
   }
   #division-note { text-align: center; padding: 0 8px; }
   #division-note:empty, .division-bar [hidden] { display: none; }
+  .division-partial {
+    display: block; margin: 4px 0; color: var(--text-dim);
+    font: 13px/1.45 system-ui, sans-serif;
+    -webkit-user-select: none; user-select: none;
+  }
   /* TAHOT X words (GREEK_WORDS). Keep the note out of copied scripture. */
   .from-greek {
     text-decoration: underline dotted 2px var(--accent);
@@ -1738,6 +1743,7 @@
     <p>Half-verses, Clauses and Sentences follow the <a href="https://github.com/ETCBC/bhsa">ETCBC Hebrew Bible database (BHSA 2021)</a>, adapted to this text under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Verses always start on a new line, even when a sentence continues.</p>
     <p>In the Clauses view, a new line begins where a clause starts or resumes after an interruption. The ETCBC calls these parts clause atoms. In Genesis 2:22, “into a woman” resumes the Hebrew clause that began with “built” after the words “which he took from the man.”</p>
     <p>When a clause or sentence begins between words joined by a maqqef (־), a short gold vertical line marks the division. The joined words stay together.</p>
+    <p>Sometimes a clause or sentence begins inside a Hebrew word. The reader keeps the word and its gloss together and shows the other divisions. A note under the verse tells you how many breaks fall inside words.</p>
     <p>Atnah divides the verse after the word carrying that accent. A verse without it stays together. Where a division is unavailable, the verse retains the Reader lines. This browser remembers your choice of lines.</p>
     <h2>What Are Sense-Lines?</h2>
     <p>In the Reader view, each line aims to carry one thought that can be read aloud and understood as a unit.</p>
@@ -2282,7 +2288,7 @@ function englishLineWords(verse) {
   return words;
 }
 
-function divideVerse(verse, starts, counts) {
+function divideVerse(verse, starts, counts, omitted = 0) {
   const words = [...verse.querySelectorAll('.he > span')];
   const layout = layoutHebrew(words, starts);
   const translit = [...verse.querySelectorAll('.translit .w')];
@@ -2345,6 +2351,17 @@ function divideVerse(verse, starts, counts) {
     }
     line.append(translation);
     content.append(line);
+  }
+  if (omitted) {
+    const note = document.createElement('span');
+    note.className = 'division-partial';
+    note.setAttribute('role', 'note');
+    note.lang = 'en';
+    note.dir = 'ltr';
+    note.textContent = omitted === 1
+      ? 'One break inside a Hebrew word is omitted.'
+      : omitted + ' breaks inside Hebrew words are omitted.';
+    content.append(note);
   }
   verse.replaceChildren(verse.querySelector('.verse-num'), content);
   return true;
@@ -2414,7 +2431,8 @@ async function refreshDivision(targetVerse) {
       for (const verse of verses) {
         const ref = verse.id.slice(2).replace('-', ':');
         const counts = divisionCache.get(book)?.aids?.[mode]?.[ref];
-        if (divideVerse(verse, mode === 'verse' ? [1] : table?.[ref], counts)) shown++;
+        const omitted = divisionCache.get(book)?.omitted?.[mode]?.[ref];
+        if (divideVerse(verse, mode === 'verse' ? [1] : table?.[ref], counts, omitted)) shown++;
       }
       if (!shown) {
         note.textContent = 'This division is unavailable here. Showing Reader lines.';
