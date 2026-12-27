@@ -37,6 +37,7 @@ The pipeline:
      ``align_verse(...)``. Receive ``list[str]`` — one KJV verbatim line
      per Hebrew cola. ``keep_order=True`` keeps the KJV word order from line to line.
     ``set_phrases=HEBREW`` gives a line that holds only a word such as ויהי its set phrase ("And it came to pass").
+    ``number_pairs=HEBREW_NUMBERS`` pairs words such as הלך "go" that TAHOT and the KJV's tagging number differently.
   5. Write to ``data/text-files/v2/eng-kjv/<NN-book>/<book>-<NN>.txt``
      (verse marker, one English line per Hebrew cola, blank line separator).
 
@@ -94,7 +95,7 @@ METAV_DIR = ATU_METHOD_ROOT / "data" / "kjv-strongs"
 sys.path.insert(0, str(ATU_METHOD_ROOT))
 
 from atu_method.kjv_alignment.distribute import distribute_kjv_to_atu_lines  # noqa: E402
-from atu_method.kjv_alignment import HEBREW  # noqa: E402  (set phrases such as "And it came to pass")
+from atu_method.kjv_alignment import HEBREW, HEBREW_NUMBERS  # noqa: E402  (set phrases such as "And it came to pass")
 from atu_method.kjv_alignment import (  # noqa: E402
     SourceToken,
     align_verse,
@@ -378,7 +379,8 @@ def render_verse(
         )
 
     try:
-        out = align_verse(book_osis, eng_ch, eng_vs, source_lines, METAV_DIR, keep_order=True, set_phrases=HEBREW)
+        out = align_verse(book_osis, eng_ch, eng_vs, source_lines, METAV_DIR, keep_order=True, set_phrases=HEBREW,
+                           number_pairs=HEBREW_NUMBERS)
     except KeyError as e:
         diagnostics.setdefault("align_errors", []).append(str(e))
         return [EMPTY_COLA_PLACEHOLDER for _ in cola_lines]
@@ -425,7 +427,7 @@ def render_psalm_title(book_id, he_verses, chapter_tahot, metav_index):
                                for t, s in rows[cursor:cursor + n]])
                 places.append(vs)
                 cursor += n
-        for vs, line in zip(places, distribute_kjv_to_atu_lines(source, part, keep_order=True, set_phrases=HEBREW), strict=True):
+        for vs, line in zip(places, distribute_kjv_to_atu_lines(source, part, keep_order=True, set_phrases=HEBREW, number_pairs=HEBREW_NUMBERS), strict=True):
             out.setdefault(vs, []).append(line or EMPTY_COLA_PLACEHOLDER)
     return out
 

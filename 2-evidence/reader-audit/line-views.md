@@ -88,6 +88,29 @@ Psalm 33:9 and 2 Kings 15:12. They fill four rows in Reader, leaving 1,109
 dash rows, and nine in the other views, leaving 3,351. In Ruth 1:12 the
 letters לכן mean “go”, and a test keeps that line out of the rule.
 
+## Hebrew words with two dictionary numbers, 27 December
+
+TAHOT and MetaV number some Hebrew words differently. TAHOT gives every form
+of הלך “go” H1980, while MetaV often has H3212, so the aligner could not pair
+them. Both scripts now pass `number_pairs=HEBREW_NUMBERS` (atu-method
+`09312a1`, `atu_method/kjv_alignment/number_pairs.py`, twelve pairs). A verse
+takes the new lines only if the guards described there allow it. The English
+words and their order do not change.
+
+| View | Dash rows at `f0af0bf34` | Now | Verses changed |
+|---|---:|---:|---:|
+| Reader | 1,109 | 843 | 367 |
+| Clauses | 2,406 | 1,903 | 535 |
+| Sentences | 864 | 534 | 390 |
+| Half-verses | 73 | 66 | 62 |
+| Atnah | 71 | 64 | 62 |
+
+The four division tables now hold 2,567 dash rows. Check Genesis 33:4 in
+Reader, where “to meet him” stands under לקראתו, and Isaiah 48:21 in Clauses,
+where “not” must stay under ולא צמאו. Most of the remaining dashes in Reader
+are lines of one to three words, such as כי or לא, whose English MetaV rarely
+numbers.
+
 `data/line-aids/<book>.json` stores KJV word counts by view and reference
 only for verses with two or more visible lines. A single line takes all
 the words. The browser reuses the original Modern markup. An invalid

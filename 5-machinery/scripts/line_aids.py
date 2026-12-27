@@ -8,7 +8,7 @@ from collections import defaultdict
 from itertools import accumulate
 
 import regenerate_english as eng
-from atu_method.kjv_alignment import HEBREW
+from atu_method.kjv_alignment import HEBREW, HEBREW_NUMBERS
 from atu_method.kjv_alignment.metav_loader import OSIS_TO_BOOK_ID
 
 ROOT = eng.REPO_ROOT
@@ -91,7 +91,8 @@ def build(book, index):
                     continue
                 if starts not in cache:
                     lines = [tokens[i:j] for i, j in zip(starts, starts[1:] + (len(tokens),))]
-                    out = eng.distribute_kjv_to_atu_lines(lines, english, keep_order=True, set_phrases=HEBREW)
+                    out = eng.distribute_kjv_to_atu_lines(lines, english, keep_order=True, set_phrases=HEBREW,
+                                                          number_pairs=HEBREW_NUMBERS)
                     if len(out) != len(lines) or " ".join(out).split() != printed:
                         raise ValueError((book, ref, view, out))
                     cache[starts] = [len(row.split()) for row in out]
