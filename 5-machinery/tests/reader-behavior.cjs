@@ -89,7 +89,8 @@ function reader() {
     document: {getElementById: id => id === 'text-container' ? container : {style: loading}},
     navigationId: 0, currentView: 'reader', BOOKS: {genesis: {name: 'Genesis'}}, bookCache: {}, aidOn: false,
     setHash: noop, updateTopbarForView: noop, updateNavButtons: noop, updateFloatNav: noop,
-    prefetchAdjacentChapters: noop, refreshDivision: noop, scrollToChapter: c => scrolls.push(c),
+    prefetchAdjacentChapters: noop, refreshDivision: noop, sizeReaderBar: noop,
+    scrollToChapter: c => scrolls.push(c),
     fetch: () => new Promise((resolve, reject) => pending.push({
       finish: text => resolve({ok: true, text: () => text}), reject
     })),
@@ -110,6 +111,22 @@ function reader() {
   }));
   return {ctx,pending,container,loading,scrolls};
 }
+
+test('opening a verse from the home page measures the visible toolbar before scrolling', async () => {
+  const {ctx, pending} = reader();
+  const steps = [];
+  ctx.currentView = 'toc';
+  ctx.hideAllViews = () => {};
+  ctx.document.body = {classList: {remove() {}}};
+  ctx.setReaderChrome = show => steps.push(show ? 'visible' : 'hidden');
+  ctx.sizeReaderBar = () => steps.push('measure');
+  ctx.scrollToVerse = (c, v) => steps.push([c,v]);
+  ctx.refreshDivision = () => steps.push('anchor');
+  const open = ctx.navigate('genesis', 2, 22);
+  pending[0].finish('Genesis 2');
+  await open;
+  assert.deepEqual(steps, ['visible','measure',[2,22],'anchor']);
+});
 
 for (const outcome of ['finish','reject']) {
   test('older chapter cannot replace newer text on '+outcome, async () => {

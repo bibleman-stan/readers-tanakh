@@ -2207,6 +2207,9 @@ async function navigate(book, chapter, verse) {
   updateFloatNav();
   await loadChapter(book, chapter, isCurrent);
   if (!isCurrent()) return;
+  // The bar was hidden on the book grid. Set its actual clearance before
+  // scrolling so a later padding change cannot expose the previous verse.
+  sizeReaderBar();
   if (verse) {
     scrollToVerse(chapter, verse);
   } else {
@@ -2349,7 +2352,8 @@ async function refreshDivision() {
   }
   if (request !== divisionRequest || nav !== navigationId || currentView !== 'reader') return;
   const top = readerTop();
-  const anchor = [...container.querySelectorAll('.verse')].find(v => v.getBoundingClientRect().bottom > top);
+  // Ignore a sliver of the preceding verse left by scroll rounding.
+  const anchor = [...container.querySelectorAll('.verse')].find(v => v.getBoundingClientRect().bottom > top + 2);
   const offset = anchor && Math.max(0, anchor.getBoundingClientRect().top - top);
   const atStart = window.scrollY < 2;
   note.textContent = '';
