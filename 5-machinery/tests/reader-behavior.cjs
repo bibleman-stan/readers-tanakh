@@ -108,8 +108,42 @@ test('every TAHOT X word is marked, and nothing else changes', () => {
   assert.equal(found['psalms-145-13'], 'נאמן יהוה בכל דבריו וחסיד בכל מעשיו');
 });
 
+test('the favicon is published with all three sizes', () => {
+  const ico = fs.readFileSync('favicon.ico');
+  assert.match(html, /rel="icon" href="favicon\.ico"/);
+  assert.match(fs.readFileSync('.github/site-files.txt', 'utf8'), /^favicon\.ico\r?$/m);
+  assert.equal(ico.readUInt16LE(2), 1);
+  assert.equal(ico.readUInt16LE(4), 3);
+  for (const [i, size] of [16,32,48].entries()) {
+    const entry = 6 + i * 16;
+    const offset = ico.readUInt32LE(entry + 12);
+    assert.equal(ico[entry], size);
+    assert.equal(ico.readUInt32BE(offset + 16), size);
+    assert.equal(ico.readUInt32BE(offset + 20), size);
+  }
+});
+
+test('the reader adds one English note per marked verse even with Modern off', () => {
+  const {ctx} = reader();
+  ctx.document.createElement = () => ({setAttribute(k,v) { this[k] = v; }});
+  const notes = [];
+  const verses = [0,1].map(i => ({append: note => notes.push([i,note])}));
+  ctx.finishChapter({querySelectorAll(selector) {
+    assert.equal(selector, '.from-greek');
+    return [0,0,1].map(i => ({closest: () => verses[i]}));
+  }});
+  assert.deepEqual(notes.map(([i]) => i), [0,1]);
+  for (const [,note] of notes) {
+    assert.equal(note.className, 'source-note');
+    assert.equal(note.role, 'note');
+    assert.equal(note.lang, 'en');
+    assert.equal(note.dir, 'ltr');
+    assert.match(note.textContent, /Leningrad Codex/);
+  }
+});
+
 function reader() {
-  const pending = [], container = {}, loading = {}, scrolls = [];
+  const pending = [], container = {querySelectorAll: () => []}, loading = {}, scrolls = [];
   const noop = () => {};
   const ctx = vm.createContext({
     document: {getElementById: id => id === 'text-container' ? container : {style: loading}},
@@ -126,7 +160,7 @@ function reader() {
     lastSearchQuery: '', searchIndex: []
   });
   for (const name of ['navigate','chapterUrl','chapterCacheKey','fetchChapterHtml',
-    'applyAidStateToNewChapter','loadChapter','stripDiacritics','escapeHtml','hasBooleanOps',
+    'finishChapter','loadChapter','stripDiacritics','escapeHtml','hasBooleanOps',
     'hasWildcards','buildWildcardRegex','getWords','termWordPositions','nearMatchSets',
     'parseBooleanQuery','performSearch','highlightWords','highlightSearchResult']) {
     const match = html.match(new RegExp('^(?:async )?function '+name+'[(][^]*?^}', 'm'));
@@ -161,7 +195,7 @@ test('a verse link retries after reflow unless the reader scrolled during loadin
     const steps = [];
     const preceding = {id: 'v-1-30', getBoundingClientRect: () => ({top: 150, bottom: 695})};
     Object.assign(container, {
-      dataset: {}, querySelector: () => ({}), querySelectorAll: () => [preceding],
+      dataset: {}, querySelector: () => ({}), querySelectorAll: s => s === '.verse' ? [preceding] : [],
       replaceChildren: () => steps.push('render')
     });
     Object.assign(ctx, {

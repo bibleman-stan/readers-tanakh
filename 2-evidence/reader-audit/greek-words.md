@@ -10,6 +10,7 @@ support “thirty”. The supplied “forty” is conjectural. See the [NET and 
 - `5-machinery/scripts/greek_words.py` reads the X rows and finds each word's place on the page. It stops if a verse's
   letters differ from the page. Its output is `GREEK_WORDS` in `index.html`.
 - The page adds a class to those words when it loads a chapter, so every line view keeps the marks. The chapter pages and
-  the Hebrew are unchanged. The note under the verse is drawn by the style sheet and is not copied with the text.
+  the Hebrew are unchanged. Each fresh chapter render appends one English note per marked verse with
+  `role="note"`. It is visible when Hebrew is on and excluded from text selection.
 - Only the Hebrew is marked. The transliteration and word glosses of these words are not, and Help says so.
 - The 27 words TAHOT marks R (restored text: Joshua 21:36-37 and Nehemiah 7:67) are not marked in the text.

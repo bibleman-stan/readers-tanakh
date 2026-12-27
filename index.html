@@ -17,6 +17,7 @@
   });
 </script>
 <title>Tanakh Reader — Hebrew Bible</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <meta name="description" content="A colometric reading edition of the Hebrew Bible. Each line is a self-contained atomic thought-unit — sense-line formatting for oral delivery and comprehension.">
 <meta name="theme-color" content="#1c1f24">
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,400&family=Noto+Serif+Hebrew:wght@400;700&family=David+Libre:wght@400;700&display=swap" rel="stylesheet">
@@ -570,16 +571,17 @@
   }
   #division-note { text-align: center; padding: 0 8px; }
   #division-note:empty, .division-bar [hidden] { display: none; }
-  /* TAHOT X words (GREEK_WORDS). The note is drawn by CSS, so copied text stays clean. */
+  /* TAHOT X words (GREEK_WORDS). Keep the note out of copied scripture. */
   .from-greek {
     text-decoration: underline dotted 2px var(--accent);
     text-underline-offset: 0.42em; text-decoration-skip-ink: none;
   }
-  body.show-he .verse:has(.from-greek)::after {
-    content: "Our source text (TAHOT) adds the words underlined with dots. They are absent from the Leningrad Codex.";
-    display: block; margin-top: 4px;
+  .source-note {
+    display: none; margin-top: 4px;
+    -webkit-user-select: none; user-select: none;
     font: 12px/1.45 system-ui, sans-serif; color: var(--text-dim);
   }
+  body.show-he .source-note { display: block; }
   .maqqef-group { white-space: nowrap; }
   .division-mark {
     border-inline-start: 2px solid var(--layer-inter);
@@ -2423,7 +2425,7 @@ async function refreshDivision(targetVerse) {
       delete container.dataset.divided;
     }
     container.replaceChildren(template.content);
-    applyAidStateToNewChapter(container);
+    finishChapter(container);
   }
   sizeReaderBar();
   // Near the end of a chapter the initial scroll can hit the bottom of
@@ -2511,12 +2513,20 @@ function markGreekWords(html, slug, chapter) {
   return html;
 }
 
-// In KJV preview mode with the Modern pill on, freshly-injected chapter HTML
-// arrives with .swap spans showing their data-orig (archaic) text. Reapply
-// the active modernization so the user doesn't see a flash of archaic text
-// every time they navigate to a new chapter. Operates only on .en-gloss
-// .swap nodes by structural fact — see toggleAid for the invariant.
-function applyAidStateToNewChapter(containerEl) {
+// Called after every fresh chapter render, including cached chapters and new divisions.
+function finishChapter(containerEl) {
+  const marked = new Set();
+  for (const word of containerEl.querySelectorAll('.from-greek')) marked.add(word.closest('.verse'));
+  for (const verse of marked) {
+    const note = document.createElement('span');
+    note.className = 'source-note';
+    note.setAttribute('role', 'note');
+    note.lang = 'en';
+    note.dir = 'ltr';
+    note.textContent = 'Our source text (TAHOT) adds the words underlined with dots. They are absent from the Leningrad Codex.';
+    verse.append(note);
+  }
+  // Restore the Modern setting on the newly inserted KJV spans.
   if (!aidOn) return;
   containerEl.querySelectorAll('.swap').forEach(function(el) {
     if (!el.hasAttribute('data-orig-html')) {
@@ -2535,7 +2545,7 @@ async function loadChapter(slug, chapter, isCurrent) {
   if (bookCache[key]) {
     loading.style.display = 'none';
     container.innerHTML = bookCache[key];
-    applyAidStateToNewChapter(container);
+    finishChapter(container);
     return;
   }
 
@@ -2547,7 +2557,7 @@ async function loadChapter(slug, chapter, isCurrent) {
     bookCache[key] = html;
     if (!isCurrent()) return;
     container.innerHTML = html;
-    applyAidStateToNewChapter(container);
+    finishChapter(container);
   } catch (e) {
     if (!isCurrent()) return;
     container.innerHTML = '<p style="color:var(--text-faint);text-align:center;padding:60px 0;">Could not load ' + BOOKS[slug].name + ' ' + chapter + '.</p>';
