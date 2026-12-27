@@ -8,53 +8,11 @@ from collections import defaultdict
 from itertools import accumulate
 
 import regenerate_english as eng
+from atu_method.kjv_alignment import HEBREW
 from atu_method.kjv_alignment.metav_loader import OSIS_TO_BOOK_ID
 
 ROOT = eng.REPO_ROOT
 VIEWS = ("half_verse", "clause_atom", "sentence", "atnah")
-
-# Only complete Hebrew lines qualify. Compare whole KJV words, longest first.
-OPENINGS = {
-    "ויהי": (
-        "and it came to pass", "it came to pass", "now it came to pass", "so it came to pass",
-        "but it came to pass", "for it came to pass", "yet it came to pass", "and it was so",
-        "for it was so", "and it shall come to pass", "and it shall be", "for it shall be",
-    ),
-    "והיה": (
-        "and it shall come to pass", "it shall come to pass", "then it shall come to pass",
-        "therefore it shall come to pass", "wherefore it shall come to pass", "but it shall come to pass",
-        "moreover it shall come to pass", "otherwise it shall come to pass", "and it will come to pass",
-        "and it came to pass", "and it come to pass", "and it was so", "and it will be",
-        "and it shall be", "then it shall be", "therefore it shall be", "for it shall be", "but it shall be",
-    ),
-    "ועתה": ("and now therefore", "now therefore", "therefore now", "wherefore now",
-             "now then", "and now", "but now", "so now", "for now", "yet now", "now"),
-    "לכן": ("therefore", "wherefore"),
-    "והנה": ("and behold", "and lo", "but lo", "behold", "lo"),
-    "הנה": ("behold", "lo"),
-    "ויהי כן": ("and it was so",),
-}
-
-
-def phrase_counts(hebrew, out):
-    """Move a boundary only when an empty row's phrase abuts it."""
-    rows = [[word.lower().strip(".,:;!?") for word in row.split()] for row in out]
-    for i, key in enumerate(hebrew):
-        if rows[i] or key not in OPENINGS:
-            continue
-        # Genesis 1:9 closes with this formula. Judges 6:38 opens with it.
-        if key == "ויהי כן" and i and len(rows[i-1]) > 4 and rows[i-1][-4:] == "and it was so".split():
-            rows[i-1], rows[i] = rows[i-1][:-4], rows[i-1][-4:]
-        elif i + 1 < len(rows):
-            following = rows[i+1]
-            for phrase in OPENINGS[key]:
-                words = phrase.split()
-                if following[:len(words)] == words:
-                    # Never empty a donor or fall back to a shorter prefix.
-                    if len(words) < len(following):
-                        rows[i], rows[i+1] = words, following[len(words):]
-                    break
-    return list(map(len, rows))
 
 
 def letters(text):
@@ -133,11 +91,10 @@ def build(book, index):
                     continue
                 if starts not in cache:
                     lines = [tokens[i:j] for i, j in zip(starts, starts[1:] + (len(tokens),))]
-                    out = eng.distribute_kjv_to_atu_lines(lines, english, keep_order=True)
+                    out = eng.distribute_kjv_to_atu_lines(lines, english, keep_order=True, set_phrases=HEBREW)
                     if len(out) != len(lines) or " ".join(out).split() != printed:
                         raise ValueError((book, ref, view, out))
-                    hebrew = [" ".join(page[i:j]) for i, j in zip(visible, visible[1:] + (len(page),))]
-                    cache[starts] = phrase_counts(hebrew, out)
+                    cache[starts] = [len(row.split()) for row in out]
                 result[view][ref] = cache[starts]
     return result
 
