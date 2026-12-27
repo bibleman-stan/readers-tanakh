@@ -371,6 +371,34 @@ test('invalid Boolean queries cannot silently broaden a search', () => {
   }
 });
 
+test('an unfinished search says what to add, and a finished one does not', () => {
+  const {ctx} = reader(), elements = {};
+  ctx.document.getElementById = id => elements[id] ||= {style: {}};
+  vm.runInContext(html.match(/^function renderFilteredResults[(][^]*?^}/m)[0], ctx);
+  const status = query => {
+    ctx.performSearch(query);
+    assert.equal(ctx.lastHits.length, 0, query);
+    return elements['search-status'].textContent;
+  };
+  for (const [query, hint] of [
+    ['god AND', 'Add a word after AND.'], ['god OR ', 'Add a word after OR.'],
+    ['NOT', 'Add a word after NOT.'], ['god NOT', 'Add a word after NOT.'],
+    ['god NEAR5', 'Add a word after NEAR5.'], ['god AND NOT', 'Add a word after NOT.'],
+    ['AND god', 'Add a word before AND.'], ['(OR god)', 'Add a word before OR.'],
+    ['god AND OR light', 'Add a word between AND and OR.'], ['(god AND) light', 'Add a word after AND.'],
+    ['(god', 'Add a closing parenthesis.'], ['(god OR', 'Add a word after OR.'],
+    ['NOT ()', 'Add a word after the opening parenthesis.'], ['god AND (', 'Add a word after the opening parenthesis.'],
+    ['god)', 'Remove the extra closing parenthesis.'], [')god', 'Remove the extra closing parenthesis.'],
+    ['""', 'Add a word between the quotation marks.'], ['god AND ""', 'Add a word between the quotation marks.'],
+    ['"in the', 'Add a closing quotation mark.'], ['\u201cin the', 'Add a closing quotation mark.'],
+    ['god AND "in the', 'Add a closing quotation mark.'],
+    ['god AND ...', 'There is no word to search for in ....'],
+    ['"ברא created"', 'Search for Hebrew and English words separately, joined by AND.'],
+    ['absentword', 'No results found.'], ['god AND absentword', 'No results found.'],
+    ['"absent phrase"', 'No results found.']
+  ]) assert.equal(status(query), hint, query);
+});
+
 test('every kind of search uses the same word rules', () => {
   const {ctx} = reader();
   const verses = query => {

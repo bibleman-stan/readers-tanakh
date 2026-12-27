@@ -2960,6 +2960,7 @@ let lemmaIndexLoading = false;
 // filter click handlers can re-filter without re-running the query.
 let lastHits = [];
 let lastSearchQuery = '';
+let searchHint = '';  // what to add to an unfinished query, shown when nothing is found
 let activeBook = null; // book slug (e.g. 'rom') or null for all books
 
 // Corpus filter groups deferred — Tanakh sections (Torah / Nevi'im / Ketuvim)
@@ -3458,8 +3459,14 @@ function parseBooleanQuery(query) {
   const tokens = query.match(/"[^"]*"|"|[()]|[^\s()"]+/g) || [];
   const highlightTerms = [];
   const isNear = token => /^NEAR\d+$/.test(token);
+  const isOp = token => token === 'AND' || token === 'OR' || token === 'NOT' || isNear(token);
   let pos = 0;
-  let valid = true;
+  let problem = '';  // the first thing wrong with the query, in words for the reader
+
+  function fail(message) {
+    problem = problem || message;
+    return () => null;
+  }
 
   // Each evaluator returns null for failure, [] for a successful negation,
   // or the positive word positions contributed by successful branches.
@@ -3510,20 +3517,27 @@ function parseBooleanQuery(query) {
     const token = tokens[pos++];
     if (token === '(') {
       const inner = parseOr();
-      if (tokens[pos++] !== ')') valid = false;
+      if (tokens[pos++] !== ')') fail('Add a closing parenthesis.');
       return inner;
     }
-    if (!token || token === ')' || token === 'AND' || token === 'OR' ||
-        isNear(token) || token === '"' || /^"\s*"$/.test(token)) {
-      valid = false;
-      return () => null;
+    if (token === '"') return fail('Add a closing quotation mark.');
+    if (/^"\s*"$/.test(token)) return fail('Add a word between the quotation marks.');
+    if (!token || token === ')' || isOp(token)) {
+      const before = tokens[pos - 2];
+      if (before && isOp(before)) {
+        return fail(token && isOp(token) ? 'Add a word between ' + before + ' and ' + token + '.'
+          : 'Add a word after ' + before + '.');
+      }
+      if (token && isOp(token)) return fail('Add a word before ' + token + '.');
+      return fail(before === '(' ? 'Add a word after the opening parenthesis.'
+        : 'Remove the extra closing parenthesis.');
     }
     const text = stripDiacritics(token.startsWith('"') ? token.slice(1, -1) : token);
     const parts = getWords(text);
+    if (!parts.length) return fail('There is no word to search for in ' + token + '.');
     // A quoted phrase cannot straddle the join between the two versions.
-    if (!parts.length || (/[\u0590-\u05ff]/.test(text) && /[a-z]/.test(text))) {
-      valid = false;
-      return () => null;
+    if (/[\u0590-\u05ff]/.test(text) && /[a-z]/.test(text)) {
+      return fail('Search for Hebrew and English words separately, joined by AND.');
     }
     highlightTerms.push(text);
     return words => {
@@ -3534,13 +3548,14 @@ function parseBooleanQuery(query) {
 
   const evaluate = parseOr();
   // An unfinished expression, even under NOT, cannot match a verse.
-  if (!valid || pos !== tokens.length) {
-    return { matcher: () => false, positions: () => null, highlightTerms: [] };
+  if (pos !== tokens.length) fail('Remove the extra closing parenthesis.');
+  if (problem) {
+    return { matcher: () => false, positions: () => null, highlightTerms: [], problem };
   }
   // positions(text): null if the text fails, otherwise the places (among
   // getWords(text)) of the words that made it match; none for a bare NOT.
   const positions = text => evaluate(getWords(text));
-  return { matcher: text => positions(text) !== null, positions, highlightTerms };
+  return { matcher: text => positions(text) !== null, positions, highlightTerms, problem };
 }
 
 // --- Main search function ---
@@ -3608,6 +3623,7 @@ function performSearch(query) {
   const isBoolean = !isWildcard && (isExact || hasBooleanOps(query));
   let boolPositions = null;
   let wildcardData = null;
+  searchHint = (query.match(/"/g) || []).length % 2 ? 'Add a closing quotation mark.' : '';
   const lemmaExpansions = []; // track expansions for UI indicator
 
   if (isWildcard) {
@@ -3620,6 +3636,7 @@ function performSearch(query) {
   } else if (isBoolean) {
     const parsed = parseBooleanQuery(query);
     boolPositions = parsed.positions;
+    searchHint = parsed.problem;
     lastSearchTerms = parsed.highlightTerms;
     // Expand highlight terms via lemma index
     const expandedTerms = [];
@@ -3876,7 +3893,7 @@ function renderFilteredResults() {
   const displayLimit = 100;
 
   if (totalCount === 0) {
-    statusEl.textContent = 'No results found.';
+    statusEl.textContent = searchHint || 'No results found.';
     return;
   }
 
