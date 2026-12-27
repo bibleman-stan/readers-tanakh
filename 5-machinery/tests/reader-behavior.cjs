@@ -92,7 +92,8 @@ function reader() {
     prefetchAdjacentChapters: noop, refreshDivision: noop, sizeReaderBar: noop,
     scrollToChapter: c => scrolls.push(c),
     fetch: () => new Promise((resolve, reject) => pending.push({
-      finish: text => resolve({ok: true, text: () => text}), reject
+      finish: text => resolve({ok: true, text: () => text}),
+      finishJson: data => resolve({ok: true, json: () => data}), reject
     })),
     saveRecentSearch: noop, getCorpusAllowedBooks: () => null, expandLemma: () => null,
     renderFilteredResults: noop, renderBookChart: noop, updateClearFiltersVisibility: noop,
@@ -121,11 +122,39 @@ test('opening a verse from the home page measures the visible toolbar before scr
   ctx.setReaderChrome = show => steps.push(show ? 'visible' : 'hidden');
   ctx.sizeReaderBar = () => steps.push('measure');
   ctx.scrollToVerse = (c, v) => steps.push([c,v]);
-  ctx.refreshDivision = () => steps.push('anchor');
+  ctx.refreshDivision = verse => steps.push(['anchor', verse]);
   const open = ctx.navigate('genesis', 2, 22);
   pending[0].finish('Genesis 2');
   await open;
-  assert.deepEqual(steps, ['visible','measure',[2,22],'anchor']);
+  assert.deepEqual(steps, ['visible','measure',[2,22],['anchor',22]]);
+});
+
+test('a verse link retries after reflow unless the reader scrolled during loading', async () => {
+  for (const moved of [false, true]) {
+    const {ctx, container, pending} = reader();
+    const steps = [];
+    const preceding = {id: 'v-1-30', getBoundingClientRect: () => ({top: 150, bottom: 695})};
+    Object.assign(container, {
+      dataset: {}, querySelector: () => ({}), querySelectorAll: () => [preceding],
+      replaceChildren: () => steps.push('render')
+    });
+    Object.assign(ctx, {
+      currentBook: 'genesis', currentChapter: 1, divisionRequest: 0,
+      divisionCache: new Map(), divisionSelect: {value: 'clause_atom'},
+      bookCache: {'genesis:1':'chapter'}, readerTop: () => 150,
+      scrollToVerse: (c,v) => steps.push([c,v]),
+      window: {scrollY: 500, scrollBy: () => steps.push('keep position')}
+    });
+    ctx.document.createElement = () => ({content: {querySelectorAll: () => []}});
+    ctx.document.getElementById = id => id === 'text-container' ? container : preceding;
+    vm.runInContext(html.match(/^async function refreshDivision\([^]*?^}/m)[0], ctx);
+    const loading = ctx.refreshDivision(31);
+    if (moved) ctx.window.scrollY -= 200;
+    pending[0].finishJson({clause_atom: {'1:31':[1,5]}});
+    await loading;
+    assert.ok(ctx.divisionCache.has('genesis'));
+    assert.deepEqual(steps, ['render', moved ? 'keep position' : [1,31]]);
+  }
 });
 
 for (const outcome of ['finish','reject']) {

@@ -2217,7 +2217,7 @@ async function navigate(book, chapter, verse) {
   }
   // After rendering, prefetch adjacent chapters in the background
   prefetchAdjacentChapters(book, chapter);
-  refreshDivision();
+  refreshDivision(verse);
 }
 
 // build_layers.py numbers .he > span elements from one, including both
@@ -2321,7 +2321,7 @@ function sizeReaderBar() {
   if (currentView === 'reader') document.body.style.setProperty('--reader-top', readerTop() + 'px');
 }
 
-async function refreshDivision() {
+async function refreshDivision(targetVerse) {
   const request = ++divisionRequest;
   const nav = navigationId;
   const mode = divisionSelect.value;
@@ -2338,6 +2338,8 @@ async function refreshDivision() {
   if (needsData) {
     if (!divisionCache.has(book)) {
       note.textContent = 'Loading line divisions…';
+      sizeReaderBar();
+      const beforeFetch = window.scrollY;
       try {
         const response = await fetch('data/layers/' + book + '.json', { cache: 'no-store' });
         if (!response.ok) throw new Error('No divisions');
@@ -2347,6 +2349,8 @@ async function refreshDivision() {
       } catch {
         // Leave the book uncached so a later selection can retry.
       }
+      // Keep the reader's new position if they moved on during the fetch.
+      if (Math.abs(window.scrollY - beforeFetch) > 2) targetVerse = null;
     }
     table = divisionCache.get(book)?.[mode];
   }
@@ -2380,7 +2384,11 @@ async function refreshDivision() {
     applyAidStateToNewChapter(container);
   }
   sizeReaderBar();
-  if (atStart) window.scrollTo(0, 0);
+  // Near the end of a chapter the initial scroll can hit the bottom of
+  // the Reader layout. Retry the requested verse after reflow, when the
+  // previous first visible verse may no longer be the right anchor.
+  if (targetVerse) scrollToVerse(currentChapter, targetVerse);
+  else if (atStart) window.scrollTo(0, 0);
   else if (anchor) {
     const next = document.getElementById(anchor.id);
     if (next) window.scrollBy(0, next.getBoundingClientRect().top - readerTop() - offset);
