@@ -52,3 +52,44 @@ data/layers/zephaniah.json
 
 # Not CNAME: under Actions publishing the custom domain lives in the repo's
 # Pages settings, and Pages never served the CNAME file anyway.
+
+# KJV word counts for each visible line.
+data/line-aids/1chronicles.json
+data/line-aids/1kings.json
+data/line-aids/1samuel.json
+data/line-aids/2chronicles.json
+data/line-aids/2kings.json
+data/line-aids/2samuel.json
+data/line-aids/amos.json
+data/line-aids/daniel.json
+data/line-aids/deuteronomy.json
+data/line-aids/ecclesiastes.json
+data/line-aids/esther.json
+data/line-aids/exodus.json
+data/line-aids/ezekiel.json
+data/line-aids/ezra.json
+data/line-aids/genesis.json
+data/line-aids/habakkuk.json
+data/line-aids/haggai.json
+data/line-aids/hosea.json
+data/line-aids/isaiah.json
+data/line-aids/jeremiah.json
+data/line-aids/job.json
+data/line-aids/joel.json
+data/line-aids/jonah.json
+data/line-aids/joshua.json
+data/line-aids/judges.json
+data/line-aids/lamentations.json
+data/line-aids/leviticus.json
+data/line-aids/malachi.json
+data/line-aids/micah.json
+data/line-aids/nahum.json
+data/line-aids/nehemiah.json
+data/line-aids/numbers.json
+data/line-aids/obadiah.json
+data/line-aids/proverbs.json
+data/line-aids/psalms.json
+data/line-aids/ruth.json
+data/line-aids/songofsongs.json
+data/line-aids/zechariah.json
+data/line-aids/zephaniah.json

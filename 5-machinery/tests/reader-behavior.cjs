@@ -177,6 +177,7 @@ test('a verse link retries after reflow unless the reader scrolled during loadin
     const loading = ctx.refreshDivision(31);
     if (moved) ctx.window.scrollY -= 200;
     pending[0].finishJson({clause_atom: {'1:31':[1,5]}});
+    pending[1].finishJson({clause_atom: {'1:31':[6,8]}});
     await loading;
     assert.ok(ctx.divisionCache.has('genesis'));
     assert.deepEqual(steps, ['render', moved ? 'keep position' : [1,31]]);

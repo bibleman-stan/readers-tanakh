@@ -34,6 +34,7 @@ jobs:
           node 5-machinery/tests/reader-behavior.cjs
           node 5-machinery/tests/audit-reader.cjs
           node 5-machinery/tests/layers.cjs
+          node 5-machinery/tests/line-aids.cjs
 
       - name: Assemble the site from the guest list
         run: |

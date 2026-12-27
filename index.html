@@ -570,7 +570,6 @@
   }
   #division-note { text-align: center; padding: 0 8px; }
   #division-note:empty, .division-bar [hidden] { display: none; }
-  .verse-aids { margin-top: 6px; }
   /* Hebrew words based on the Greek (GREEK_WORDS). The note is drawn by CSS, so copied text stays clean. */
   .from-greek {
     text-decoration: underline dotted 2px var(--accent);
@@ -1733,7 +1732,7 @@
     <p>Use Heb for Hebrew, Trans for transliteration, Inter for the word-by-word gloss and Gloss for the King James English. Modern changes selected English words. A dash marks a line without separate English wording.</p>
 
     <h2>Choosing lines</h2>
-    <p>Choose Reader for the original lines and their interlinear rows. Choose Verses to keep each Hebrew verse together. In every view except Reader, the selected reading aids appear together below each verse. Turn on Heb to see the line breaks.</p>
+    <p>Choose Reader for the original lines or Verses to keep each verse together. In every view, the transliteration and word glosses follow the Hebrew words on each line. The King James translation keeps its English word order, so a phrase may appear on a neighboring line. A dash means there are no separate English words for that line.</p>
     <p>Half-verses, Clauses and Sentences follow the <a href="https://github.com/ETCBC/bhsa">ETCBC Hebrew Bible database (BHSA 2021)</a>, adapted to this text under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Verses always start on a new line, even when a sentence continues.</p>
     <p>In the Clauses view, a new line begins where a clause starts or resumes after an interruption. The ETCBC calls these parts clause atoms. In Genesis 2:22, “into a woman” resumes the Hebrew clause that began with “built” after the words “which he took from the man.”</p>
     <p>When a clause or sentence begins between words joined by a maqqef (־), a short gold vertical line marks the division. The joined words stay together.</p>
@@ -2258,10 +2257,39 @@ function layoutHebrew(words, starts) {
   return {lines, marks};
 }
 
-function divideVerse(verse, starts) {
+// Preserve Modern swaps as elements and keep adjacent punctuation with the word.
+function englishLineWords(verse) {
+  const words = [];
+  for (const row of verse.querySelectorAll('.en-gloss')) {
+    if (row.textContent.trim() === '—') continue;
+    let current;
+    for (const node of row.childNodes) {
+      const parts = node.nodeType === 3 ? node.data.split(/(\s+)/) : [node];
+      for (const part of parts) {
+        if (!part) continue;
+        if (typeof part === 'string' && /^\s/.test(part)) {
+          current = null;
+          continue;
+        }
+        if (!current) words.push(current = []);
+        current.push(part);
+      }
+    }
+  }
+  return words;
+}
+
+function divideVerse(verse, starts, counts) {
   const words = [...verse.querySelectorAll('.he > span')];
   const layout = layoutHebrew(words, starts);
-  if (!layout) {
+  const translit = [...verse.querySelectorAll('.translit .w')];
+  const gloss = [...verse.querySelectorAll('.en-inter .w')];
+  const english = englishLineWords(verse);
+  if (layout?.lines.length === 1) counts = [english.length];
+  if (!layout || translit.length !== words.length || gloss.length !== words.length ||
+      !Array.isArray(counts) || counts.length !== layout.lines.length ||
+      !counts.every(n => Number.isInteger(n) && n >= 0) ||
+      counts.reduce((a,b) => a+b, 0) !== english.length) {
     const label = document.createElement('span');
     label.className = 'division-fallback';
     label.textContent = 'Reader lines · selected division unavailable';
@@ -2269,7 +2297,8 @@ function divideVerse(verse, starts) {
     return false;
   }
   const content = document.createDocumentFragment();
-  for (const group of layout.lines) {
+  let position = 0, kjvPosition = 0;
+  for (const [index, group] of layout.lines.entries()) {
     const line = document.createElement('span');
     line.className = 'line';
     const hebrew = document.createElement('span');
@@ -2297,25 +2326,24 @@ function divideVerse(verse, starts) {
       }
     }
     line.append(hebrew);
+    for (const [cls, aid] of [['translit', translit], ['en-inter', gloss]]) {
+      const row = document.createElement('span');
+      row.className = cls;
+      row.append(...aid.slice(position, position + group.length));
+      line.append(row);
+    }
+    position += group.length;
+    const translation = document.createElement('span');
+    translation.className = 'en-gloss';
+    if (!counts[index]) translation.append('—');
+    for (let i = 0; i < counts[index]; i++) {
+      if (i) translation.append(' ');
+      translation.append(...english[kjvPosition++]);
+    }
+    line.append(translation);
     content.append(line);
   }
-  // Keep each aid in source order at verse level. Move the original nodes
-  // so gloss word boundaries, joins and reversible Modern swaps survive.
-  const aids = document.createElement('span');
-  aids.className = 'line verse-aids';
-  for (const cls of ['translit', 'en-inter', 'en-gloss']) {
-    const group = document.createElement('span');
-    group.className = cls;
-    for (const row of verse.querySelectorAll('.' + cls)) {
-      if (cls === 'en-gloss') {
-        if (row.textContent.trim() === '—') continue;
-        if (group.hasChildNodes()) group.append(' ');
-      }
-      group.append(...row.childNodes);
-    }
-    if (group.hasChildNodes()) aids.append(group);
-  }
-  verse.replaceChildren(verse.querySelector('.verse-num'), content, aids);
+  verse.replaceChildren(verse.querySelector('.verse-num'), content);
   return true;
 }
 
@@ -2351,11 +2379,13 @@ async function refreshDivision(targetVerse) {
       sizeReaderBar();
       const beforeFetch = window.scrollY;
       try {
-        const response = await fetch('data/layers/' + book + '.json', { cache: 'no-store' });
-        if (!response.ok) throw new Error('No divisions');
-        const data = await response.json();
+        const [data, aids] = await Promise.all(['layers', 'line-aids'].map(async folder => {
+          const response = await fetch('data/' + folder + '/' + book + '.json', { cache: 'no-store' });
+          if (!response.ok) throw new Error('No divisions');
+          return response.json();
+        }));
         if (request !== divisionRequest || nav !== navigationId) return;
-        divisionCache.set(book, data);
+        divisionCache.set(book, {...data, aids});
       } catch {
         // Leave the book uncached so a later selection can retry.
       }
@@ -2380,7 +2410,8 @@ async function refreshDivision(targetVerse) {
       const verses = template.content.querySelectorAll('.verse');
       for (const verse of verses) {
         const ref = verse.id.slice(2).replace('-', ':');
-        if (divideVerse(verse, mode === 'verse' ? [1] : table?.[ref])) shown++;
+        const counts = divisionCache.get(book)?.aids?.[mode]?.[ref];
+        if (divideVerse(verse, mode === 'verse' ? [1] : table?.[ref], counts)) shown++;
       }
       if (!shown) {
         note.textContent = 'This division is unavailable here. Showing Reader lines.';

@@ -25,14 +25,38 @@ joined group. Count Hebrew rows plus `.division-mark` elements to verify
 the source openings. Select `.he span` to count words, including the
 ones inside a `bdi` wrapper. There are 483 such clause boundaries in
 466 verses and 58 sentence boundaries in 57 verses. Every verse starts on a
-new line even when the underlying sentence continues. The other languages
-are shown as verse-level aids. The KJV keeps its word order and Modern
-markup. Dash-only placeholders for empty individual rows disappear in
-continuous verse text. Switching to Reader restores the original rows.
+new line even when the underlying sentence continues.
+
+## Reading aids
+
+Each visible line gets the transliteration and interlinear spans at the
+same Hebrew positions, including joined words. Genesis 2:22 in Clauses
+has 5, 4, 1 and 3 words in all three rows. The corresponding KJV rows
+have 7, 4, 4 and 6 words. Switching to Reader restores the original rows.
+
+Run `py -3 -B 5-machinery/scripts/line_aids.py` after rebuilding the
+book tables or chapters. It uses the TAHOT and MetaV inputs described in
+`regenerate_english.py` and the sibling atu-method repository (tested at
+`fc2ae8d8d75768cebc903fc6dfa8b633a5ec12ab`). For each verse it checks the
+Hebrew letters in source order and locates each visible line opening by
+letter offset. A single TAHOT token may cover several spans, as in Genesis
+14:17. A maqqef marker within a line does not split the supporting rows.
+
+The generator matches the printed English to MetaV within the verse,
+including the part of a Psalm title printed in that Hebrew verse. It uses
+the Strong’s alignment with `keep_order=True` and checks the resulting
+word sequence against the printed KJV. English word order can put a phrase
+on an adjacent line. A zero count displays a dash. Across all four table
+views there are 4,730 such rows, counting repeated layouts separately.
+
+`data/line-aids/<book>.json` stores KJV word counts by view and reference
+only for verses with two or more visible lines. A single line takes all
+the words. The browser reuses the original Modern markup. An invalid
+count or a missing required table falls back to Reader with a notice.
 
 ## Checks to repeat
 
-Run the three Node checks in the Pages workflow. Serve the files named in
+Run the four Node checks in the Pages workflow. Serve the files named in
 `.github/site-files.txt` on a local HTTP server. Open `#genesis-2-22` at a
 phone width and a desktop width. Switch through all options, including a
 switch to Reader while the JSON request is pending. Check the reference,
