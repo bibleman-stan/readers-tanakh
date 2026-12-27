@@ -1,4 +1,4 @@
-"""Print GREEK_WORDS for index.html: the words TAHOT marks X, "based on Greek sources", by their place on the page.
+"""Print GREEK_WORDS for index.html from the positions of TAHOT X additions, including conjectural readings.
 Each verse gives the [first, last] word of every run.
 
     py -3 greek_words.py <folder of the STEPBible TAHOT .txt files>
@@ -43,7 +43,7 @@ def main():
         for i, w in enumerate(page, 1):
             part = set(marked[at:at + len(w)])
             if len(part) > 1:
-                raise SystemExit(f"{b} {c}:{v}: word {i} is only partly from the Greek")
+                raise SystemExit(f"{b} {c}:{v}: only part of word {i} is marked X")
             if part == {"1"}:
                 here.append(i)
             at += len(w)

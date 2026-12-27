@@ -576,7 +576,7 @@
     text-underline-offset: 0.42em; text-decoration-skip-ink: none;
   }
   body.show-he .verse:has(.from-greek)::after {
-    content: "A dotted underline marks words supplied by TAHOT that are absent from the Leningrad Codex.";
+    content: "Our source text (TAHOT) adds the words underlined with dots. They are absent from the Leningrad Codex.";
     display: block; margin-top: 4px;
     font: 12px/1.45 system-ui, sans-serif; color: var(--text-dim);
   }
@@ -2472,7 +2472,7 @@ async function fetchChapterHtml(slug, chapter) {
   return markGreekWords(await resp.text(), slug, chapter);
 }
 
-// Words TAHOT marks X, "based on Greek sources": [first, last] of each run, counting the Hebrew words of the verse
+// TAHOT X additions include conjectures. Each [first, last] pair counts Hebrew words in the verse
 // from one as the line tables do. Made by 5-machinery/scripts/greek_words.py.
 const GREEK_WORDS = {
   "genesis": {"4:8":[[6,7]]},
@@ -2504,7 +2504,7 @@ function markGreekWords(html, slug, chapter) {
     const verse = html.slice(start, end).replace(/<span class="he">.*/g, row => row.replace(/<span>/g, open => {
       word++;
       return runs.some(([first, last]) => word >= first && word <= last)
-        ? '<span class="from-greek" title="Supplied by TAHOT and absent from the Leningrad Codex">' : open;
+        ? '<span class="from-greek" title="Added by our source text (TAHOT) and absent from the Leningrad Codex">' : open;
     }));
     html = html.slice(0, start) + verse + html.slice(end);
   }
